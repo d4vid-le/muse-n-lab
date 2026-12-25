@@ -103,6 +103,19 @@ Smoke (2 steps) verified ~4.4 s/step: `adapters/muse_recurrence_v0_smoke/`.
 MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) using
 `eval_mc.py --gate`.
 
+**Results (2026-12-25).**
+- Training: 180 steps in 550.6 s (3.06 s/step); final train loss 0.5384; ||w2|| = 15.0.
+- Held-out GSM8K-trace NLL (16 rows, 1,174 target tokens): T=1 **1.1739**; T=2 (trained gate)
+  **0.7436** (Δ −0.4303, −36.7%); T=3 **0.7471** (Δ −0.4268, −36.4%).
+- MMLU-100: A3 T=2 **85/100 (85.0%)**, 100/100 predictions identical to vD, 177.3 s;
+  A4 T=3 **85/100 (85.0%)**, 100/100 identical, 177.2 s.
+- CMMLU-150: A3 T=2 **99/150 (66.0%)**, 150/150 identical, 79.1 s; A4 T=3 **99/150 (66.0%)**,
+  150/150 identical, 79.0 s.
+- Reading: zero-gate identity 0.000e+00; held-out loss on the training distribution falls
+  strongly, but knowledge-MCQ predictions do not move at all (500/500 identical across A3/A4).
+  P1 (structured agentic/code work) and P2 (fixed-budget reasoning) remain unmeasured, so no
+  promotion decision yet. Timing includes GPU contention; not used for speed claims.
+
 ## E3 — Muse-Engram v1 (hash n-gram graft, scaffold implemented)
 
 **Code.** `experiments/engram_muse.py` + `experiments/train_engram.py`.

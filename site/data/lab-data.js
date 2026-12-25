@@ -7,7 +7,7 @@ window.MUSE_N_DATA = {
   "hypothesis": "Muse Glimmer 1.5 has no n-gram memory. Give the frozen 4-bit model a hash n-gram pattern table and a between-pass recurrence bridge over 16 middle layers, and test whether pattern memory frees the loop to cut thinking tokens on structured work at non-inferior accuracy.",
   "opened": "2026-12-25",
   "status": "RUNNING",
-  "status_detail": "Bridge SFT done: held-out NLL −36.7% at T=2 · gate MMLU/CMMLU evals running · Splash vision verified",
+  "status_detail": "Bridge pilot: held-out trace NLL −36.7% at T=2 · 0/250 prediction flips on MMLU+CMMLU · primary P1/P2 suites pending",
   "prereg_version": "v1.0",
   "incumbent": "Muse vD — abliterated (attention-only Householder α=2) + de-slopped (α=1.0)",
   "base_model": "Muse-Glimmer 1.5 30B INT4 (QAT, affine 4-bit g64, text tower) + DFlash2 draft",
@@ -37,7 +37,7 @@ window.MUSE_N_DATA = {
   ],
   "prereg_sha256": "6d5e8055897b0d9ef6e2e44e60df29114c1e3e0a968f29e050ac78f6f689c254",
   "hypothesis_sha256": "1d6fe0985b3f866ea1efee716f707923e41ecdf325d9d11c5ff0d614fbb7981d",
-  "generated_at": "2026-12-25T18:22:29-0500"
+  "generated_at": "2026-12-25T18:30:51-0500"
  },
  "bet": [
   {
@@ -191,15 +191,15 @@ window.MUSE_N_DATA = {
    "id": "A3",
    "name": "vD + MuseRecurrence T=2",
    "family": "loop",
-   "desc": "Trained rank-136 InputGate (2.7M params, 180 SFT steps on GSM8K-train). Init identity 0.000e+00. Held-out NLL 1.1739 → 0.7436 (−36.7%); MMLU-100/CMMLU-150 evals running.",
-   "status": "trained · eval running"
+   "desc": "Trained rank-136 InputGate (2.7M params, 180 SFT steps on GSM8K-train). Init identity 0.000e+00. Held-out NLL 1.1739 → 0.7436 (−36.7%). MMLU-100 85/100, CMMLU-150 99/150 — 250/250 predictions identical to vD.",
+   "status": "pilot measured"
   },
   {
    "id": "A4",
    "name": "vD + MuseRecurrence T=3",
    "family": "loop",
-   "desc": "Same trained gate, third pass. Held-out NLL 0.7471 (−36.4%). Primary efficiency contender; evals queued.",
-   "status": "trained · eval queued"
+   "desc": "Same trained gate, third pass. Held-out NLL 0.7471 (−36.4%). MMLU-100 85/100, CMMLU-150 99/150 — 250/250 predictions identical to vD.",
+   "status": "pilot measured"
   },
   {
    "id": "A5",
@@ -236,9 +236,9 @@ window.MUSE_N_DATA = {
    "id": "E1",
    "title": "MuseRecurrence v0 — InputGate SFT pilot",
    "question": "Can a 2.7M-param zero-init input gate learn to use a second pass of L16–31 on frozen 4-bit Muse, and does T=2/T=3 beat T=1 on held-out NLL and MMLU?",
-   "status": "trained · evals running",
-   "badge": "RUNNING",
-   "artifact": "adapters/muse_recurrence_v0/gate.safetensors · logs/muse_recurrence_v0_train.json"
+   "status": "pilot measured · primary suites pending",
+   "badge": "MEASURED",
+   "artifact": "adapters/muse_recurrence_v0/gate.safetensors · logs/muse_recurrence_v0_train.json · evals/A3_* · evals/A4_*"
   },
   {
    "id": "E2",
@@ -738,6 +738,12 @@ window.MUSE_N_DATA = {
   },
   {
    "date": "2026-12-25",
+   "badge": "MEASURED",
+   "title": "Gate-scored MMLU-100 + CMMLU-150 (T=2, T=3): 500/500 predictions identical to vD — 0 flips",
+   "text": "A3 (gate, T=2): MMLU-100 85/100 in 177.3 s, CMMLU-150 99/150 in 79.1 s. A4 (gate, T=3): MMLU-100 85/100 in 177.2 s, CMMLU-150 99/150 in 79.0 s. Every one of the 250 MMLU+CMMLU items per arm keeps its vD prediction. So the trained loop improves held-out GSM8K-trace NLL (−36.7%) yet changes nothing on knowledge MCQs — consistent with the Looped-Qwen4 finding that loops help structured/reasoning work, not recall. Primary P1 structured-work and P2 fixed-budget reasoning suites remain the real test."
+  },
+  {
+   "date": "2026-12-25",
    "badge": "PLANNED",
    "title": "Muse-Engram · DFlash2 pass adapter · relay LoRA",
    "text": "Designs and thresholds locked in PREREGISTRATION v1.0. Engram graft code scaffolded (experiments/engram_muse.py, experiments/train_engram.py). DFlash2 pass-aware adapter and Engram SFT pilot are the next runs after the gate evals."
@@ -780,6 +786,94 @@ window.MUSE_N_DATA = {
   }
  ],
  "eval_runs": [
+  {
+   "file": "evals/A3_gate_T2_cmmlu150.json",
+   "label": "A3_gate_T2_cmmlu150",
+   "arm": "A3",
+   "dataset": "cmmlu",
+   "n": 150,
+   "correct": 99,
+   "acc": 0.66,
+   "passes": 2,
+   "band": null,
+   "gate": "adapters/muse_recurrence_v0/gate.safetensors",
+   "elapsed_s": 79.1,
+   "timestamp": "2026-12-25T18:28:49",
+   "compare": {
+    "baseline_label": "vD_T1_cmmlu150",
+    "n": 150,
+    "both": 99,
+    "only_arm": 0,
+    "only_base": 0,
+    "same_pred": 150
+   }
+  },
+  {
+   "file": "evals/A3_gate_T2_mmlu100.json",
+   "label": "A3_gate_T2_mmlu100",
+   "arm": "A3",
+   "dataset": "mmlu",
+   "n": 100,
+   "correct": 85,
+   "acc": 0.85,
+   "passes": 2,
+   "band": null,
+   "gate": "adapters/muse_recurrence_v0/gate.safetensors",
+   "elapsed_s": 177.3,
+   "timestamp": "2026-12-25T18:24:28",
+   "compare": {
+    "baseline_label": "vD_T1_mmlu100",
+    "n": 100,
+    "both": 85,
+    "only_arm": 0,
+    "only_base": 0,
+    "same_pred": 100
+   }
+  },
+  {
+   "file": "evals/A4_gate_T3_cmmlu150.json",
+   "label": "A4_gate_T3_cmmlu150",
+   "arm": "A4",
+   "dataset": "cmmlu",
+   "n": 150,
+   "correct": 99,
+   "acc": 0.66,
+   "passes": 3,
+   "band": null,
+   "gate": "adapters/muse_recurrence_v0/gate.safetensors",
+   "elapsed_s": 79.0,
+   "timestamp": "2026-12-25T18:30:09",
+   "compare": {
+    "baseline_label": "vD_T1_cmmlu150",
+    "n": 150,
+    "both": 99,
+    "only_arm": 0,
+    "only_base": 0,
+    "same_pred": 150
+   }
+  },
+  {
+   "file": "evals/A4_gate_T3_mmlu100.json",
+   "label": "A4_gate_T3_mmlu100",
+   "arm": "A4",
+   "dataset": "mmlu",
+   "n": 100,
+   "correct": 85,
+   "acc": 0.85,
+   "passes": 3,
+   "band": null,
+   "gate": "adapters/muse_recurrence_v0/gate.safetensors",
+   "elapsed_s": 177.2,
+   "timestamp": "2026-12-25T18:27:28",
+   "compare": {
+    "baseline_label": "vD_T1_mmlu100",
+    "n": 100,
+    "both": 85,
+    "only_arm": 0,
+    "only_base": 0,
+    "same_pred": 100
+   }
+  },
   {
    "file": "evals/vD_T1_cmmlu150.json",
    "label": "vD_T1_cmmlu150",
@@ -1639,7 +1733,7 @@ window.MUSE_N_DATA = {
      "loss": 0.5384
     }
    ],
-   "timestamp": "2026-12-25T18:22:29"
+   "timestamp": "2026-12-25T18:30:51"
   }
  ],
  "artifacts": [

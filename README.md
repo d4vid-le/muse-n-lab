@@ -4,6 +4,9 @@ A local research lab around **Muse-Glimmer 1.5 30B INT4** (abliterated + de-slop
 and its **DFlash2** drafter. Everything runs on one Apple Silicon Mac; base weights stay
 frozen and 4-bit.
 
+**Live lab page:** https://d4vid-le.github.io/muse-n-lab/ (GitHub Pages; repo root redirects
+to `/site/`). Repo: https://github.com/d4vid-le/muse-n-lab
+
 **Public repo export:** `site/` (the static lab page, deployable as-is or via GitHub Pages
 from `/site`), `docs/` (hypothesis + locked pre-registration + methods), `evals/`, `logs/`
 (training JSON), `adapters/` (small trained gate checkpoint), and `experiments/` + `scripts/`
@@ -20,6 +23,27 @@ layout plus `models/`, raw stdout logs and build screenshots.
   + `logs/` by `scripts/compile_results.py`.
 - **Pre-registration:** `docs/PREREGISTRATION.md` (locked 2026-12-25, v1.0; SHA-256 shown on
   the site). Hypothesis & falsifiers: `docs/HYPOTHESIS.md`.
+
+## Status snapshot (2026-12-25)
+
+- **Baseline, incumbent vD:** MMLU-100 (5-shot, logit-scored) **85/100**; CMMLU-150 **99/150
+  (66.0%)**; reproduces the Dec-20 generation-based 85/100 exactly.
+- **Tier-0 frozen loops (no training):** L16–31 ×2 and L12–27 ×2 → **350/350 identical
+  predictions** to vD across MMLU-100 and CMMLU-150. Untrained looping is a no-op on
+  knowledge MCQs.
+- **MuseRecurrence v0 (trained):** 2.7M-param zero-init rank-136 InputGate, band L16–31, T=2,
+  180 SFT steps on GSM8K-train traces (3.06 s/step on an M5 Pro). Identity at init
+  `0.000e+00`. Held-out trace NLL **1.1739 → 0.7436 (−36.7%)** at T=2. Gate-scored MMLU-100
+  and CMMLU-150 at T=2 and T=3: **500/500 predictions identical to vD** (no knowledge-MCQ
+  movement). Primary P1 (structured agentic/code work) and P2 (fixed-budget reasoning) are
+  still unmeasured — no promotion decision yet.
+- **Splash vision fixed:** Splash 1.9.2 serves images with the vD MLX target + Meta packed
+  INT4 assistant draft. Composite test card passed (blue square, red circle, inverted green
+  triangle, `ALPHA-7`, caption; HTTP 200, 3.08 s). Wrapper `~/.local/bin/splash` backed up
+  and patched for `-muse`.
+- **Next:** structured-work + fixed-budget reasoning suites, Muse-Engram SFT pilot
+  (`experiments/engram_muse.py`, `train_engram.py` scaffolded), DFlash2 pass-aware acceptance,
+  relay-LoRA, 2×2 interaction.
 
 ## Layout
 
