@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+  <rect width="720" height="420" fill="#f4f1e8"/>
+  <rect x="54" y="48" width="130" height="130" fill="#2557d6"/>
+  <circle cx="560" cy="116" r="70" fill="#d5302f"/>
+  <polygon points="120,360 62,250 178,250" fill="#1f9d55"/>
+  <text x="330" y="330" font-family="Helvetica, Arial, sans-serif" font-size="78" font-weight="800" fill="#14181f">ALPHA-7</text>
+  <text x="332" y="368" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#4a5560">vision card · Muse-N lab · 2026-12-25</text>
+</svg>

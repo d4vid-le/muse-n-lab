@@ -1,0 +1,144 @@
+# Muse-N — Experiment Methods & Runbook
+
+This document records exactly what each experiment does, so any number on the lab page can
+be traced to code, data, settings and raw outputs.
+
+## Environment
+
+- Model bundle (moved here 2026-12-25):
+  `models/Muse-Glimmer-1.5-30B-INT4-DFlash2-oMLX-4bit-abliterated-exp/`
+  - target / vD: `Muse-Glimmer-1.5-30B-INT4-MLX-abliterated` (INT4 QAT, affine 4-bit g64, text tower; vision tower mixed INT4/INT8 affine g32 untouched)
+  - draft: `Muse-Glimmer-1.5-30B-DFlash2-MLX-4bit` (5 layers; target layers 1, 13, 25, 37, 49; block 16)
+  - assistant draft: `Muse-Glimmer-1.5-30B-INT4-assistant-MLX`
+- Runtime: oMLX's bundled Python 3.11
+  (`/Applications/oMLX.app/Contents/Resources/Python/cpython-3.11/bin/python3.11`) with
+  `PYTHONPATH=/Applications/oMLX.app/Contents/Resources/Python/framework-mlx-base/lib/python3.11/site-packages`
+  → MLX 0.32.5, mlx_lm 0.32.3.dev8, mlx_vlm (DFlash2), transformers 5.x.
+- Env: `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1`; local model loads in ~2–4 s.
+- Hardware: Apple Silicon M5 Pro, 64 GB unified memory, macOS.
+
+## E0 — Baseline & harness validation
+
+**Question.** Are logit-scored direct-answer multiple-choice evals consistent with the
+Dec-20 generation-based MMLU check? What is vD's CMMLU baseline?
+
+**Method.**
+- `experiments/eval_mc.py` builds prompts via Muse chat template with
+  `reasoning_effort=low` plus the direct-answer header ` to=user<|message|>` (no visible
+  thinking), one forward pass per item, batch 1, scoring `max(logit)` over the letter token
+  ids of A/B/C/D (BOS id excluded). No cache; temperature irrelevant.
+- **MMLU-100**: exact 5-shot prompt construction and seed-0 sample from
+  `abliteration-lab/muse/scripts/mmlu_check.py` (oMLX eval data `mmlu_test.jsonl` /
+  `mmlu_dev.jsonl`). 100 items, prompt tokens min/med/max 423/662/1879.
+- **CMMLU-150**: 0-shot, `cmmlu_test.jsonl`, `random.Random(0).sample(..., 150)`, choices
+  A–D, prompt tokens min/med/max 196/226/348.
+- Each run writes `evals/<label>.json` with per-item predictions, correctness, subject,
+  answers, elapsed seconds.
+
+**Measured.**
+| run | arm | result | time | source |
+|---|---|---|---|---|
+| vD T=1 MMLU-100 | A1 | 85/100 = 85.0% | 298.4 s | `evals/vD_T1_mmlu100.json` |
+| vD T=1 CMMLU-150 | A1 | 99/150 = 66.0% | 147.9 s | `evals/vD_T1_cmmlu150.json` |
+
+MMLU-100 reproduces the Dec-20 generation-based vD score (85/100) exactly. Dec-20 stock
+score: 83/100 (`mmlu_check_vD.json`).
+
+## E2 — Tier-0 frozen loop control (no training)
+
+**Question.** What does a raw weight-tied second pass over L16–31 do with zero learned
+parameters?
+
+**Method.** `experiments/muse_n_tools.py::looped_forward(model, ids, band=(16,32),
+passes=2, gate=None)`: run layers 0–15 once; run the band L16–31 with the same weights,
+feeding pass-1 band output straight back for pass 2; run layers 32–51 once; final norm +
+head. No cache; causal / sliding-window masks identical across passes (sequence shorter
+than the 2048 window in these evals). 68 layer visits per token (+30.8%).
+
+**Arms run (background `experiments/run_tier0.sh`).**
+- `vD_loop16_31_T2_mmlu100` — band L16–31 ×2, MMLU-100 → **85/100 (85.0%)**, 100/100
+  predictions identical to A1, 0 gained, 0 lost, 230.5 s.
+- `vD_loop16_31_T2_cmmlu150` — band L16–31 ×2, CMMLU-150 → **99/150 (66.0%)**, 150/150
+  predictions identical to A1, 126.9 s.
+- `vD_loop12_27_T2_mmlu100` — alternative 5-motif band (L12–27, 72 visits) → **85/100
+  (85.0%)**, 100/100 predictions identical to A1, 296.4 s.
+
+**Read.** The untrained loop is a no-op on knowledge MCQs: 350/350 identical predictions and
+the same accuracy across all three Tier-0 runs (MMLU-100 ×2 bands, CMMLU-150). Any gain from
+here is attributable to the trained gates.
+
+## E1 — MuseRecurrence v0 (InputGate SFT pilot)
+
+**Question.** Can a small zero-initialised input gate teach frozen 4-bit Muse to use a second
+(or third) pass over L16–31?
+
+**Architecture.** `experiments/muse_n_tools.py::LoopGate` (2.7M params):
+- pass 1 input = `h_in` (hidden after layer 15)
+- pass p≥2 input:
+  `h_in + clip(g ⊙ (rms_match(s_prev) − h_in), 0.4·‖h_in‖)` where `s_prev` is the previous
+  band output, `rms_match` rescales it to `h_in`'s RMS, and
+  `g = W2(tanh(W1([norm(h_in); norm(s_hat)])))` with `W1: 13312→136`, `W2: 136→6656`
+  (bias yes), `W2` zero-initialised. At init the correction is exactly zero.
+  (Post-Training Loops, arXiv:2612.36244; Looped-Qwen4 v2.2 geometry.)
+- Final residual after the last pass goes through the normal coda L32–51.
+
+**Identity check.** Before training: `max|logit T=1 − logit T=2| = 0.000e+00` on an eval
+example; held-out T=1 NLL 1.1739 == T=2 NLL 1.1739 (1,174 target tokens).
+
+**Data.** GSM8K train (`data/gsm8k_train.jsonl`, 7,473 rows from openai/grade-school-math),
+calculator annotations stripped, ending `#### N<|eot|>`. Prompt = direct-answer channel
+("Solve … step by step. Put the final answer after ####." + question). Usable rows 7,469
+(target tokens mean 77.0, p95 146; prompt mean 228.2 tokens); deterministic shuffle seed 0;
+first 512 rows train, last 200 rows held-out eval pool (disjoint). Loss: token-level CE on
+target tokens only (B=1, no padding).
+
+**Optimisation.** AdamW lr 1e-3, betas (0.9, 0.98), weight decay 0, 180 steps (one row per
+step; step 1 = shuffled row 1), band L16–31, T=2, rank 136. Checkpoints every 30 steps to
+`adapters/muse_recurrence_v0/` (gate.safetensors + adapter_config.json); logs to
+`logs/train_muse_recurrence_v0.stdout.log` and `logs/muse_recurrence_v0_train.json`.
+Smoke (2 steps) verified ~4.4 s/step: `adapters/muse_recurrence_v0_smoke/`.
+
+**Post-training evaluation.** Same script evaluates held-out NLL on 16 rows at T=1, T=2, T=3
+(teacher-forced, 1,174 target tokens). After that, `experiments/run_bridge_evals.sh` scores
+MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) using
+`eval_mc.py --gate`.
+
+## E3 — Muse-Engram v1 (hash n-gram graft, scaffold implemented)
+
+**Code.** `experiments/engram_muse.py` + `experiments/train_engram.py`.
+- `MuseEngram`: shared embedding table `[heads·rows, dim]` (default 4 × 2^18 × 32 = 33.5M
+  params, float32), per-head orders [2,3,2,3], odd polynomial hash coefficients per position
+  and salt mod rows; `lookup(ids)` returns concatenated head vectors.
+- Read sites default `[0, 11, 19, 27]` (0 = after embedding norm, i = before layer i). Each
+  site has a zero-initialised bottleneck gate (hidden+engram_dim → 64 → hidden, tanh,
+  output zero-init, correction capped at 0.5·rms(h)).
+- Init identity by construction; check `max|logit base − logit engram|` printed before
+  training. Trainable = table + gates only; base frozen.
+- Training objective: same direct-channel GSM8K-train SFT as E1; eval: held-out NLL (new
+  text). MMLU via `eval_mc.py --engram adapters/muse_engram_v0` (optional).
+- Status: code written; smoke/pilot to run after E1 frees the GPU.
+
+## E4 — DFlash2 pass-aware adapter (planned)
+
+1. Zero-shot: measure acceptance on a fixed 30-prompt suite with looped Muse reading
+   last-pass rows at target layers 1/13/25/37/49.
+2. If acceptance drops > 3 pp: rank-8–16 LoRA on the 5-layer draft or affine input
+   calibration, trained on cached looped hidden states (draft CE). Draft is 1.7 GB.
+
+## E5 — Splash 1.9.2 vision
+
+- Upgraded via brew: 1.9.1 → 1.9.2 (affine-quantized MLX vision towers now serve images).
+- Test card: `evals/vision_test_card.png` (720×420; blue square, red circle, green triangle,
+  ALPHA-7); script `experiments/splash_vision_test.py` (ephemeral Splash on port 8010, draft =
+  Meta packed INT4 assistant, target = our vD MLX folder, no `--language-only`).
+- **Result (2026-12-25):** HTTP 200, 3.08 s latency, 570 prompt tokens → 182 completion
+  tokens; answer correctly identified blue square top-left, red circle top-right, inverted
+  green triangle bottom-left, `ALPHA-7` and the caption. Server ready in 68.9 s while the
+  bridge SFT was sharing the GPU (memory-pressure warnings only). One composite card passed;
+  three S4 cards pending. Wrapper `~/.local/bin/splash` backed up and patched for `-muse`
+  (no `--language-only`, expected input `text, image`).
+- Result JSON: `evals/splash_vision_result.json`; server log `logs/splash_vision_server.log`.
+
+## E6 / E7 — Relay-LoRA and 2×2 interaction (planned)
+
+Not started. Criteria and thresholds are in `docs/PREREGISTRATION.md`.

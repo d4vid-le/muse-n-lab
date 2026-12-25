@@ -1,0 +1,49 @@
+{
+ "test": "splash_1.9.2_vision_test_card",
+ "timestamp": "2026-12-25T18:18:06",
+ "model_id": "local/muse-glimmer-1.5-30b-int4-abliterated",
+ "splash_version": "Splash 1.9.2",
+ "boot_s": 68.9,
+ "http_status": 200,
+ "latency_s": 3.08,
+ "usage": {
+  "prompt_tokens": 570,
+  "completion_tokens": 182,
+  "total_tokens": 752,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "prefix_tokens": 0,
+   "state_source": null,
+   "lost_state": false,
+   "reuse_end": "nothing_matched",
+   "reuse_end_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "timings": {
+  "prompt_n": 570,
+  "prompt_ms": 1000.992,
+  "prompt_per_second": 569.4351203606024,
+  "predicted_n": 182,
+  "predicted_ms": 1988.304,
+  "predicted_per_second": 91.0323572250521,
+  "cache_n": 0,
+  "draft_n": 404,
+  "draft_n_accepted": 153
+ },
+ "model": "local/muse-glimmer-1.5-30b-int4-abliterated",
+ "choices": [
+  {
+   "index": 0,
+   "message": {
+    "role": "assistant",
+    "content": "Here is a complete inventory of the image:\n\n**Background**\n*   Off-white / cream rectangle filling the entire image.\n\n**Geometric Shapes (3 total)**\n\n1.  **Blue Square**\n    *   Position: Top-left quadrant\n    *   Description: Solid, filled square.\n\n2.  **Red Circle**\n    *   Position: Top-right quadrant\n    *   Description: Solid, filled circle.\n\n3.  **Green Triangle**\n    *   Position: Bottom-left quadrant\n    *   Description: Solid, filled, pointing downward (inverted triangle).\n\n**Text**\n\n*   **Large, bold, black, sans-serif text** in the bottom-right quadrant:\n    > ALPHA-7\n\n*   **Smaller, dark gray, sans-serif text** directly below \"ALPHA-7\":\n    > vision card \u00b7 Muse-N lab \u00b7 2026-12-25"
+   },
+   "finish_reason": "stop"
+  }
+ ],
+ "raw_preview": null,
+ "server_log_tail": "ations for the best performance, or pass --max-memory to limit Splash's memory\n18:17:44 Warming up \u00b7 12 of 14 steps\n18:17:44 Warming up \u00b7 13 of 14 steps\n18:17:45 Setting up the Neural Engine FFN split (splash serve --disable-ane keeps the FFN on the GPU).\n18:17:45 The Neural Engine FFN split's calibration was taken on a busier Mac (its mixer 9.8 ms a full chunk's layer, 3.3 now); the start calibrates it again.\n18:18:02 Warning \u00b7 Neural Engine FFN split stopped (its Metal command was not submitted: not enough free memory to start (1574 MiB reclaimable, 12603 MiB more by swapping, 2048 MiB protected for macOS, system pressure critical): close other applications for the best performance, or pass --max-memory to limit Splash's memory); the GPU runs the prefill FFN alone until the engine restarts.\n18:18:02 Warning \u00b7 Neural Engine FFN split unavailable (not enough free memory to start (1574 MiB reclaimable, 12603 MiB more by swapping, 2048 MiB protected for macOS, system pressure critical): close other applications for the best performance, or pass --max-memory to limit Splash's memory); the GPU runs the prefill FFN alone. --disable-ane silences this line.\n18:18:02 Warming up \u00b7 14 of 14 steps\n18:18:02 Runtime precision on GPU family 10 with 20 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states none (--cached-states), activations auto, int8 in the projections of every step (--activations).\n18:18:02 Memory: growth paused; waiting=0; suspended=0\n18:18:02 Ready \u00b7 local/muse-glimmer-1.5-30b-int4-abliterated \u00b7 context 32K \u00b7 http://127.0.0.1:8033\n18:18:03 Reasoning effort \u00b7 none renders as low, as the chat template of local/muse-glimmer-1.5-30b-int4-abliterated rejects none: a request at none writes no reasoning, as no call may start\n18:18:03 Memory: in-service claim of request 1 needs 68.3 MiB: met past the host (0.0 MiB now, 0.0 later)\n18:18:03 Started \u00b7 request 1 \u00b7 input 570 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort none\n18:18:03 Memory: in-service claim of request 1 needs 7.3 MiB, 1 state buffers: met past the host (0.0 MiB now, 0.0 later)\n18:18:03 Metal created pipeline copy_rows_bf16_f32 while serving, in 31.0125 ms\n18:18:04 TTFT of request 1: 1006.74 ms: own prefill 1002.57, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 4.17067\n18:18:04 Memory: growth available; resource wait cleared\n18:18:06 Done \u00b7 request 1 \u00b7 input 570 \u00b7 cached 0 \u00b7 output 182 \u00b7 TTFT 1.0s \u00b7 91.0 tok/s \u00b7 6.5 tok/cycle\n"
+}

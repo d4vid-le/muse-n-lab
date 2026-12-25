@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse-N — Pattern × Loop Lab</title>
+  <meta name="description" content="Muse-N Lab: giving a frozen 4-bit Muse-Glimmer 1.5 30B model a hash n-gram pattern table and a between-pass recurrence loop, with a pass-aware DFlash2 drafter and Splash vision.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="Muse-N home">
+      <img src="assets/mark.svg" alt="" width="34" height="34">
+      <span class="brand-word">MUSE<span>-N</span></span>
+      <span class="brand-sub">Pattern × Loop Lab</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#bet">The Bet</a>
+      <a href="#system">System</a>
+      <a href="#arms">Arms</a>
+      <a href="#criteria">Criteria</a>
+      <a href="#scorecard">Scorecard</a>
+      <a href="#results">Lab Log</a>
+      <a href="#provenance">Provenance</a>
+    </nav>
+    <div class="top-status">
+      <span class="pill running" id="status-pill"><span class="dot"></span><span id="status-text">RUNNING</span></span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow" id="hero-eyebrow">Lab Note 001 · Opened 2026-12-25</div>
+        <h1 id="hero-title">Pattern memory + a reasoning loop, bolted onto a <span class="grad">frozen 30B model.</span></h1>
+        <p class="lede" id="hero-lede"></p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#scorecard">Open scorecard <span aria-hidden="true">→</span></a>
+          <a class="btn" href="#criteria">Pre-registered criteria</a>
+          <a class="btn" href="#system">How Muse-N works</a>
+        </div>
+        <div class="hero-stats" id="hero-stats"></div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/hero.svg" alt="Muse-N — Pattern × Loop Lab: three loop passes drawn as a glowing coil beside the MUSE-N wordmark." width="1200" height="675">
+        <figcaption><span>MUSE-N / PATTERN × LOOP</span><span id="hero-updated">generated locally · no external requests</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- THE BET -->
+    <section class="block" id="bet">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 — Hypothesis &amp; the bet</div>
+          <h2>What we're betting on</h2>
+          <p class="section-desc">Four falsifiable claims, locked before training. One of them is the headline: the loop cuts thinking tokens on structured work; the pattern table is the experimental twist.</p>
+        </div>
+        <div class="section-num">PREREG <span id="prereg-ver">v1.0</span></div>
+      </div>
+      <div class="grid grid-2" id="bet-grid"></div>
+      <div class="falsifiers">
+        <h3>What would prove us wrong</h3>
+        <ul id="falsifiers"></ul>
+      </div>
+    </section>
+
+    <!-- SYSTEM -->
+    <section class="block" id="system">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 — System</div>
+          <h2>Anatomy of Muse-N</h2>
+          <p class="section-desc" id="system-desc"></p>
+        </div>
+      </div>
+
+      <div class="loop-explorer">
+        <div class="card loop-stage">
+          <div class="stage-top">
+            <div class="stage-title">Muse text tower · 52 layers · 13 motifs of [sliding ×3, global]</div>
+            <div class="seg" id="pass-toggle" role="group" aria-label="Loop passes">
+              <button type="button" data-t="1" class="active">T = 1</button>
+              <button type="button" data-t="2">T = 2</button>
+              <button type="button" data-t="3">T = 3</button>
+            </div>
+          </div>
+          <div class="loop-canvas">
+            <div class="row-labels" aria-hidden="true"><span>S</span><span>S</span><span>S</span><span>G</span></div>
+            <div class="motifs" id="loop-grid"></div>
+          </div>
+          <div class="legend">
+            <span><i></i>Layer (single pass)</span>
+            <span><i class="t"></i>Loop band L16–31 (4 motifs)</span>
+            <span><i class="g"></i>Global attention layer (19, 23, 27, 31)</span>
+            <span id="loop-legend-note"></span>
+          </div>
+        </div>
+        <div class="loop-side" id="loop-stats"></div>
+      </div>
+
+      <div class="basefacts mt-16" id="base-facts"></div>
+      <div class="grid grid-2 mt-16" id="organ-grid"></div>
+    </section>
+
+    <!-- ARMS -->
+    <section class="block" id="arms">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 — Experiment arms</div>
+          <h2>One model, eight arms</h2>
+          <p class="section-desc">Every arm uses the same frozen base weights, the same draft and the same evaluation harness. A zero-gate bridge must reproduce T=1 before training counts.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Arm</th><th>Family</th><th>What it is</th><th>Status</th></tr></thead>
+          <tbody id="arms-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CRITERIA -->
+    <section class="block" id="criteria">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 — Evaluation criteria · pre-registered</div>
+          <h2>How we'll know if it actually worked</h2>
+          <p class="section-desc">Locked before training. Primary endpoints, secondary readouts and guardrails; all thresholds were fixed in <span class="mono">docs/PREREGISTRATION.md</span> and hashed into this page.</p>
+        </div>
+        <div class="section-num">SHA-256 <span class="hash" id="prereg-hash">—</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Kind</th><th>Endpoint</th><th>Benchmark (frozen)</th><th>Metric</th><th>Win / guard threshold</th></tr></thead>
+          <tbody id="criteria-body"></tbody>
+        </table>
+      </div>
+
+      <div class="criteria-grid mt-16">
+        <div class="card">
+          <h3 class="mini-h">Decision rule</h3>
+          <ul class="crit-list" id="decision-list"></ul>
+        </div>
+        <div class="card">
+          <h3 class="mini-h">Statistical protocol</h3>
+          <ul class="crit-list" id="stats-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCORECARD -->
+    <section class="block" id="scorecard">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">05 — Scorecard</div>
+          <h2>Current Muse vs post-experiment Muse</h2>
+          <p class="section-desc">The incumbent baseline, measured (not estimated). Post-experiment arms fill in as runs land; empty cells say <em>pending</em> on purpose.</p>
+        </div>
+        <div class="section-num" id="generated-at"></div>
+      </div>
+
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter scorecard"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cluster</th><th>Metric</th><th>vD incumbent</th><th>Reference</th><th>Δ / note</th><th>Source · date</th></tr></thead>
+          <tbody id="baseline-body"></tbody>
+        </table>
+      </div>
+      <div class="pending-box" id="pending-box" hidden></div>
+
+      <div class="score-charts">
+        <div class="card chart-card">
+          <h3>MMLU-100 · 5-shot · logit-scored direct channel</h3>
+          <p>Same 100-question seed-0 sample; bars from measured runs only.</p>
+          <div id="chart-mmlu"></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Primary outcome — thinking-token ratio (A4 / A1)</h3>
+          <p>Target ≤ 0.70 with accuracy non-inferior within −2 pp. Populates when the bridge runs.</p>
+          <div id="chart-ratio"></div>
+        </div>
+      </div>
+
+      <div class="eval-ledger">
+        <h3 class="mini-h">Measured eval ledger — raw runs compiled from <span class="mono">evals/</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Run label</th><th>Arm</th><th>Dataset</th><th>n</th><th>Correct</th><th>Accuracy</th><th>Config</th><th>Elapsed</th><th>File</th></tr></thead>
+            <tbody id="eval-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-16">
+        <div class="card">
+          <h3 class="mini-h">Training runs — trainable organs</h3>
+          <div id="train-panel"></div>
+        </div>
+        <div class="card">
+          <h3 class="mini-h">Benchmark suite &amp; data status</h3>
+          <div class="table-wrap" style="border:0;background:transparent">
+            <table>
+              <thead><tr><th>Suite</th><th>Cluster</th><th>n</th><th>Status</th></tr></thead>
+              <tbody id="tasks-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS / LAB LOG -->
+    <section class="block" id="results">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">06 — Lab log</div>
+          <h2>What happened, in order</h2>
+          <p class="section-desc">Dated entries; rejected ideas and nulls stay here. Pre-lab work is labelled as such.</p>
+        </div>
+      </div>
+      <div class="timeline" id="runs-list"></div>
+
+      <div class="mt-24">
+        <h3 class="mini-h">Experiment registry</h3>
+        <div class="grid grid-3" id="experiments-grid"></div>
+      </div>
+    </section>
+
+    <!-- PROVENANCE -->
+    <section class="block" id="provenance">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">07 — Provenance &amp; reproducibility</div>
+          <h2>Everything traces to a file</h2>
+          <p class="section-desc">Hashes of the locked documents and trained adapters, the environment, and the exact commands to reproduce a number.</p>
+        </div>
+      </div>
+      <div class="prov-grid">
+        <div class="card">
+          <h3 class="mini-h">Identity &amp; hashes</h3>
+          <div class="kv" id="meta-hashes"></div>
+        </div>
+        <div class="card">
+          <h3 class="mini-h">Environment &amp; model</h3>
+          <div class="kv" id="env-list"></div>
+        </div>
+      </div>
+      <div class="mt-16">
+        <h3 class="mini-h">Artifacts</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Artifact</th><th>Kind</th><th>SHA-256</th><th>Bytes</th></tr></thead>
+            <tbody id="artifacts-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mt-16 card">
+        <h3 class="mini-h">Reproduce the baseline (oMLX bundled Python 3.11 · MLX 0.32.5)</h3>
+        <pre class="cmd"><span class="c"># from muse-n-lab/ · model bundle in models/</span>
+PY=/Applications/oMLX.app/Contents/Resources/Python/cpython-3.11/bin/python3.11
+export PYTHONPATH=/Applications/oMLX.app/Contents/Resources/Python/framework-mlx-base/lib/python3.11/site-packages
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+$PY experiments/eval_mc.py --dataset mmlu --n 100 --seed 0 --passes 1 \
+    --label vD_T1_mmlu100 --out evals/vD_T1_mmlu100.json
+$PY experiments/train_bridge.py --steps 60 --passes 2 --band 16 32 --rank 136
+python3 scripts/compile_results.py   <span class="c"># rebuild site/data/lab-data.js</span></pre>
+      </div>
+    </section>
+
+    <!-- CHARTER -->
+    <section class="block" id="charter">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">08 — Lab charter</div>
+          <h2>Rules of the lab</h2>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <ol class="charter-list" id="charter-list"></ol>
+        <div>
+          <h3 class="mini-h">Glossary</h3>
+          <div class="glossary" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <noscript>Muse-N's scorecard is rendered from local data (site/data/lab-data.js). Enable JavaScript, or read data/results.json in the lab repository.</noscript>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="f-brand"><img src="assets/mark.svg" alt=""> MUSE-N · Pattern × Loop Lab</div>
+    <div class="footer-meta">
+      <div>Static page · zero external requests · no trackers · no keys or personal paths</div>
+      <div>Data compiled from <span class="mono">data/lab.json</span>, <span class="mono">evals/</span>, <span class="mono">logs/</span> · <span id="footer-generated">—</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="data/lab-data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+ "kind": "muse_recurrence_inputgate_v0",
+ "hidden": 6656,
+ "rank": 136,
+ "cap": 0.4,
+ "band": [
+  16,
+  32
+ ],
+ "passes": 2,
+ "steps": 180,
+ "lr": 0.001,
+ "train_size": 512,
+ "source_model": "models/Muse-Glimmer-1.5-30B-INT4-DFlash2-oMLX-4bit-abliterated-exp/Muse-Glimmer-1.5-30B-INT4-MLX-abliterated",
+ "data": "data/gsm8k_train.jsonl",
+ "timestamp": "2026-12-25T18:20:07"
+}

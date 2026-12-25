@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="MUSE-N — Pattern × Loop Lab">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060f15"/>
+      <stop offset="0.55" stop-color="#0a1721"/>
+      <stop offset="1" stop-color="#0c1a1f"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#39e6c4" stop-opacity="0.24"/>
+      <stop offset="0.55" stop-color="#2bb7e6" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb454" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#39e6c4"/>
+      <stop offset="1" stop-color="#28a8e0"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6fe0cf"/>
+      <stop offset="1" stop-color="#ffd27a"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb454"/>
+      <stop offset="1" stop-color="#ff7a59"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#9ad7e6" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="#8fd8e6" fill-opacity="0.14"/>
+    </pattern>
+    <filter id="glow" x="-40%" y="-120%" width="180%" height="340%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowSoft" x="-40%" y="-120%" width="180%" height="340%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="frame"><rect x="0" y="0" width="1200" height="675" rx="18"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="675" fill="url(#bg)"/>
+    <rect width="1200" height="675" fill="url(#grid)"/>
+    <rect x="0" y="430" width="620" height="245" fill="url(#dots)" opacity="0.7"/>
+    <circle cx="885" cy="315" r="345" fill="url(#glowA)"/>
+    <circle cx="1010" cy="455" r="230" fill="url(#glowB)"/>
+
+    <!-- wordmark block -->
+    <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+      <rect x="64" y="64" width="30" height="3" fill="#39e6c4"/>
+      <text x="106" y="70" font-size="15" letter-spacing="4.2" fill="#83a7b3" font-weight="600">LAB NOTE 001 · 2026</text>
+      <text x="58" y="300" font-size="142" font-weight="800" letter-spacing="-4" fill="#f1f7f5">MUSE<tspan fill="#39e6c4">-N</tspan></text>
+      <text x="66" y="352" font-size="25" letter-spacing="9.5" fill="#9fc3cd" font-weight="500">PATTERN × LOOP LAB</text>
+      <line x1="66" y1="392" x2="500" y2="392" stroke="#2c4b55" stroke-width="1"/>
+      <text x="66" y="428" font-size="16.5" fill="#7e9ba5" letter-spacing="0.4">Frozen 4-bit base · zero-LoRA bridge · hash n-gram memory</text>
+      <text x="66" y="455" font-size="16.5" fill="#7e9ba5" letter-spacing="0.4">Pass-aware DFlash2 · Muse vision on Splash</text>
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#5f8390" letter-spacing="1.2">
+        <text x="66" y="566">52 LAYERS · 13 MOTIFS · BAND L16–31</text>
+        <text x="66" y="590">T ∈ {1, 2, 3} · 68 / 84 LAYER VISITS · 30B INT4</text>
+        <text x="66" y="614">HYPOTHESIS LOCKED · RUNNING</text>
+      </g>
+    </g>
+
+    <!-- coil of three loop passes -->
+    <g transform="translate(872 310) rotate(-16)">
+      <g fill="none" stroke-linecap="round">
+        <ellipse cx="0" cy="-66" rx="178" ry="64" stroke="url(#g3)" stroke-width="11" filter="url(#glow)" opacity="0.95"/>
+        <ellipse cx="0" cy="0" rx="178" ry="64" stroke="url(#g2)" stroke-width="9" opacity="0.95"/>
+        <ellipse cx="0" cy="66" rx="178" ry="64" stroke="url(#g1)" stroke-width="8" filter="url(#glowSoft)" opacity="0.95"/>
+      </g>
+      <!-- gate nodes -->
+      <g fill="#08131a" stroke-width="3">
+        <circle cx="178" cy="-66" r="8" stroke="#ffb454"/>
+        <circle cx="178" cy="0" r="7" stroke="#ffd27a"/>
+        <circle cx="178" cy="66" r="7" stroke="#39e6c4"/>
+        <circle cx="-90" cy="-66" r="4.5" stroke="#ffb454" stroke-width="2"/>
+        <circle cx="-90" cy="0" r="4.5" stroke="#ffd27a" stroke-width="2"/>
+        <circle cx="-90" cy="66" r="4.5" stroke="#39e6c4" stroke-width="2"/>
+      </g>
+    </g>
+
+    <!-- pass labels -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#8fb0ba" letter-spacing="1.4">
+      <line x1="1068" y1="196" x2="1100" y2="196" stroke="#ffb454" stroke-opacity="0.6"/>
+      <text x="1108" y="201" fill="#ffb454">PASS 3</text>
+      <line x1="1086" y1="300" x2="1100" y2="300" stroke="#ffd27a" stroke-opacity="0.6"/>
+      <text x="1108" y="305" fill="#ffd27a">PASS 2</text>
+      <line x1="1064" y1="404" x2="1100" y2="404" stroke="#39e6c4" stroke-opacity="0.6"/>
+      <text x="1108" y="409" fill="#39e6c4">PASS 1</text>
+    </g>
+
+    <!-- corner ticks -->
+    <g stroke="#2e5560" stroke-width="1.2" fill="none">
+      <path d="M 1156 40 h -26 M 1156 40 v 26"/>
+      <path d="M 44 635 h 26 M 44 635 v -26"/>
+    </g>
+    <rect x="0.5" y="0.5" width="1199" height="674" rx="18" fill="none" stroke="#1d3a44" stroke-width="1"/>
+  </g>
+</svg>
