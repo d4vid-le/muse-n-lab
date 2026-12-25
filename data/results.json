@@ -7,7 +7,7 @@
   "hypothesis": "Muse Glimmer 1.5 has no n-gram memory. Give the frozen 4-bit model a hash n-gram pattern table and a between-pass recurrence bridge over 16 middle layers, and test whether pattern memory frees the loop to cut thinking tokens on structured work at non-inferior accuracy.",
   "opened": "2026-12-25",
   "status": "RUNNING",
-  "status_detail": "Bridge pilot: held-out trace NLL −36.7% at T=2 · 0/250 prediction flips on MMLU+CMMLU · primary P1/P2 suites pending",
+  "status_detail": "Engram v1: NLL −36.8% BUT MMLU 85→72, CMMLU 66→38.7 — guardrail G1 fails, rejected in current form · bridge stays prediction-safe (0 flips)",
   "prereg_version": "v1.0",
   "incumbent": "Muse vD — abliterated (attention-only Householder α=2) + de-slopped (α=1.0)",
   "base_model": "Muse-Glimmer 1.5 30B INT4 (QAT, affine 4-bit g64, text tower) + DFlash2 draft",
@@ -37,7 +37,7 @@
   ],
   "prereg_sha256": "6d5e8055897b0d9ef6e2e44e60df29114c1e3e0a968f29e050ac78f6f689c254",
   "hypothesis_sha256": "1d6fe0985b3f866ea1efee716f707923e41ecdf325d9d11c5ff0d614fbb7981d",
-  "generated_at": "2026-12-25T18:30:51-0500"
+  "generated_at": "2026-12-25T18:42:59-0500"
  },
  "bet": [
   {
@@ -137,10 +137,10 @@
     "id": "engram",
     "name": "Muse-Engram",
     "role": "The pattern table",
-    "status": "design locked · pending",
+    "status": "v1 pilot rejected (G1 fail) · redesign queued",
     "params": "34M starter (4 heads × 2^18 rows × 32d) → 268M (8 × 2^19 × 64d)",
     "where": "Hash bigram/trigram lookup; shared table read at several sites through zero-init channel gates",
-    "body": "Muse has no n-gram table (2,872 tensors checked: 0 ngram/engram/ple). Engram (2601.07372) and N-gram PLE (2612.13575) show hash n-gram memory relieves early layers from static reconstruction; Chorus (2611.23386) shows one shared table read per-layer beats Engram with 87% smaller tables; incremental training (2611.20415) shows tables can be trained onto a frozen model.",
+    "body": "Muse has no n-gram table (2,872 tensors checked: 0 ngram/engram/ple). First pilot (37.0M params, sites 0/11/19/27, 120 steps on GSM8K-train) cut held-out trace NLL by 36.8% but broke knowledge MCQs: MMLU-100 85→72, CMMLU-150 66→38.7. Rejected under guardrail G1; next design mixes general text, lowers gate capacity/lr and re-checks domain vs general NLL (Engram 2601.07372; N-gram PLE 2612.13575; Chorus 2611.23386).",
     "data": "Domain corpus (code, tool traces, math, docs) + general text; sparse-row optimizer."
    },
    {
@@ -205,14 +205,14 @@
    "id": "A5",
    "name": "vD + Muse-Engram, T=1",
    "family": "pattern",
-   "desc": "Hash n-gram table + multi-site channel gates, frozen base.",
-   "status": "planned"
+   "desc": "Muse-Engram v1 (37.0M params, 120 SFT steps on GSM8K-train): held-out NLL 1.1739 → 0.7417 (−36.8%) BUT MMLU-100 72/100 (85→72, −13.0 pp) and CMMLU-150 58/150 (66→38.7%, −27.3 pp). REJECTED in current form — guardrail G1 (Δ ≥ −1.5 pp) fails badly.",
+   "status": "rejected (G1 fail)"
   },
   {
    "id": "A6",
    "name": "vD + Muse-Engram + bridge T=3",
    "family": "combined",
-   "desc": "Full Muse-N contender: pattern memory × recurrence.",
+   "desc": "Full Muse-N contender: Engram table + bridge T=3. On hold: Engram v1 must first pass knowledge guardrails (mixed general corpus / smaller gates / fewer sites) before the 2×2 test.",
    "status": "planned"
   },
   {
@@ -252,9 +252,9 @@
    "id": "E3",
    "title": "Muse-Engram graft",
    "question": "Can a post-hoc hash n-gram table with read gates improve held-out domain NLL on a frozen, non-Engram model — and does it amplify the loop gain?",
-   "status": "planned",
-   "badge": "PLANNED",
-   "artifact": "—"
+   "status": "pilot rejected — G1 failed (MMLU −13, CMMLU −27.3)",
+   "badge": "REJECTED",
+   "artifact": "evals/A5_engram_T1_mmlu100.json · evals/A5_engram_T1_cmmlu150.json · logs/muse_engram_v0_train.json"
   },
   {
    "id": "E4",
@@ -409,14 +409,14 @@
    "name": "MMLU-100 · 5-shot · logit-scored",
    "cluster": "knowledge",
    "n": 100,
-   "status": "measured: vD 85.0%, loop T=2 85.0% (same 100 preds)"
+   "status": "vD 85.0% · loop 85.0% · gate T2/T3 85.0% · Engram 72.0% (rejected)"
   },
   {
    "id": "cmmlu",
    "name": "CMMLU-150 · 0-shot · logit-scored",
    "cluster": "knowledge",
    "n": 150,
-   "status": "measured: vD 66.0% · loop T=2 66.0% (150/150 same preds)"
+   "status": "vD 66.0% · loop 66.0% · gate T2/T3 66.0% · Engram 38.7% (rejected)"
   },
   {
    "id": "aime",
@@ -744,6 +744,18 @@
   },
   {
    "date": "2026-12-25",
+   "badge": "MEASURED",
+   "title": "Muse-Engram v1 pilot trained: held-out NLL 1.1739 → 0.7417 (−36.8%) with zero extra passes",
+   "text": "37.0M trainable params: hash n-gram table (4 heads, orders 2/3, 2^18 rows, dim 32) + zero-init rank-64 read gates at sites 0/11/19/27, base frozen. Identity at init 0.000e+00. 120 steps in 216.7 s (1.81 s/step); held-out GSM8K-trace NLL matches the loop bridge's gain (−36.8% vs −36.7%) without any extra layer visits. MMLU-100 and CMMLU-150 evals running."
+  },
+  {
+   "date": "2026-12-25",
+   "badge": "REJECTED",
+   "title": "Muse-Engram v1 pilot: held-out NLL −36.8%, but MMLU 85→72 and CMMLU 66→38.7 — guardrail G1 fails",
+   "text": "A5_engram_T1_mmlu100: 72/100 (72.0%) vs vD 85.0% (−13.0 pp, 179 s). A5_engram_T1_cmmlu150: 58/150 (38.7%) vs vD 66.0% (−27.3 pp, 80 s). The 37M-param hash table + four read gates matches the loop bridge's held-out trace NLL gain (−36.8% vs −36.7%) yet severely degrades knowledge MCQs — rejected in current form under guardrail G1. Contrast: the loop gate moved 0/500 knowledge predictions. Next: safer Engram recipe (general-text mix, lower gate capacity/lr, fewer sites, S2 domain-vs-general NLL) before any 2×2 combination."
+  },
+  {
+   "date": "2026-12-25",
    "badge": "PLANNED",
    "title": "Muse-Engram · DFlash2 pass adapter · relay LoRA",
    "text": "Designs and thresholds locked in PREREGISTRATION v1.0. Engram graft code scaffolded (experiments/engram_muse.py, experiments/train_engram.py). DFlash2 pass-aware adapter and Engram SFT pilot are the next runs after the gate evals."
@@ -875,6 +887,50 @@
    }
   },
   {
+   "file": "evals/A5_engram_T1_cmmlu150.json",
+   "label": "A5_engram_T1_cmmlu150",
+   "arm": "A5",
+   "dataset": "cmmlu",
+   "n": 150,
+   "correct": 58,
+   "acc": 0.38666666666666666,
+   "passes": 1,
+   "band": null,
+   "gate": null,
+   "elapsed_s": 79.8,
+   "timestamp": "2026-12-25T18:41:44",
+   "compare": {
+    "baseline_label": "vD_T1_cmmlu150",
+    "n": 150,
+    "both": 49,
+    "only_arm": 9,
+    "only_base": 50,
+    "same_pred": 75
+   }
+  },
+  {
+   "file": "evals/A5_engram_T1_mmlu100.json",
+   "label": "A5_engram_T1_mmlu100",
+   "arm": "A5",
+   "dataset": "mmlu",
+   "n": 100,
+   "correct": 72,
+   "acc": 0.72,
+   "passes": 1,
+   "band": null,
+   "gate": null,
+   "elapsed_s": 178.9,
+   "timestamp": "2026-12-25T18:40:23",
+   "compare": {
+    "baseline_label": "vD_T1_mmlu100",
+    "n": 100,
+    "both": 66,
+    "only_arm": 6,
+    "only_base": 19,
+    "same_pred": 69
+   }
+  },
+  {
    "file": "evals/vD_T1_cmmlu150.json",
    "label": "vD_T1_cmmlu150",
    "arm": "A1",
@@ -979,6 +1035,523 @@
   }
  ],
  "training_runs": [
+  {
+   "file": "logs/muse_engram_v0_train.json",
+   "tag": "muse_engram_v0",
+   "config": {
+    "steps": 120,
+    "start": 0,
+    "lr": 0.002,
+    "heads": 4,
+    "rows": 262144,
+    "dim": 32,
+    "sites": [
+     0,
+     11,
+     19,
+     27
+    ],
+    "rank": 64,
+    "max_target": 256,
+    "max_len": 512,
+    "train_size": 512,
+    "n_eval": 16,
+    "save_every": 30,
+    "tag": "muse_engram_v0"
+   },
+   "first_loss": 1.1152952909469604,
+   "last_loss": 1.0155307054519653,
+   "total_steps": 120,
+   "sec_per_step_mean": 1.78,
+   "post_eval": {
+    "base_nll": 1.1738959388899437,
+    "engram_nll": 0.7416541884562835,
+    "tokens": 1174
+   },
+   "loss_curve": [
+    {
+     "step": 1,
+     "loss": 1.1153
+    },
+    {
+     "step": 2,
+     "loss": 1.0539
+    },
+    {
+     "step": 3,
+     "loss": 0.8735
+    },
+    {
+     "step": 4,
+     "loss": 1.1084
+    },
+    {
+     "step": 5,
+     "loss": 1.0262
+    },
+    {
+     "step": 6,
+     "loss": 0.5631
+    },
+    {
+     "step": 7,
+     "loss": 0.6679
+    },
+    {
+     "step": 8,
+     "loss": 0.7511
+    },
+    {
+     "step": 9,
+     "loss": 0.5374
+    },
+    {
+     "step": 10,
+     "loss": 0.0949
+    },
+    {
+     "step": 11,
+     "loss": 0.3469
+    },
+    {
+     "step": 12,
+     "loss": 0.7069
+    },
+    {
+     "step": 13,
+     "loss": 0.4248
+    },
+    {
+     "step": 14,
+     "loss": 0.4064
+    },
+    {
+     "step": 15,
+     "loss": 0.9873
+    },
+    {
+     "step": 16,
+     "loss": 0.881
+    },
+    {
+     "step": 17,
+     "loss": 0.6188
+    },
+    {
+     "step": 18,
+     "loss": 1.2652
+    },
+    {
+     "step": 19,
+     "loss": 0.4491
+    },
+    {
+     "step": 20,
+     "loss": 0.5454
+    },
+    {
+     "step": 21,
+     "loss": 0.2132
+    },
+    {
+     "step": 22,
+     "loss": 0.54
+    },
+    {
+     "step": 23,
+     "loss": 0.6258
+    },
+    {
+     "step": 24,
+     "loss": 0.4985
+    },
+    {
+     "step": 25,
+     "loss": 0.825
+    },
+    {
+     "step": 26,
+     "loss": 1.242
+    },
+    {
+     "step": 27,
+     "loss": 0.7359
+    },
+    {
+     "step": 28,
+     "loss": 1.5131
+    },
+    {
+     "step": 29,
+     "loss": 0.9408
+    },
+    {
+     "step": 30,
+     "loss": 0.6618
+    },
+    {
+     "step": 31,
+     "loss": 0.5752
+    },
+    {
+     "step": 32,
+     "loss": 0.7291
+    },
+    {
+     "step": 33,
+     "loss": 0.5784
+    },
+    {
+     "step": 34,
+     "loss": 0.2491
+    },
+    {
+     "step": 35,
+     "loss": 0.4528
+    },
+    {
+     "step": 36,
+     "loss": 0.7637
+    },
+    {
+     "step": 37,
+     "loss": 0.3683
+    },
+    {
+     "step": 38,
+     "loss": 0.7697
+    },
+    {
+     "step": 39,
+     "loss": 1.2792
+    },
+    {
+     "step": 40,
+     "loss": 0.3088
+    },
+    {
+     "step": 41,
+     "loss": 0.3815
+    },
+    {
+     "step": 42,
+     "loss": 1.0617
+    },
+    {
+     "step": 43,
+     "loss": 0.5522
+    },
+    {
+     "step": 44,
+     "loss": 0.4985
+    },
+    {
+     "step": 45,
+     "loss": 0.7309
+    },
+    {
+     "step": 46,
+     "loss": 0.4112
+    },
+    {
+     "step": 47,
+     "loss": 0.7173
+    },
+    {
+     "step": 48,
+     "loss": 0.3659
+    },
+    {
+     "step": 49,
+     "loss": 0.6469
+    },
+    {
+     "step": 50,
+     "loss": 0.6608
+    },
+    {
+     "step": 51,
+     "loss": 0.3534
+    },
+    {
+     "step": 52,
+     "loss": 0.7652
+    },
+    {
+     "step": 53,
+     "loss": 0.8656
+    },
+    {
+     "step": 54,
+     "loss": 1.0799
+    },
+    {
+     "step": 55,
+     "loss": 0.5764
+    },
+    {
+     "step": 56,
+     "loss": 1.2354
+    },
+    {
+     "step": 57,
+     "loss": 0.9461
+    },
+    {
+     "step": 58,
+     "loss": 0.6706
+    },
+    {
+     "step": 59,
+     "loss": 1.228
+    },
+    {
+     "step": 60,
+     "loss": 0.4908
+    },
+    {
+     "step": 61,
+     "loss": 0.4904
+    },
+    {
+     "step": 62,
+     "loss": 0.5448
+    },
+    {
+     "step": 63,
+     "loss": 0.9996
+    },
+    {
+     "step": 64,
+     "loss": 0.5855
+    },
+    {
+     "step": 65,
+     "loss": 0.5905
+    },
+    {
+     "step": 66,
+     "loss": 0.7408
+    },
+    {
+     "step": 67,
+     "loss": 0.5482
+    },
+    {
+     "step": 68,
+     "loss": 0.3661
+    },
+    {
+     "step": 69,
+     "loss": 0.6611
+    },
+    {
+     "step": 70,
+     "loss": 0.6319
+    },
+    {
+     "step": 71,
+     "loss": 0.7794
+    },
+    {
+     "step": 72,
+     "loss": 0.5152
+    },
+    {
+     "step": 73,
+     "loss": 1.2566
+    },
+    {
+     "step": 74,
+     "loss": 0.446
+    },
+    {
+     "step": 75,
+     "loss": 0.8587
+    },
+    {
+     "step": 76,
+     "loss": 0.6157
+    },
+    {
+     "step": 77,
+     "loss": 0.4177
+    },
+    {
+     "step": 78,
+     "loss": 0.4969
+    },
+    {
+     "step": 79,
+     "loss": 0.5157
+    },
+    {
+     "step": 80,
+     "loss": 0.1887
+    },
+    {
+     "step": 81,
+     "loss": 0.5276
+    },
+    {
+     "step": 82,
+     "loss": 0.2219
+    },
+    {
+     "step": 83,
+     "loss": 0.7243
+    },
+    {
+     "step": 84,
+     "loss": 0.799
+    },
+    {
+     "step": 85,
+     "loss": 0.1321
+    },
+    {
+     "step": 86,
+     "loss": 0.7978
+    },
+    {
+     "step": 87,
+     "loss": 1.2658
+    },
+    {
+     "step": 88,
+     "loss": 0.8419
+    },
+    {
+     "step": 89,
+     "loss": 0.8282
+    },
+    {
+     "step": 90,
+     "loss": 0.5548
+    },
+    {
+     "step": 91,
+     "loss": 0.7632
+    },
+    {
+     "step": 92,
+     "loss": 0.9411
+    },
+    {
+     "step": 93,
+     "loss": 0.7712
+    },
+    {
+     "step": 94,
+     "loss": 0.2142
+    },
+    {
+     "step": 95,
+     "loss": 0.7407
+    },
+    {
+     "step": 96,
+     "loss": 0.5874
+    },
+    {
+     "step": 97,
+     "loss": 1.2709
+    },
+    {
+     "step": 98,
+     "loss": 0.7116
+    },
+    {
+     "step": 99,
+     "loss": 0.2784
+    },
+    {
+     "step": 100,
+     "loss": 0.8985
+    },
+    {
+     "step": 101,
+     "loss": 0.6374
+    },
+    {
+     "step": 102,
+     "loss": 0.7396
+    },
+    {
+     "step": 103,
+     "loss": 0.3934
+    },
+    {
+     "step": 104,
+     "loss": 0.8216
+    },
+    {
+     "step": 105,
+     "loss": 0.2339
+    },
+    {
+     "step": 106,
+     "loss": 1.1303
+    },
+    {
+     "step": 107,
+     "loss": 1.7231
+    },
+    {
+     "step": 108,
+     "loss": 0.6605
+    },
+    {
+     "step": 109,
+     "loss": 0.3635
+    },
+    {
+     "step": 110,
+     "loss": 0.4507
+    },
+    {
+     "step": 111,
+     "loss": 0.3085
+    },
+    {
+     "step": 112,
+     "loss": 1.2878
+    },
+    {
+     "step": 113,
+     "loss": 0.619
+    },
+    {
+     "step": 114,
+     "loss": 0.7637
+    },
+    {
+     "step": 115,
+     "loss": 0.369
+    },
+    {
+     "step": 116,
+     "loss": 0.4885
+    },
+    {
+     "step": 117,
+     "loss": 0.8071
+    },
+    {
+     "step": 118,
+     "loss": 0.8489
+    },
+    {
+     "step": 119,
+     "loss": 0.4658
+    },
+    {
+     "step": 120,
+     "loss": 1.0155
+    }
+   ],
+   "timestamp": "2026-12-25T18:42:59"
+  },
   {
    "file": "logs/muse_recurrence_v0_train.json",
    "tag": "muse_recurrence_v0",
@@ -1733,7 +2306,7 @@
      "loss": 0.5384
     }
    ],
-   "timestamp": "2026-12-25T18:30:51"
+   "timestamp": "2026-12-25T18:42:59"
   }
  ],
  "artifacts": [

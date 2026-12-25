@@ -129,7 +129,24 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
   training. Trainable = table + gates only; base frozen.
 - Training objective: same direct-channel GSM8K-train SFT as E1; eval: held-out NLL (new
   text). MMLU via `eval_mc.py --engram adapters/muse_engram_v0` (optional).
-- Status: code written; smoke/pilot to run after E1 frees the GPU.
+- **Smoke (2 steps):** identity 0.000e+00; 1.85 s/step; held-out NLL 1.7553 → 1.5851 on 2
+  rows (101 tokens).
+- **Pilot v1 (120 steps, 2026-12-25):** 37.02M trainable params (table 4 × 2^18 × 32 =
+  33.55M + 4 gates); init identity max|Δlogit| = 0.000e+00; trained 120 steps in 216.7 s
+  (1.81 s/step); held-out GSM8K-trace NLL on 16 rows (1,174 target tokens): base **1.1739**
+  → engram **0.7417** (Δ −0.4322, **−36.8%**) at T=1 with zero extra layer visits.
+  MMLU-100 / CMMLU-150 with the Engram active (`eval_mc.py --engram`) are recorded in
+  `evals/A5_engram_T1_*.json`. Adapter (148 MB fp32) stays local in
+  `adapters/muse_engram_v0/` because it exceeds GitHub's 100 MB file limit; config and
+  training log are published. Caveat: this is held-out in-distribution trace NLL, not yet
+  the S2 new-domain/general-text NLL split.
+- **Pilot v1 knowledge guardrail (MMLU-100 / CMMLU-150):** A5 Engram active at T=1 gives
+  MMLU-100 **72/100 (72.0%)** vs vD 85.0% (−13.0 pp; 178.9 s) and CMMLU-150 **58/150
+  (38.7%)** vs vD 66.0% (−27.3 pp; 79.8 s). Guardrail G1 (Δ ≥ −1.5 pp) fails badly →
+  **REJECTED in current form** despite the −36.8% held-out NLL gain. The loop bridge (A3/A4)
+  did not move knowledge predictions at all. Next Engram iteration: mix general text into
+  training, reduce gate capacity/learning rate, fewer/earlier sites, then re-test with the S2
+  new-domain vs general-text NLL split.
 
 ## E4 — DFlash2 pass-aware adapter (planned)
 

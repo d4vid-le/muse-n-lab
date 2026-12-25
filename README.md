@@ -37,6 +37,14 @@ layout plus `models/`, raw stdout logs and build screenshots.
   and CMMLU-150 at T=2 and T=3: **500/500 predictions identical to vD** (no knowledge-MCQ
   movement). Primary P1 (structured agentic/code work) and P2 (fixed-budget reasoning) are
   still unmeasured — no promotion decision yet.
+- **Muse-Engram v1 (trained):** 37.0M trainable params (hash n-gram table 4 heads × 2^18
+  rows × 32d + four zero-init rank-64 read gates at layer sites 0/11/19/27), base frozen,
+  120 SFT steps (1.81 s/step). Init identity `0.000e+00`. Held-out trace NLL **1.1739 →
+  0.7417 (−36.8%)** at T=1 with zero extra layer visits — matching the loop bridge's loss
+  gain without any loop. **But knowledge guardrail fails:** MMLU-100 85→72 (−13 pp), CMMLU-150
+  66→38.7 (−27.3 pp) → **rejected in current form** under G1; redesign queued (general-text
+  mix, smaller gates, S2 domain-vs-general NLL). Adapter (148 MB fp32) stays local (GitHub
+  100 MB limit).
 - **Splash vision fixed:** Splash 1.9.2 serves images with the vD MLX target + Meta packed
   INT4 assistant draft. Composite test card passed (blue square, red circle, inverted green
   triangle, `ALPHA-7`, caption; HTTP 200, 3.08 s). Wrapper `~/.local/bin/splash` backed up

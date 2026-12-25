@@ -113,12 +113,17 @@ def main():
     engram = None
     if args.engram:
         from engram_muse import MuseEngram, engram_forward
-        from mlx.utils import tree_unflatten as _tu
         cfg = json.load(open(os.path.join(args.engram, "engram_config.json")))
         engram = MuseEngram(cfg["hidden"], heads=cfg["heads"], rows=cfg["rows"], dim=cfg["dim"],
                             orders=tuple(cfg["orders"]), sites=tuple(cfg["sites"]), rank=cfg["rank"], pad_id=cfg["pad_id"])
         engram.coefs = cfg["coefs"]; engram.salts = cfg["salts"]
-        engram.update(_tu(list(mx.load(os.path.join(args.engram, "engram.safetensors")).items())))
+        sd = mx.load(os.path.join(args.engram, "engram.safetensors"))
+        engram.emb = sd["emb"]
+        for s in cfg["sites"]:
+            g = engram.site_gates[str(s)]
+            g.w1.weight = sd[f"site_gates.{s}.w1.weight"]
+            g.w2.weight = sd[f"site_gates.{s}.w2.weight"]
+            g.w2.bias = sd[f"site_gates.{s}.w2.bias"]
         mx.eval(engram.parameters())
         print(f"[engram] loaded {args.engram} sites {cfg['sites']} rows {cfg['rows']} heads {cfg['heads']} dim {cfg['dim']}", flush=True)
 
