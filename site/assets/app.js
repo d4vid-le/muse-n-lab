@@ -267,7 +267,7 @@
     };
     const blocks = suites.map(renderSuite).filter(Boolean);
     if (blocks.length) {
-      host.innerHTML = blocks.join("") + `<p class="subtle" style="margin:12px 0 0">Target: think-token ratio ≤ 0.70 vs A1 with accuracy non-inferior within −2 pp. State Planner full-80 missed the ratio target (HOLD); BFCL-lite and HumanEvalFix rows are pilots only. 3-seed replication pending.</p>`;
+      host.innerHTML = blocks.join("") + `<p class="subtle" style="margin:12px 0 0">Target: think-token ratio ≤ 0.70 vs A1 and accuracy non-inferiority 95% CI lower &gt; −2.0 pp. Per suite (no across-suite pooling rule pre-specified). All rows greedy, 1 seed — 3 sampling seeds pending.</p>`;
       return;
     }
     const tr = (D.training_runs || []);

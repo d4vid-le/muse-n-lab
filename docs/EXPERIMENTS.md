@@ -216,8 +216,14 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
   better, general NLL regression ≤ +0.5%) → **ACTIVE** on one training seed. **Scope caveat:**
   the NLL check uses 1,174 held-out domain target tokens and 2,040 general tokens (the same
   harness used during training), not the pre-registered **1M-token** held-out suite, and
-  repeated-text NLL is not yet measured; those remain pending. Seed-1 replication was launched
-  2026-12-25 after the A6 interaction run.
+  repeated-text NLL is not yet measured; those remain pending.
+- **Replication seed 1 (2026-12-26):** `muse_engram_v2b_rep1` — same recipe with fresh data
+  shuffle, init and hash coefficients (`--seed 1`); 100 steps in 158.8 s (1.59 s/step). Held-out
+  proxy NLL: domain **1.1295→1.0324 (−8.59%, 1,319 target tokens on its shuffled held-out
+  slice — base NLL differs from seed 0 because the shuffle changes which rows are held out)**;
+  general **2.5168→2.4725 (−1.76%, 2,040 tokens)**. MMLU-100 **85/100** (0 gained/0 lost, 99/100
+  same preds; 179.9 s), CMMLU-150 **100/150** (+0.7 pp, +2/−1, 146/150 same preds; 79.2 s).
+  Replicates seed 0 on proxy S2 + G1 (2 seeds). 1M-token S2 suite + repeated-text NLL pending.
 - A6 2×2 outcome (loop T=3 + Engram v2b): **negative interaction — REJECTED as a combination**
   (MMLU 77/100, −8.0 pp, G1 fail; NLL sub-additive). Engram v2b remains a standalone active arm;
   the loop (A4) remains the separate HOLD incumbent for P1.
@@ -278,10 +284,10 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
 - **Full-80 results (2026-12-25; all 80 frozen items, greedy, effort=low, 1 seed; `evals/A{1,3,4}_planner_full80.json`):**
   - A1 vD: **79/80 (98.75%)**, think mean **177.7** / median 168.0, forced 1, 1212.8 s (wrong: sp_008 illegal op).
   - A3 gate T=2: **77/80 (96.25%, −2.5 pp; paired bootstrap 95% CI [−7.50, +2.50] pp)**, think
-    mean **147.4** / median 135.5, **ratio 0.830 (CI [0.754, 0.910])**, 0 forced, 1422.0 s.
+    mean **147.4** / median 135.5, **ratio 0.830 (CI [0.756, 0.913])**, 0 forced, 1422.0 s.
     52 items shorter, 28 longer.
   - A4 gate T=3: **78/80 (97.5%, −1.25 pp; paired bootstrap 95% CI [−6.25, +2.50] pp)**, think
-    mean **145.9** / median 145.0, **ratio 0.821 (CI [0.749, 0.900]; median ratio 0.863)**, 0
+    mean **145.9** / median 145.0, **ratio 0.821 (CI [0.750, 0.902]; median ratio 0.863)**, 0
     forced, 1779.0 s. 54 shorter, 1 equal, 25 longer.
   - Non-inferiority rule (pre-registered): paired accuracy 95% CI lower bound > −2.0 pp. A4's CI
     lower bound is **−6.25 pp** → **fails non-inferiority** (the −1.25 pp point estimate alone is
@@ -325,7 +331,34 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
     before `def`, deleting required import lines (`from typing import List`). Fixed to keep the
     whole fenced code block; extraction self-test on canonical blocks **164/164** pass; both
     arms re-run. Pilot only (8 items, greedy, 1 seed) — encouraging signal on code repair;
-    full suite + 3 seeds pending.
+    full-164 greedy result below; 3 sampling seeds pending.
+- **HumanEvalFix full-164 results (2026-12-26; all 164 frozen Python rows, greedy, effort=low,
+  think cap 320, answer reserve 256, 1 seed; `evals/A{1,4}_hefix_full164.json`,
+  `data/p1_summary.json` via `scripts/analyze_p1.py`):**
+  - A1 vD: **155/164 (94.51%)**, think mean **118.5** / median 83.5, answer mean 185.3, gen
+    mean 312.8, forced 11, 3142.8 s.
+  - A4 gate T=3: **157/164 (95.73%)**, think mean **84.2** / median 55.0, answer mean 186.1,
+    gen mean 279.3, forced 7, 4513.4 s.
+  - Paired: both 153, A1-only 2 (Python/83, /139), A4-only 4 (Python/32, /95, /99, /124),
+    neither 5. Think tokens: 129 shorter, 5 equal, 30 longer; mean ratio **0.711** (95% CI
+    **0.647–0.776**), median ratio **0.659** (CI 0.546–0.764), gen ratio 0.893.
+  - Accuracy: raw diff **+1.22 pp** (95% CI **[−1.83, +4.27]** → non-inferiority passes, CI
+    lower > −2.0 pp). Pre-registered budget-forced metric counts truncated thinking as wrong:
+    A1 **147/164 (89.63%)** vs A4 **152/164 (92.68%)**, diff **+3.05 pp** (CI **[−0.61, +6.71]**
+    → also passes NI). The raw harness score credits forced answers; both are reported.
+  - Ratio point estimate **0.711 > 0.70** (miss by 0.011; CI crosses 0.70) → **HOLD / PARTIAL**
+    per decision rule (direction right but CI crosses threshold → one pre-registered fresh-seed
+    replication allowed). Pilot8's 0.558 was optimistic. 3 sampling seeds pending.
+- **P1 status after all three full greedy suites (per suite; no across-suite pooling rule was
+  pre-specified):**
+  | Suite | n | A4/A1 think ratio (95% CI) | Acc diff (95% CI) | ratio ≤0.70 | NI CI lower > −2 pp | Verdict |
+  |---|---|---|---|---|---|---|
+  | Agentic State Planner | 80 | 0.821 (0.750–0.902) | −1.25 pp (−6.25..+2.50) | fail | fail | fail |
+  | BFCL-lite | 120 | 0.318 (0.299–0.341) | 0.00 pp (0.00..0.00) | pass | pass | pass |
+  | HumanEvalFix | 164 | 0.711 (0.647–0.776) | +1.22 pp (−1.83..+4.27) | point miss (CI crosses) | pass | HOLD/PARTIAL |
+  Overall **P1 not met → not promoted**. 3 sampling seeds (temp 1.0, top_p 0.95, top_k 64;
+  seeds 0/1/2) are the key remaining pre-registered requirement; HumanEvalFix qualifies for a
+  fresh-seed replication under HOLD/PARTIAL.
 - **Frozen companion suites (built; model runs pending):**
   - `data/humanevalfix_python.jsonl` — 164 Python rows from BigCode HumanEvalPack test split
     (instruction + buggy code → fix; tests execute in a subprocess sandbox; SHA-256

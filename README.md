@@ -50,11 +50,14 @@ layout plus `models/`, raw stdout logs and build screenshots.
   general WikiText NLL **−3.6%** (2.5168→2.4261); MMLU-100 **83/100** (85→83, −2.0 pp) and
   CMMLU-150 **101/150** (66→67.3%, +1.3 pp). Guardrail G1 (Δ ≥ −1.5 pp each) passes CMMLU
   but MMLU misses by 0.5 pp → **HOLD**, not promoted. Adapter (137 MB fp32) stays local.
-- **Muse-Engram v2b (lightest recipe) — ACTIVE on 1 seed:** sites 0/11, rank 16, gate cap
-  0.05, lr 3e-4, 65% WikiText-2 general mix, 100 steps. Held-out domain NLL **−8.2%**
-  (1.1739→1.0779), general NLL **−1.9%** (2.5168→2.4680); MMLU-100 **85/100** (unchanged,
-  0 gained / 0 lost), CMMLU-150 **100/150** (66.7%, +0.7 pp). Passes S2 thresholds and
-  guardrail G1 → ACTIVE per decision rule (1 seed; replication pending). Adapter stays local.
+- **Muse-Engram v2b (lightest recipe) — ACTIVE, replicated on 2 seeds (proxy S2):** sites
+  0/11, rank 16, gate cap 0.05, lr 3e-4, 65% WikiText-2 general mix, 100 steps. Seed 0:
+  domain NLL **−8.2%** (1.1739→1.0779), general **−1.9%** (2.5168→2.4680); MMLU-100
+  **85/100**, CMMLU-150 **100/150** (+0.7 pp). Seed 1 (`muse_engram_v2b_rep1`): domain
+  **−8.59%** (1.1295→1.0324, its shuffled held-out slice 1,319 tok), general **−1.76%**
+  (2.5168→2.4725), MMLU 85/100, CMMLU 100/150. Both pass proxy S2 + G1. **Caveat:** proxy
+  NLL uses 1,174–1,319 domain / 2,040 general tokens vs the pre-registered **1M-token** S2
+  suite (pending; repeated-text NLL not yet measured). Adapter stays local.
 - **P1 structured-work pilot in progress:** frozen Agentic State Planner (80 items, hash
   `2dcddef3…`) built; cached looped-generation harness verified bit-exact; first-16 pilot
   **pilot result (first 16 of 80, greedy, 1 seed):** A1 vD 15/16, think mean 218.1; A3
@@ -65,11 +68,11 @@ layout plus `models/`, raw stdout logs and build screenshots.
   harness self-tested (canonical 164/164, buggy 0/164).
 - **P1 State Planner full-80 (greedy, 1 seed) — HOLD:** A1 vD **79/80 (98.75%)**, think mean
   177.7; A3 gate T=2 **77/80 (96.25%, −2.5 pp; CI [−7.50, +2.50] pp)** mean 147.4 (ratio 0.830,
-  CI [0.754, 0.910]); A4 gate T=3 **78/80 (97.5%, −1.25 pp; CI [−6.25, +2.50] pp)** mean 145.9
-  (**ratio 0.821, CI [0.749, 0.900]** — misses the ≤0.70 target and the accuracy CI lower bound
+  CI [0.756, 0.913]); A4 gate T=3 **78/80 (97.5%, −1.25 pp; CI [−6.25, +2.50] pp)** mean 145.9
+  (**ratio 0.821, CI [0.750, 0.902]** — misses the ≤0.70 target and the accuracy CI lower bound
   fails non-inferiority > −2.0 pp). The pilot-16 result was optimistic; full suite shows ~18%
-  fewer think tokens for A4, so P1 is not met. **HOLD / PARTIAL**; 3-seed replication, bridge
-  tuning, full BFCL-lite-120 and HumanEvalFix-164 still pending.
+  fewer think tokens for A4, so P1 is not met. **HOLD / PARTIAL**; 3-seed replication and
+  bridge tuning pending; BFCL full-120 and HumanEvalFix full-164 results below.
 - **Bridge v1 (InputGate + boundary mixers, A4b) — REJECTED:** same held-out NLL (−36.5%/−36.6%)
   and MMLU 85/100, but on the planner it writes the JSON plan in the reasoning channel and
   ends without a user-channel answer (0/16). v0 stays the HOLD incumbent; BFCL-lite-120 pilot
@@ -78,33 +81,49 @@ layout plus `models/`, raw stdout logs and build screenshots.
   A4 gate T=3 **20/20**, think mean **20.4** — **ratio 0.280 (−72% reasoning-channel tokens)**,
   gen mean 64.2 vs 111.9. 8/20 A4 answers used Muse's native tool-call channel
   (`to=<tool><|message|>{args}`), all verified; harness extended to parse it (first pass
-  mis-scored A4 12/20). Full 120 items + 3 seeds pending.
+  mis-scored A4 12/20). Full-120 greedy done (below); 3 sampling seeds pending.
 - **BFCL-lite full-120 — passes both P1 conditions on the full suite (greedy, 1 seed):**
   A1 vD **120/120**, think mean **73.7**; A4 gate T=3 **120/120**, think mean **23.5** —
   **ratio 0.318 (95% CI 0.299–0.341)**, gen mean 68.9 vs 114.7, 0 forced; 44/120 answers in
   Muse's native tool-call channel (all verified). Accuracy diff 0.00 pp (CI [0.00, 0.00]).
   119/120 items shorter. Lab log has the nullable nuance: State Planner full-80 still HOLD
-  (ratio 0.821, non-inferiority CI lower −6.25 pp); 3 sampling seeds and HumanEvalFix full-164
-  pending. Informational pooled planner+BFCL (n=200): ratio 0.628, acc 99.5% vs 99.0% (no
+  (ratio 0.821, non-inferiority CI lower −6.25 pp); 3 sampling seeds pending; HumanEvalFix full-164 result below. Informational pooled planner+BFCL (n=200): ratio 0.628, acc 99.5% vs 99.0% (no
   pre-specified pooling rule).
 - **HumanEvalFix pilot8 — encouraging (pilot, 1 seed):** A1 vD **8/8**, think mean **72.1**;
   A4 gate T=3 **8/8**, think mean **40.2** — **ratio 0.558 (−44%)**, gen mean 197.8 vs 229.6.
   Extraction bug fixed (was dropping import lines; canonical extraction self-test 164/164) and
-  both arms re-run. Full 164 + 3 seeds pending.
+  both arms re-run. Full-164 greedy done below; 3 sampling seeds pending.
+- **HumanEvalFix full-164 — HOLD / PARTIAL (greedy, 1 seed):** A1 vD **155/164 (94.51%)**,
+  think mean **118.5**; A4 gate T=3 **157/164 (95.73%)**, think mean **84.2** — accuracy diff
+  **+1.22 pp (95% CI −1.83..+4.27)** → non-inferiority passes; think mean ratio **0.711**
+  (95% CI **0.647–0.776**, median ratio 0.659) → **misses the ≤0.70 point target by 0.011**
+  (CI crosses the threshold). Strict pre-registered forced-as-wrong metric: A4 152/164
+  (92.68%) vs A1 147/164 (89.63%), +3.05 pp (CI −0.61..+6.71) → NI passes too. 129/164
+  items shorter; forced caps 7 vs 11. → HOLD / PARTIAL (fresh-seed replication allowed;
+  3 sampling seeds pending). Pilot8's 0.558 was optimistic.
+- **P1 after all three full greedy suites — not met, not promoted:** BFCL-120 **PASS**
+  (ratio 0.318, acc diff 0.00 pp); HumanEvalFix-164 **HOLD/PARTIAL** (ratio 0.711, NI pass);
+  State Planner-80 **FAIL** (ratio 0.821, NI CI lower −6.25 pp). Per-suite reporting only
+  (no across-suite pooling rule pre-specified). 3 sampling seeds (temp 1.0 / top_p 0.95 /
+  top_k 64) are the next pre-registered requirement; summary recomputable via
+  `scripts/analyze_p1.py` → `data/p1_summary.json`.
+- **Engram v2b seed-1 replication — replicated (proxy S2, 2 seeds):** domain NLL
+  1.1295→1.0324 (−8.59%, 1,319 tok), general 2.5168→2.4725 (−1.76%), MMLU 85/100 (unchanged),
+  CMMLU 100/150 (+0.7 pp) — matches seed 0 (see above). Still 1M-token S2 suite pending.
 - **A6 loop × Engram 2×2 — NEGATIVE (rejected as a combination):** proxy S2 NLL cells
   A1 1.1739 / A4 0.7471 / A5c 1.0779 / A6 0.7496 (domain, 1,174 tok); difference-in-differences
   **+0.0985 nats (CI 0.0788–0.1253)** → sub-additive; with the loop Engram adds ~nothing on
   domain (+0.0024) though it still helps general text (−0.0288). Combined arm **MMLU-100
   77/100 (−8.0 pp → G1 fail)**; CMMLU 98/150 (65.3%). Engram v2b alone stays ACTIVE on its
   proxy S2 + G1 (caveat: 1,174/2,040 tokens, **1M-token S2 suite pending**; seed-1 replication
-  running). Full-164 HumanEvalFix queued.
+  done above; full-164 HumanEvalFix done above).
 - **Splash vision fixed:** Splash 1.9.2 serves images with the vD MLX target + Meta packed
   INT4 assistant draft. Composite test card passed (blue square, red circle, inverted green
   triangle, `ALPHA-7`, caption; HTTP 200, 3.08 s). Wrapper `~/.local/bin/splash` backed up
   and patched for `-muse`.
-- **Next:** structured-work + fixed-budget reasoning suites, Muse-Engram SFT pilot
-  (`experiments/engram_muse.py`, `train_engram.py` scaffolded), DFlash2 pass-aware acceptance,
-  relay-LoRA, 2×2 interaction.
+- **Next:** P1 3 sampling seeds (temp 1.0 / top_p 0.95 / top_k 64; seeds 0/1/2), P2 reasoning
+  suites (AIME 2024+2025, MATH-500 L5, GPQA-Diamond — data to freeze), DFlash2 pass-aware
+  acceptance (S3), Engram 1M-token S2 suite, relay-LoRA (A7).
 
 ## Layout
 

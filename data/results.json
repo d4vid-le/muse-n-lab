@@ -7,7 +7,7 @@
   "hypothesis": "Muse Glimmer 1.5 has no n-gram memory. Give the frozen 4-bit model a hash n-gram pattern table and a between-pass recurrence bridge over 16 middle layers, and test whether pattern memory frees the loop to cut thinking tokens on structured work at non-inferior accuracy.",
   "opened": "2026-12-25",
   "status": "RUNNING",
-  "status_detail": "P1: BFCL-lite full-120 passes (A4 120/120, ratio 0.318) · State Planner full-80 HOLD (ratio 0.821; NI CI lower −6.25 pp) · HumanEvalFix pilot8 8/8 ratio 0.558 (full-164 running) · A6 loop×Engram 2×2 NEGATIVE (MMLU 77/100 −8 pp G1 fail; NLL DiD +0.0985 nats sub-additive) · Engram v2b active (proxy S2: 1,174/2,040 tok, 1M suite pending; seed-1 replication running)",
+  "status_detail": "P1 full greedy: BFCL-120 PASS (A4 120/120, ratio 0.318) · HumanEvalFix-164 HOLD/PARTIAL (A4 157/164 vs A1 155/164, acc diff +1.22 pp CI lower −1.83 → NI pass; ratio 0.711 CI 0.647–0.776 misses ≤0.70 by 0.011; strict forced-as-wrong +3.05 pp) · State Planner-80 FAIL (ratio 0.821 CI 0.750–0.902; NI CI lower −6.25 pp) → P1 not met; 3 sampling seeds pending · Engram v2b replicated on 2 seeds (proxy S2; 1M-token suite pending) · A6 loop×Engram negative (MMLU 77/100)",
   "prereg_version": "v1.0",
   "incumbent": "Muse vD — abliterated (attention-only Householder α=2) + de-slopped (α=1.0)",
   "base_model": "Muse-Glimmer 1.5 30B INT4 (QAT, affine 4-bit g64, text tower) + DFlash2 draft",
@@ -37,7 +37,7 @@
   ],
   "prereg_sha256": "6d5e8055897b0d9ef6e2e44e60df29114c1e3e0a968f29e050ac78f6f689c254",
   "hypothesis_sha256": "1d6fe0985b3f866ea1efee716f707923e41ecdf325d9d11c5ff0d614fbb7981d",
-  "generated_at": "2026-12-25T23:08:03-0500"
+  "generated_at": "2026-12-26T01:25:51-0500"
  },
  "bet": [
   {
@@ -191,15 +191,15 @@
    "id": "A3",
    "name": "vD + MuseRecurrence T=2",
    "family": "loop",
-   "desc": "Trained rank-136 InputGate (2.7M params, 180 SFT steps, GSM8K-train). Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 77/80 (96.2%, −2.5 pp vs A1; paired bootstrap 95% CI [−7.50, +2.50] pp → fails non-inferiority), think mean 147.4 (ratio 0.830, CI [0.754, 0.910]; 52 shorter / 28 longer), median 135.5, 0 forced, 1422 s → HOLD.",
+   "desc": "Trained rank-136 InputGate (2.7M params, 180 SFT steps, GSM8K-train). Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 77/80 (96.2%, −2.5 pp vs A1; paired bootstrap 95% CI [−7.50, +2.50] pp → fails non-inferiority), think mean 147.4 (ratio 0.830, CI [0.756, 0.913]; 52 shorter / 28 longer), median 135.5, 0 forced, 1422 s → HOLD.",
    "status": "full-80 measured — HOLD (−2.5 pp)"
   },
   {
    "id": "A4",
    "name": "vD + MuseRecurrence T=3",
    "family": "loop",
-   "desc": "Trained gate, third pass. Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 78/80 (97.5%, −1.25 pp point estimate; paired bootstrap 95% CI [−6.25, +2.50] pp → CI lower fails the pre-registered non-inferiority rule > −2.0 pp), think mean 145.9 (ratio 0.821, bootstrap CI [0.749, 0.900] — entirely above the ≤0.70 target; 54 shorter / 1 equal / 25 longer), median 145.0, 0 forced, 1779 s → HOLD. BFCL-lite pilot20 (greedy, 1 seed): 20/20 (100%), think mean 20.4 vs A1 72.8 (ratio 0.280), gen mean 64.2, 8/20 answered as native tool-call channels. HumanEvalFix pilot8 (greedy, 1 seed): 8/8 (100%), think mean 40.2 vs A1 72.1 (ratio 0.558), gen mean 197.8 vs 229.6. BFCL-lite full-120 (greedy, 1 seed): A1 120/120 (think μ73.7) vs A4 120/120 (think μ23.5, ratio 0.318, 95% CI 0.299–0.341; median 22.0 vs 71.0; gen μ68.9 vs 114.7; 44/120 native tool calls; 119/120 items shorter) — passes both P1 conditions on this suite (acc diff 0.00 pp, CI [0.00, 0.00]).",
-   "status": "partial — BFCL full-120 passes both P1 conditions; State Planner full-80 HOLD"
+   "desc": "Trained gate, third pass. Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 78/80 (97.5%, −1.25 pp point estimate; paired bootstrap 95% CI [−6.25, +2.50] pp → CI lower fails the pre-registered non-inferiority rule > −2.0 pp), think mean 145.9 (ratio 0.821, bootstrap CI [0.750, 0.902] — entirely above the ≤0.70 target; 54 shorter / 1 equal / 25 longer), median 145.0, 0 forced, 1779 s → HOLD. BFCL-lite pilot20 (greedy, 1 seed): 20/20 (100%), think mean 20.4 vs A1 72.8 (ratio 0.280), gen mean 64.2, 8/20 answered as native tool-call channels. HumanEvalFix pilot8 (greedy, 1 seed): 8/8 (100%), think mean 40.2 vs A1 72.1 (ratio 0.558), gen mean 197.8 vs 229.6. BFCL-lite full-120 (greedy, 1 seed): A1 120/120 (think μ73.7) vs A4 120/120 (think μ23.5, ratio 0.318, 95% CI 0.299–0.341; median 22.0 vs 71.0; gen μ68.9 vs 114.7; 44/120 native tool calls; 119/120 items shorter) — passes both P1 conditions on this suite (acc diff 0.00 pp, CI [0.00, 0.00]). HumanEvalFix full-164 (greedy, 1 seed, think cap 320, answer reserve 256): A1 155/164 (94.51%, think μ118.5) vs A4 157/164 (95.73%, think μ84.2, ratio 0.711, 95% CI 0.647–0.776; median 55.0 vs 83.5, median ratio 0.659; gen μ279.3 vs 312.8; forced 7 vs 11; 129/164 items shorter, 5 equal, 30 longer). Accuracy diff +1.22 pp (95% CI [−1.83, +4.27] → non-inferiority passes); strict forced-as-wrong metric: A1 147/164 (89.63%) vs A4 152/164 (92.68%), diff +3.05 pp (CI [−0.61, +6.71] → passes). Paired both 153, A1-only 2 (Python/83, /139), A4-only 4 (Python/32, /95, /99, /124), neither 5. Ratio point misses ≤0.70 by 0.011 (CI crosses threshold) → HOLD/PARTIAL on this suite; overall P1 not met (State Planner fails; BFCL passes).",
+   "status": "not promoted — P1 mixed: BFCL full-120 pass; HumanEvalFix full-164 HOLD/PARTIAL (ratio 0.711, NI pass); State Planner full-80 fail"
   },
   {
    "id": "A4b",
@@ -226,14 +226,14 @@
    "id": "A5c",
    "name": "vD + Muse-Engram v2b",
    "family": "pattern",
-   "desc": "Lightest recipe: sites 0/11, rank 16, gate cap 0.05, lr 3e-4, 65% WikiText-2 general mix, 100 steps (34.0M params). Domain NLL 1.1739→1.0779 (−8.2%), general NLL 2.5168→2.4680 (−1.9%). MMLU-100 85/100 (same 100/100 correctness; 99/100 same preds), CMMLU-150 100/150 (66.7%, +0.7 pp: +2/−1). Passes proxy S2 & G1 → ACTIVE (1 seed; replication running). Scope note: the S2 NLL numbers use 1,174 held-out domain tokens + 2,040 general tokens (same harness as training), not the pre-registered 1M-token held-out suite; repeated-text NLL is not yet measured.",
-   "status": "active — passes proxy S2 & G1 (1 seed; 1M-token suite pending)"
+   "desc": "Lightest recipe: sites 0/11, rank 16, gate cap 0.05, lr 3e-4, 65% WikiText-2 general mix, 100 steps (34.0M params). Domain NLL 1.1739→1.0779 (−8.2%), general NLL 2.5168→2.4680 (−1.9%). MMLU-100 85/100 (same 100/100 correctness; 99/100 same preds), CMMLU-150 100/150 (66.7%, +0.7 pp: +2/−1). Passes proxy S2 & G1 → ACTIVE (1 seed; replication running). Scope note: the S2 NLL numbers use 1,174 held-out domain tokens + 2,040 general tokens (same harness as training), not the pre-registered 1M-token held-out suite; repeated-text NLL is not yet measured. Replication seed 1 (`muse_engram_v2b_rep1`, fresh data shuffle/init/hash coefs; 100 steps, 158.8 s, 1.59 s/step): domain NLL 1.1295→1.0324 (−8.59%, 1,319 tok on its shuffled held-out slice), general NLL 2.5168→2.4725 (−1.76%, 2,040 tok), MMLU-100 85/100 (unchanged; 99/100 same preds), CMMLU-150 100/150 (66.7%, +0.7 pp; +2/−1, 146/150 same preds) → replicates seed 0 on proxy S2 + G1 (2 seeds; 1M-token suite pending).",
+   "status": "active — proxy S2 & G1 replicated on 2 seeds (1M-token suite pending)"
   },
   {
    "id": "A6",
    "name": "vD + Muse-Engram + bridge T=3",
    "family": "combined",
-   "desc": "2×2 cell: Engram v2b (sites 0/11) + bridge v0 T=3 (band 16–31). Proxy S2 NLL: domain 1.1739→0.7496 (−36.2%), general 2.5168→2.4863 (−1.2%); difference-in-differences +0.0985 nats domain (95% CI 0.0788–0.1253) and +0.0200 general (CI 0.0170–0.0246) → sub-additive; with the loopEngram adds +0.0024 nats domain (CI 0.0002–0.0050, slightly worse) and −0.0288 general. MMLU-100 77/100 (77.0%, −8.0 pp vs vD; 0 gained / 8 lost; G1 fail). CMMLU-150 98/150 (65.3%, −0.7 pp vs vD; +11/−12). → REJECTED as a combined arm: no NLL synergy and breaks G1. Loop (A4) and Engram (A5c) remain separate arms.",
+   "desc": "2×2 cell: Engram v2b (sites 0/11) + bridge v0 T=3 (band 16–31). Proxy S2 NLL: domain 1.1739→0.7496 (−36.2%), general 2.5168→2.4863 (−1.2%); difference-in-differences +0.0985 nats domain (95% CI 0.0788–0.1253) and +0.0200 general (CI 0.0170–0.0246) → sub-additive; with the loop Engram adds +0.0024 nats domain (CI 0.0002–0.0050, slightly worse) and −0.0288 general. MMLU-100 77/100 (77.0%, −8.0 pp vs vD; 0 gained / 8 lost; G1 fail). CMMLU-150 98/150 (65.3%, −0.7 pp vs vD; +11/−12). → REJECTED as a combined arm: no NLL synergy and breaks G1. Loop (A4) and Engram (A5c) remain separate arms.",
    "status": "rejected — combined MMLU 77/100 (−8 pp, G1 fail); NLL sub-additive"
   },
   {
@@ -273,7 +273,7 @@
    "id": "E3",
    "title": "Muse-Engram graft",
    "question": "Can a post-hoc hash n-gram table with read gates improve held-out domain NLL on a frozen, non-Engram model — and does it amplify the loop gain?",
-   "status": "v2b ACTIVE — passes proxy S2 + G1 (1,174/2,040 tok; 1M-token suite pending), 1 seed; v2a HOLD; v1 rejected; A6 loop+Engram combination REJECTED",
+   "status": "v2b ACTIVE — proxy S2 + G1 replicated on seed 1 (2 seeds; 1,174–1,319 domain / 2,040 general tok; 1M-token suite pending); v2a HOLD; v1 rejected; A6 loop+Engram combination REJECTED",
    "badge": "MEASURED",
    "artifact": "evals/A5_* · evals/A5b_* · evals/A5c_* · logs/muse_engram_v{0,2a,2b}_train.json"
   },
@@ -313,7 +313,7 @@
    "id": "E8",
    "title": "Structured-work pilot — Agentic State Planner (P1)",
    "question": "Does the trained loop bridge (T=2/T=3) cut reasoning-channel tokens or raise accuracy versus vD on the frozen 80-item Agentic State Planner (first-16 pilot, greedy, low effort)?",
-   "status": "full-80 measured — HOLD (A4 ratio 0.821 CI 0.749–0.900; acc −1.25 pp CI −6.25..+2.50 → non-inferiority fails)",
+   "status": "full-80 measured — HOLD (A4 ratio 0.821 CI 0.750–0.902; acc −1.25 pp CI −6.25..+2.50 → non-inferiority fails)",
    "badge": "HOLD",
    "artifact": "evals/A1_planner_full80.json · evals/A3_planner_full80.json · evals/A4_planner_full80.json"
   },
@@ -348,6 +348,14 @@
    "status": "full-120 measured — A4 120/120, think ratio 0.318 (CI 0.299–0.341), acc diff 0.00 pp → passes both P1 conditions on this suite",
    "badge": "PASS (suite)",
    "artifact": "evals/A1_bfcl_full120.json · evals/A4_bfcl_full120.json · data/bfcl_lite_120.jsonl"
+  },
+  {
+   "id": "E13",
+   "title": "P1 — HumanEvalFix full-164 code repair (greedy, 1 seed)",
+   "question": "Does the trained loop (A4, T=3) cut thinking tokens on the full frozen 164-item HumanEvalFix Python suite while keeping accuracy non-inferior (within −2 pp CI lower) to vD?",
+   "status": "full-164: A4 157/164 (95.7%) vs A1 155/164 (94.5%), acc diff +1.22 pp CI [−1.83,+4.27] (NI pass); strict forced-as-wrong 152 vs 147 (+3.05 pp, CI [−0.61,+6.71], NI pass); think ratio 0.711 CI [0.647,0.776] — misses ≤0.70 point target by 0.011 → HOLD/PARTIAL",
+   "badge": "HOLD / PARTIAL",
+   "artifact": "evals/A1_hefix_full164.json · evals/A4_hefix_full164.json · data/humanevalfix_python.jsonl · data/p1_summary.json"
   }
  ],
  "criteria": {
@@ -470,14 +478,14 @@
    "name": "MMLU-100 · 5-shot · logit-scored",
    "cluster": "knowledge",
    "n": 100,
-   "status": "vD 85.0% · loop 85.0% · gate 85.0% · Engram v1 72 · v2a 83 · v2b 85.0% (ACTIVE, proxy S2) · A6 loop+v2b 77.0% (G1 fail)"
+   "status": "vD 85.0% · loop 85.0% · gate 85.0% · Engram v1 72 · v2a 83 · v2b 85.0% both seeds (ACTIVE, proxy S2) · A6 loop+v2b 77.0% (G1 fail)"
   },
   {
    "id": "cmmlu",
    "name": "CMMLU-150 · 0-shot · logit-scored",
    "cluster": "knowledge",
    "n": 150,
-   "status": "vD 66.0% · loop 66.0% · gate 66.0% · Engram v1 38.7 · v2a 67.3 · v2b 66.7% (ACTIVE, proxy S2) · A6 loop+v2b 65.3%"
+   "status": "vD 66.0% · loop 66.0% · gate 66.0% · Engram v1 38.7 · v2a 67.3 · v2b 66.7% both seeds (ACTIVE, proxy S2) · A6 loop+v2b 65.3%"
   },
   {
    "id": "aime",
@@ -505,7 +513,7 @@
    "name": "Agentic State Planner",
    "cluster": "structured",
    "n": 80,
-   "status": "full-80: A1 79/80 (think μ177.7) · A3 77/80 (μ147.4, ratio 0.830, −2.5 pp) · A4 78/80 (μ145.9, ratio 0.821, −1.25 pp) → HOLD; 3 seeds + BFCL/HumanEvalFix pending"
+   "status": "full-80: A1 79/80 (think μ177.7) · A3 77/80 (μ147.4, ratio 0.830) · A4 78/80 (μ145.9, ratio 0.821 CI 0.750–0.902; acc CI lower −6.25 → NI fail) → suite fail; full BFCL / HumanEvalFix results above; 3 sampling seeds pending"
   },
   {
    "id": "bfcl",
@@ -519,7 +527,7 @@
    "name": "HumanEvalFix-164 · code repair",
    "cluster": "structured",
    "n": 164,
-   "status": "pilot 8/164: A1 8/8 (think μ72.1) · A4 8/8 (μ40.2, ratio 0.558) — promising (harness import bug fixed)"
+   "status": "full-164: A1 155/164 (94.5%, think μ118.5) · A4 157/164 (95.7%, μ84.2, ratio 0.711 CI 0.647–0.776; acc diff +1.22 pp CI lower −1.83 → NI pass; strict forced-as-wrong +3.05 pp) → HOLD/PARTIAL (ratio point miss by 0.011; 3 seeds pending)"
   },
   {
    "id": "harmful",
@@ -561,7 +569,7 @@
    "name": "Held-out domain NLL (new / repeated / general)",
    "cluster": "pattern",
    "n": "1M tok",
-   "status": "proxy S2 2×2 measured (1,174 domain / 2,040 general tok): A1→A4→A5c→A6; DiD domain +0.0985 nats (sub-additive); 1M-token held-out + repeated-text NLL pending"
+   "status": "proxy S2 2×2 measured (1,174–1,319 domain / 2,040 general tok): DiD domain +0.0985 nats (sub-additive); v2b seed-1 replicate domain −8.59% / general −1.76%; 1M-token held-out + repeated-text NLL pending"
   }
  ],
  "baselineMeasured": [
@@ -843,7 +851,7 @@
    "date": "2026-12-25",
    "badge": "HOLD",
    "title": "P1 full-80 State Planner (greedy, 1 seed): A4 78/80 with think ratio 0.821 — misses the ≤0.70 target; the 16-item pilot was optimistic → HOLD",
-   "text": "Frozen 80-item Agentic State Planner, effort=low, think cap 384, answer reserve 96, greedy 1 seed. A1 vD: 79/80 (98.75%), think mean 177.7 / median 168.0, forced 1, 1212.8 s. A3 gate T=2: 77/80 (96.25%, −2.5 pp; paired bootstrap 95% CI [−7.50, +2.50] pp), think mean 147.4 / median 135.5 (ratio 0.830, CI [0.754, 0.910]; 52 shorter, 28 longer), forced 0, 1422.0 s. A4 gate T=3: 78/80 (97.5%, −1.25 pp point estimate; paired bootstrap 95% CI [−6.25, +2.50] pp — CI lower fails the pre-registered non-inferiority rule > −2.0 pp), think mean 145.9 / median 145.0 (ratio 0.821, CI [0.749, 0.900]; median ratio 0.863 — the ratio CI lies entirely above the ≤0.70 threshold; 54 shorter, 1 equal, 25 longer), forced 0, 1779.0 s. Paired: A3 vs A1 both 76, A1-only 3, A3-only 1; A4 vs A1 both 77, A1-only 2, A4-only 1 (solves sp_008, misses sp_035 & sp_050). Read: full suite tempers the pilot16 signal — direction is right (~18% fewer think tokens for A4) but the pre-registered ≥30% cut is not met and the paired accuracy CI lower bound (−6.25 pp) fails non-inferiority (CI lower > −2.0 pp); A3 fails both too. Bootstrap: 10,000 paired item resamples, seed 0. HOLD / partial; 3-seed replication, bridge tuning (boundary mixers) and BFCL-120 + HumanEvalFix-164 still required."
+   "text": "Frozen 80-item Agentic State Planner, effort=low, think cap 384, answer reserve 96, greedy 1 seed. A1 vD: 79/80 (98.75%), think mean 177.7 / median 168.0, forced 1, 1212.8 s. A3 gate T=2: 77/80 (96.25%, −2.5 pp; paired bootstrap 95% CI [−7.50, +2.50] pp), think mean 147.4 / median 135.5 (ratio 0.830, CI [0.756, 0.913]; 52 shorter, 28 longer), forced 0, 1422.0 s. A4 gate T=3: 78/80 (97.5%, −1.25 pp point estimate; paired bootstrap 95% CI [−6.25, +2.50] pp — CI lower fails the pre-registered non-inferiority rule > −2.0 pp), think mean 145.9 / median 145.0 (ratio 0.821, CI [0.750, 0.902]; median ratio 0.863 — the ratio CI lies entirely above the ≤0.70 threshold; 54 shorter, 1 equal, 25 longer), forced 0, 1779.0 s. Paired: A3 vs A1 both 76, A1-only 3, A3-only 1; A4 vs A1 both 77, A1-only 2, A4-only 1 (solves sp_008, misses sp_035 & sp_050). Read: full suite tempers the pilot16 signal — direction is right (~18% fewer think tokens for A4) but the pre-registered ≥30% cut is not met and the paired accuracy CI lower bound (−6.25 pp) fails non-inferiority (CI lower > −2.0 pp); A3 fails both too. Bootstrap: 10,000 paired item resamples, seed 0. HOLD / partial; 3-seed replication, bridge tuning (boundary mixers) and BFCL-120 + HumanEvalFix-164 still required."
   },
   {
    "date": "2026-12-25",
@@ -874,6 +882,18 @@
    "badge": "NEGATIVE",
    "title": "A6 loop × Engram 2×2 — negative interaction: MMLU 77/100 (−8.0 pp, G1 fail), CMMLU 98/150; NLL difference-in-differences +0.0985 nats (sub-additive) → combination REJECTED",
    "text": "2×2 cells (frozen weights; bridge v0 T=3 band 16–31; Engram v2b sites 0/11): proxy S2 NLL on 16 held-out GSM8K-trace examples (1,174 target tokens) and 8 WikiText-2 test chunks (2,040 tokens): A1 1.1739 / 2.5168; A4 loop 0.7471 (−36.35%) / 2.5151 (−0.07%); A5c Engram 1.0779 (−8.18%) / 2.4680 (−1.94%); A6 loop+Engram 0.7496 (−36.15%) / 2.4863 (−1.21%). Difference-in-differences (A6−A4)−(A5c−A1): domain +0.0985 nats, 10k-item bootstrap 95% CI [+0.0788, +0.1253]; general +0.0200, CI [+0.0170, +0.0246] → strongly sub-additive. Conditional effects (domain): Engram without loop −0.0960 nats vs with loop +0.0024 (CI [+0.0002, +0.0050], slightly worse); loop without table −0.4268 vs with table −0.3283. General: Engram still helps with loop (−0.0288, CI [−0.0395, −0.0197]). MMLU-100 logit-scored: A6 77/100 (77.0%) vs vD 85/100 → −8.0 pp (0 gained, 8 lost, 86/100 same predictions; 285.9 s); CMMLU-150: A6 98/150 (65.33%) vs vD 99/150 → −0.7 pp (+11/−12, 123/150 same preds; 133.0 s). A4 and A5c alone were both 100% prediction-identical to vD on MMLU. → G1 fails on MMLU → A6 REJECTED as a combined arm: the loop already captures the held-out trace NLL gain and adding Engram on top breaks knowledge; no synergy. Scope caveat: the NLL harness uses 1,174/2,040 tokens, not the pre-registered 1M-token S2 suite (pending). Engram v2b alone stays ACTIVE on its proxy S2 + G1 (replication running)."
+  },
+  {
+   "date": "2026-12-26",
+   "badge": "HOLD / PARTIAL",
+   "title": "HumanEvalFix full-164 (greedy, 1 seed): A4 157/164 (95.7%) vs A1 155/164 (94.5%); acc diff +1.22 pp (CI −1.83..+4.27 → NI pass), think ratio 0.711 (CI 0.647–0.776) misses ≤0.70 by 0.011 → HOLD/PARTIAL",
+   "text": "Frozen HumanEvalPack Python, all 164 rows, greedy, effort=low, think cap 320, answer reserve 256, 1 seed. A1 vD: 155/164 (94.51%), think mean 118.5 / median 83.5, answer mean 185.3, gen mean 312.8, forced 11, 3142.8 s. A4 gate T=3: 157/164 (95.73%), think mean 84.2 / median 55.0, answer mean 186.1, gen mean 279.3, forced 7, 4513.4 s. Paired: both 153, A1-only 2 (Python/83, /139), A4-only 4 (Python/32, /95, /99, /124), neither 5. Think tokens: 129/164 shorter, 5 equal, 30 longer; mean ratio 0.711 (95% CI [0.647, 0.776]), median ratio 0.659 (CI [0.546, 0.764]), gen-token ratio 0.893. Accuracy: raw diff +1.22 pp (CI [−1.83, +4.27] → non-inferiority CI lower > −2.0 pp passes). Pre-registered budget-forced metric counts truncated thinking wrong: A1 147/164 (89.63%) vs A4 152/164 (92.68%), diff +3.05 pp (CI [−0.61, +6.71] → also passes NI); unforced think mean 104.2 vs 73.8. Ratio point 0.711 > 0.70 (miss by 0.011; CI crosses threshold; pilot8's 0.558 was optimistic) → HOLD / PARTIAL per decision rule: direction right, CI crosses threshold, one pre-registered fresh-seed replication allowed; 3 sampling seeds pending. Summary recomputable with scripts/analyze_p1.py → data/p1_summary.json."
+  },
+  {
+   "date": "2026-12-26",
+   "badge": "REPLICATED",
+   "title": "Engram v2b seed-1 replication: MMLU 85/100 (unchanged), CMMLU 100/150 (+0.7 pp), domain NLL −8.59%, general NLL −1.76% — replicates seed 0 (proxy S2)",
+   "text": "Muse-Engram v2b replication `muse_engram_v2b_rep1`: same recipe as seed 0 (sites 0/11, rank 16, cap 0.05, lr 3e-4, 65% WikiText-2 mix, 100 steps) with fresh data shuffle, init and hash coefficients (--seed 1). 100 steps in 158.8 s (1.59 s/step). Held-out proxy NLL: domain 1.1295→1.0324 (−8.59%, 1,319 target tokens on its shuffled held-out slice — base NLL differs from seed 0 because shuffle seed changes which rows are held out), general 2.5168→2.4725 (−1.76%, 2,040 tokens). MMLU-100 85/100 (85.0%, 0 gained/0 lost, 99/100 same preds; 179.9 s); CMMLU-150 100/150 (66.7%, +0.7 pp, +2/−1, 146/150 same preds; 79.2 s). Seed 0 was domain −8.18%, general −1.94%, MMLU 85, CMMLU 100 → replicated. Still proxy S2: 1M-token held-out suite and repeated-text NLL pending; G1 passes on 2 seeds → v2b remains ACTIVE; A6 loop+Engram combination stays REJECTED (MMLU 77/100)."
   }
  ],
  "charter": [
@@ -949,6 +969,25 @@
    "think_tokens_median": 72.0,
    "gen_tokens_mean": 111.9,
    "forced_caps": 0,
+   "effort": "low"
+  },
+  {
+   "file": "evals/A1_hefix_full164.json",
+   "label": "A1_hefix_full164",
+   "arm": "A1",
+   "dataset": "humanevalfix_python",
+   "n": 164,
+   "correct": 155,
+   "acc": 0.9451219512195121,
+   "passes": 1,
+   "band": null,
+   "gate": null,
+   "elapsed_s": 3142.8,
+   "timestamp": "2026-12-26T00:07:33",
+   "think_tokens_mean": 118.45731707317073,
+   "think_tokens_median": 83.5,
+   "gen_tokens_mean": 312.8048780487805,
+   "forced_caps": 11,
    "effort": "low"
   },
   {
@@ -1234,6 +1273,36 @@
     "only_arm": 0,
     "only_base": 0,
     "same_pred": 100
+   }
+  },
+  {
+   "file": "evals/A4_hefix_full164.json",
+   "label": "A4_hefix_full164",
+   "arm": "A4",
+   "dataset": "humanevalfix_python",
+   "n": 164,
+   "correct": 157,
+   "acc": 0.9573170731707317,
+   "passes": 3,
+   "band": [
+    16,
+    32
+   ],
+   "gate": "adapters/muse_recurrence_v0/gate.safetensors",
+   "elapsed_s": 4513.4,
+   "timestamp": "2026-12-26T01:22:49",
+   "think_tokens_mean": 84.1951219512195,
+   "think_tokens_median": 55.0,
+   "gen_tokens_mean": 279.3048780487805,
+   "forced_caps": 7,
+   "effort": "low",
+   "compare": {
+    "baseline_label": "A1_hefix_full164",
+    "n": 164,
+    "both": 153,
+    "only_arm": 4,
+    "only_base": 2,
+    "same_pred": 127
    }
   },
   {
@@ -1531,6 +1600,60 @@
    "gate": null,
    "elapsed_s": 181.8,
    "timestamp": "2026-12-25T20:19:19",
+   "think_tokens_mean": null,
+   "think_tokens_median": null,
+   "gen_tokens_mean": null,
+   "forced_caps": null,
+   "effort": null,
+   "compare": {
+    "baseline_label": "vD_T1_mmlu100",
+    "n": 100,
+    "both": 85,
+    "only_arm": 0,
+    "only_base": 0,
+    "same_pred": 99
+   }
+  },
+  {
+   "file": "evals/A5c_engram_v2b_rep1_T1_cmmlu150.json",
+   "label": "A5c_engram_v2b_rep1_T1_cmmlu150",
+   "arm": "A5c",
+   "dataset": "cmmlu",
+   "n": 150,
+   "correct": 100,
+   "acc": 0.6666666666666666,
+   "passes": 1,
+   "band": null,
+   "gate": null,
+   "elapsed_s": 79.2,
+   "timestamp": "2026-12-25T23:15:08",
+   "think_tokens_mean": null,
+   "think_tokens_median": null,
+   "gen_tokens_mean": null,
+   "forced_caps": null,
+   "effort": null,
+   "compare": {
+    "baseline_label": "vD_T1_cmmlu150",
+    "n": 150,
+    "both": 98,
+    "only_arm": 2,
+    "only_base": 1,
+    "same_pred": 146
+   }
+  },
+  {
+   "file": "evals/A5c_engram_v2b_rep1_T1_mmlu100.json",
+   "label": "A5c_engram_v2b_rep1_T1_mmlu100",
+   "arm": "A5c",
+   "dataset": "mmlu",
+   "n": 100,
+   "correct": 85,
+   "acc": 0.85,
+   "passes": 1,
+   "band": null,
+   "gate": null,
+   "elapsed_s": 179.9,
+   "timestamp": "2026-12-25T23:13:47",
    "think_tokens_mean": null,
    "think_tokens_median": null,
    "gen_tokens_mean": null,
@@ -2250,7 +2373,7 @@
      "loss": 1.0155
     }
    ],
-   "timestamp": "2026-12-25T23:08:03"
+   "timestamp": "2026-12-26T01:25:51"
   },
   {
    "file": "logs/muse_engram_v2a_train.json",
@@ -2769,7 +2892,447 @@
      "loss": 1.765
     }
    ],
-   "timestamp": "2026-12-25T23:08:03"
+   "timestamp": "2026-12-26T01:25:51"
+  },
+  {
+   "file": "logs/muse_engram_v2b_rep1_train.json",
+   "tag": "muse_engram_v2b_rep1",
+   "config": {
+    "steps": 100,
+    "lr": 0.0003,
+    "heads": 4,
+    "rows": 262144,
+    "dim": 32,
+    "sites": [
+     0,
+     11
+    ],
+    "rank": 16,
+    "gate_cap": 0.05,
+    "general_frac": 0.65,
+    "chunk_len": 256,
+    "train_size": 512,
+    "n_eval": 16,
+    "general_eval_chunks": 8,
+    "save_every": 30,
+    "tag": "muse_engram_v2b_rep1",
+    "seed": 1
+   },
+   "first_loss": 2.283388376235962,
+   "last_loss": 1.4397705793380737,
+   "total_steps": 100,
+   "sec_per_step_mean": 1.57,
+   "post_eval": {
+    "base_nll": 1.1294672124488865,
+    "engram_nll": 1.0324360052684296,
+    "tokens": 1319,
+    "general_base_nll": 2.5168242156505585,
+    "general_engram_nll": 2.4725365936756134,
+    "general_tokens": 2040
+   },
+   "loss_curve": [
+    {
+     "step": 1,
+     "loss": 2.2834
+    },
+    {
+     "step": 2,
+     "loss": 2.4807
+    },
+    {
+     "step": 3,
+     "loss": 2.8681
+    },
+    {
+     "step": 4,
+     "loss": 2.5364
+    },
+    {
+     "step": 5,
+     "loss": 2.2309
+    },
+    {
+     "step": 6,
+     "loss": 3.2181
+    },
+    {
+     "step": 7,
+     "loss": 2.6972
+    },
+    {
+     "step": 8,
+     "loss": 2.4714
+    },
+    {
+     "step": 9,
+     "loss": 2.7808
+    },
+    {
+     "step": 10,
+     "loss": 1.5797
+    },
+    {
+     "step": 11,
+     "loss": 2.132
+    },
+    {
+     "step": 12,
+     "loss": 2.528
+    },
+    {
+     "step": 13,
+     "loss": 2.6436
+    },
+    {
+     "step": 14,
+     "loss": 2.8717
+    },
+    {
+     "step": 15,
+     "loss": 2.4577
+    },
+    {
+     "step": 16,
+     "loss": 2.4888
+    },
+    {
+     "step": 17,
+     "loss": 2.5429
+    },
+    {
+     "step": 18,
+     "loss": 2.3706
+    },
+    {
+     "step": 19,
+     "loss": 2.6388
+    },
+    {
+     "step": 20,
+     "loss": 3.1138
+    },
+    {
+     "step": 21,
+     "loss": 2.4347
+    },
+    {
+     "step": 22,
+     "loss": 2.7011
+    },
+    {
+     "step": 23,
+     "loss": 2.6683
+    },
+    {
+     "step": 24,
+     "loss": 2.8765
+    },
+    {
+     "step": 25,
+     "loss": 2.7511
+    },
+    {
+     "step": 26,
+     "loss": 2.5717
+    },
+    {
+     "step": 27,
+     "loss": 2.4785
+    },
+    {
+     "step": 28,
+     "loss": 2.399
+    },
+    {
+     "step": 29,
+     "loss": 2.4318
+    },
+    {
+     "step": 30,
+     "loss": 2.742
+    },
+    {
+     "step": 31,
+     "loss": 2.713
+    },
+    {
+     "step": 32,
+     "loss": 2.8985
+    },
+    {
+     "step": 33,
+     "loss": 2.8152
+    },
+    {
+     "step": 34,
+     "loss": 3.0177
+    },
+    {
+     "step": 35,
+     "loss": 2.9291
+    },
+    {
+     "step": 36,
+     "loss": 2.7049
+    },
+    {
+     "step": 37,
+     "loss": 2.9704
+    },
+    {
+     "step": 38,
+     "loss": 2.9617
+    },
+    {
+     "step": 39,
+     "loss": 2.7303
+    },
+    {
+     "step": 40,
+     "loss": 2.7093
+    },
+    {
+     "step": 41,
+     "loss": 2.0908
+    },
+    {
+     "step": 42,
+     "loss": 1.8136
+    },
+    {
+     "step": 43,
+     "loss": 2.1704
+    },
+    {
+     "step": 44,
+     "loss": 2.3966
+    },
+    {
+     "step": 45,
+     "loss": 2.0626
+    },
+    {
+     "step": 46,
+     "loss": 1.9613
+    },
+    {
+     "step": 47,
+     "loss": 2.1544
+    },
+    {
+     "step": 48,
+     "loss": 2.4043
+    },
+    {
+     "step": 49,
+     "loss": 1.9961
+    },
+    {
+     "step": 50,
+     "loss": 2.2872
+    },
+    {
+     "step": 51,
+     "loss": 2.5748
+    },
+    {
+     "step": 52,
+     "loss": 2.1331
+    },
+    {
+     "step": 53,
+     "loss": 1.6123
+    },
+    {
+     "step": 54,
+     "loss": 2.0017
+    },
+    {
+     "step": 55,
+     "loss": 2.1213
+    },
+    {
+     "step": 56,
+     "loss": 2.1407
+    },
+    {
+     "step": 57,
+     "loss": 1.8974
+    },
+    {
+     "step": 58,
+     "loss": 2.113
+    },
+    {
+     "step": 59,
+     "loss": 2.0755
+    },
+    {
+     "step": 60,
+     "loss": 2.0763
+    },
+    {
+     "step": 61,
+     "loss": 2.4283
+    },
+    {
+     "step": 62,
+     "loss": 2.2767
+    },
+    {
+     "step": 63,
+     "loss": 2.3757
+    },
+    {
+     "step": 64,
+     "loss": 2.6567
+    },
+    {
+     "step": 65,
+     "loss": 2.2126
+    },
+    {
+     "step": 66,
+     "loss": 0.7727
+    },
+    {
+     "step": 67,
+     "loss": 2.0072
+    },
+    {
+     "step": 68,
+     "loss": 1.0182
+    },
+    {
+     "step": 69,
+     "loss": 1.4309
+    },
+    {
+     "step": 70,
+     "loss": 0.9877
+    },
+    {
+     "step": 71,
+     "loss": 0.9557
+    },
+    {
+     "step": 72,
+     "loss": 0.6928
+    },
+    {
+     "step": 73,
+     "loss": 0.7594
+    },
+    {
+     "step": 74,
+     "loss": 0.9576
+    },
+    {
+     "step": 75,
+     "loss": 1.247
+    },
+    {
+     "step": 76,
+     "loss": 0.8968
+    },
+    {
+     "step": 77,
+     "loss": 1.2007
+    },
+    {
+     "step": 78,
+     "loss": 1.5046
+    },
+    {
+     "step": 79,
+     "loss": 0.9651
+    },
+    {
+     "step": 80,
+     "loss": 0.7298
+    },
+    {
+     "step": 81,
+     "loss": 1.136
+    },
+    {
+     "step": 82,
+     "loss": 0.4001
+    },
+    {
+     "step": 83,
+     "loss": 0.9805
+    },
+    {
+     "step": 84,
+     "loss": 1.0384
+    },
+    {
+     "step": 85,
+     "loss": 0.7609
+    },
+    {
+     "step": 86,
+     "loss": 0.9301
+    },
+    {
+     "step": 87,
+     "loss": 1.4563
+    },
+    {
+     "step": 88,
+     "loss": 0.5858
+    },
+    {
+     "step": 89,
+     "loss": 0.8808
+    },
+    {
+     "step": 90,
+     "loss": 2.1719
+    },
+    {
+     "step": 91,
+     "loss": 1.0959
+    },
+    {
+     "step": 92,
+     "loss": 0.8417
+    },
+    {
+     "step": 93,
+     "loss": 0.879
+    },
+    {
+     "step": 94,
+     "loss": 1.3762
+    },
+    {
+     "step": 95,
+     "loss": 0.9795
+    },
+    {
+     "step": 96,
+     "loss": 1.1519
+    },
+    {
+     "step": 97,
+     "loss": 1.2926
+    },
+    {
+     "step": 98,
+     "loss": 1.1538
+    },
+    {
+     "step": 99,
+     "loss": 1.3782
+    },
+    {
+     "step": 100,
+     "loss": 1.4398
+    }
+   ],
+   "timestamp": "2026-12-26T01:25:51"
   },
   {
    "file": "logs/muse_engram_v2b_train.json",
@@ -3208,7 +3771,7 @@
      "loss": 1.4063
     }
    ],
-   "timestamp": "2026-12-25T23:08:03"
+   "timestamp": "2026-12-26T01:25:51"
   },
   {
    "file": "logs/muse_recurrence_v0_train.json",
@@ -3964,7 +4527,7 @@
      "loss": 0.5384
     }
    ],
-   "timestamp": "2026-12-25T23:08:03"
+   "timestamp": "2026-12-26T01:25:51"
   },
   {
    "file": "logs/muse_recurrence_v1_train.json",
@@ -4729,7 +5292,7 @@
      "loss": 0.464
     }
    ],
-   "timestamp": "2026-12-25T23:08:03"
+   "timestamp": "2026-12-26T01:25:51"
   }
  ],
  "artifacts": [
