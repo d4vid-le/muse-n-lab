@@ -37,7 +37,7 @@
   ],
   "prereg_sha256": "6d5e8055897b0d9ef6e2e44e60df29114c1e3e0a968f29e050ac78f6f689c254",
   "hypothesis_sha256": "1d6fe0985b3f866ea1efee716f707923e41ecdf325d9d11c5ff0d614fbb7981d",
-  "generated_at": "2026-12-26T02:58:17-0500"
+  "generated_at": "2026-12-26T02:59:55-0500"
  },
  "bet": [
   {
@@ -1869,6 +1869,83 @@
     "only_base": 0,
     "same_pred": 100
    }
+  },
+  {
+   "file": "data/p1_seeds_summary.json#bfcl_lite_120",
+   "label": "A1_bfcl_full120_avg3",
+   "arm": "A1",
+   "dataset": "bfcl_lite_120",
+   "n": 120,
+   "correct": 120,
+   "acc": 1.0,
+   "passes": 1,
+   "band": null,
+   "gate": null,
+   "elapsed_s": null,
+   "timestamp": null,
+   "think_tokens_mean": 52.68888888888889,
+   "think_tokens_median": 48.5,
+   "gen_tokens_mean": 93.53888888888888,
+   "forced_caps": null,
+   "effort": "low",
+   "avg": "avg@3",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "synthetic": true,
+   "acc_diff_ci95_pp": [
+    -3.055555555555556,
+    -0.5555555555555556
+   ],
+   "think_ratio_mean": 0.46051244200759167,
+   "think_ratio_ci95": [
+    0.4204977013791725,
+    0.5039802360691737
+   ],
+   "non_inferior": false,
+   "ratio_target_met": true
+  },
+  {
+   "file": "data/p1_seeds_summary.json#bfcl_lite_120",
+   "label": "A4_bfcl_full120_avg3",
+   "arm": "A4",
+   "dataset": "bfcl_lite_120",
+   "n": 120,
+   "correct": 118,
+   "acc": 0.9833333333333333,
+   "passes": 3,
+   "band": [
+    16,
+    32
+   ],
+   "gate": "adapters/muse_recurrence_v0/gate.safetensors",
+   "elapsed_s": null,
+   "timestamp": null,
+   "think_tokens_mean": 24.26388888888889,
+   "think_tokens_median": 20.0,
+   "gen_tokens_mean": 71.50833333333334,
+   "forced_caps": null,
+   "effort": "low",
+   "avg": "avg@3",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "synthetic": true,
+   "acc_diff_ci95_pp": [
+    -3.055555555555556,
+    -0.5555555555555556
+   ],
+   "think_ratio_mean": 0.46051244200759167,
+   "think_ratio_ci95": [
+    0.4204977013791725,
+    0.5039802360691737
+   ],
+   "non_inferior": false,
+   "ratio_target_met": true
   }
  ],
  "training_runs": [
@@ -2387,7 +2464,7 @@
      "loss": 1.0155
     }
    ],
-   "timestamp": "2026-12-26T02:58:17"
+   "timestamp": "2026-12-26T02:59:55"
   },
   {
    "file": "logs/muse_engram_v2a_train.json",
@@ -2906,7 +2983,7 @@
      "loss": 1.765
     }
    ],
-   "timestamp": "2026-12-26T02:58:17"
+   "timestamp": "2026-12-26T02:59:55"
   },
   {
    "file": "logs/muse_engram_v2b_rep1_train.json",
@@ -3346,7 +3423,7 @@
      "loss": 1.4398
     }
    ],
-   "timestamp": "2026-12-26T02:58:17"
+   "timestamp": "2026-12-26T02:59:55"
   },
   {
    "file": "logs/muse_engram_v2b_train.json",
@@ -3785,7 +3862,7 @@
      "loss": 1.4063
     }
    ],
-   "timestamp": "2026-12-26T02:58:17"
+   "timestamp": "2026-12-26T02:59:55"
   },
   {
    "file": "logs/muse_recurrence_v0_train.json",
@@ -4541,7 +4618,7 @@
      "loss": 0.5384
     }
    ],
-   "timestamp": "2026-12-26T02:58:17"
+   "timestamp": "2026-12-26T02:59:55"
   },
   {
    "file": "logs/muse_recurrence_v1_train.json",
@@ -5306,7 +5383,7 @@
      "loss": 0.464
     }
    ],
-   "timestamp": "2026-12-26T02:58:17"
+   "timestamp": "2026-12-26T02:59:55"
   }
  ],
  "artifacts": [
