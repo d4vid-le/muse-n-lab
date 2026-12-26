@@ -236,13 +236,20 @@
   }
   function renderRatioChart() {
     const host = $("#chart-ratio");
-    const allPr = (D.eval_runs || []).filter((r) => r.dataset === "state_planner_80" && r.think_tokens_mean != null);
-    const fullPr = allPr.filter((r) => r.n === 80);
-    const pr = fullPr.length ? fullPr : allPr;
-    if (pr.length) {
-      const base = pr.find((r) => r.arm === "A1");
-      const rows = pr.slice().sort((a, b) => String(a.arm).localeCompare(String(b.arm)));
-      let html = `<div class="ratio-wrap">`;
+    const withThink = (D.eval_runs || []).filter((r) => r.think_tokens_mean != null && r.arm);
+    const suites = [
+      { id: "state_planner_80", name: "Agentic State Planner", total: 80 },
+      { id: "bfcl_lite_120", name: "BFCL-lite tool calling", total: 120 },
+      { id: "humanevalfix_python", name: "HumanEvalFix code repair", total: 164 },
+    ];
+    const renderSuite = (suite) => {
+      const all = withThink.filter((r) => r.dataset === suite.id && r.arm !== "A2" && r.arm !== "A0");
+      if (!all.length) return "";
+      const maxN = Math.max(...all.map((r) => Number(r.n) || 0));
+      const rows = all.filter((r) => Number(r.n) === maxN).sort((a, b) => String(a.arm).localeCompare(String(b.arm)));
+      const base = rows.find((r) => r.arm === "A1");
+      const kindLabel = maxN === suite.total ? "full " + suite.total + "-item suite" : "pilot (first " + maxN + " of " + suite.total + " items)";
+      let html = `<div class="ratio-suite"><div class="ratio-suite-head"><span class="mini-h">${esc(suite.name)}</span><span class="subtle mono">${kindLabel} · greedy · 1 seed</span></div><div class="ratio-wrap">`;
       rows.forEach((r) => {
         const ratio = base && base.think_tokens_mean ? r.think_tokens_mean / base.think_tokens_mean : null;
         const accDelta = base ? (r.acc - base.acc) * 100 : null;
@@ -255,9 +262,12 @@
           <div class="subtle mono">${ratio != null ? "ratio " + ratio.toFixed(2) + (hit ? " ✓ ≤ 0.70" : "") + (accDelta != null ? " · acc " + (accDelta >= 0 ? "+" : "") + accDelta.toFixed(1) + " pp" : "") : "baseline"}</div>
         </div>`;
       });
-      const nItems = rows[0] && rows[0].n;
-      html += `</div><p class="subtle" style="margin:10px 0 0">State Planner ${nItems === 80 ? "full 80-item suite" : "pilot (first " + esc(nItems) + " of 80 items)"} · effort ${esc(rows[0] && rows[0].effort || "low")} · greedy · 1 seed. Target: ratio ≤ 0.70 with accuracy non-inferior within −2 pp. ${nItems === 80 ? "Provisional — 3-seed replication and BFCL / HumanEvalFix still pending." : "Pilot subset only."}</p>`;
-      host.innerHTML = html;
+      html += `</div></div>`;
+      return html;
+    };
+    const blocks = suites.map(renderSuite).filter(Boolean);
+    if (blocks.length) {
+      host.innerHTML = blocks.join("") + `<p class="subtle" style="margin:12px 0 0">Target: think-token ratio ≤ 0.70 vs A1 with accuracy non-inferior within −2 pp. State Planner full-80 missed the ratio target (HOLD); BFCL-lite and HumanEvalFix rows are pilots only. 3-seed replication pending.</p>`;
       return;
     }
     const tr = (D.training_runs || []);

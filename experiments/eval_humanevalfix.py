@@ -38,12 +38,13 @@ def extract_code(text):
         return None
     m = re.search(r"```(?:python)?\s*(.*?)```", text, re.S)
     if m:
+        # keep the whole code block: import lines before `def` are required (e.g. List)
         code = m.group(1)
     else:
         code = text
-    i = code.find("def ")
-    if i > 0:
-        code = code[i:]
+        i = code.find("def ")
+        if i > 0:
+            code = code[i:]
     return code.strip() + "\n" if code.strip() else None
 
 

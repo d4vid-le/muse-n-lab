@@ -264,6 +264,16 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
     both arms were re-run. Raw first-pass log kept at `logs/bfcl_pilot_runner.log`.
   - Read: pilot only (20 items, greedy, 1 seed) but a strong P1 efficiency signal on tool
     calling: same 100% accuracy with ~72% fewer reasoning-channel tokens.
+- **HumanEvalFix pilot (first 8 of 164 Python rows, greedy, effort=low, think cap 320,
+  answer reserve 256, 1 seed; `evals/A{1,4}_hefix_pilot8.json`):**
+  - A1 vD: **8/8 (100%)**, think mean **72.1** / median 66.5, gen mean 229.6, 0 forced, 137.2 s.
+  - A4 gate T=3: **8/8 (100%)**, think mean **40.2** / median 40.5 → **ratio 0.558 (−44%)**,
+    gen mean 197.8, 0 forced, 189.0 s.
+  - Harness correction: the first pass scored A1 1/8 because `extract_code` trimmed everything
+    before `def`, deleting required import lines (`from typing import List`). Fixed to keep the
+    whole fenced code block; extraction self-test on canonical blocks **164/164** pass; both
+    arms re-run. Pilot only (8 items, greedy, 1 seed) — encouraging signal on code repair;
+    full suite + 3 seeds pending.
 - **Frozen companion suites (built; model runs pending):**
   - `data/humanevalfix_python.jsonl` — 164 Python rows from BigCode HumanEvalPack test split
     (instruction + buggy code → fix; tests execute in a subprocess sandbox; SHA-256

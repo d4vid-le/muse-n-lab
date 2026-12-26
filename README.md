@@ -77,7 +77,11 @@ layout plus `models/`, raw stdout logs and build screenshots.
   A4 gate T=3 **20/20**, think mean **20.4** — **ratio 0.280 (−72% reasoning-channel tokens)**,
   gen mean 64.2 vs 111.9. 8/20 A4 answers used Muse's native tool-call channel
   (`to=<tool><|message|>{args}`), all verified; harness extended to parse it (first pass
-  mis-scored A4 12/20). Full 120 items + 3 seeds pending; HumanEvalFix pilot (8 items) running.
+  mis-scored A4 12/20). Full 120 items + 3 seeds pending.
+- **HumanEvalFix pilot8 — encouraging (pilot, 1 seed):** A1 vD **8/8**, think mean **72.1**;
+  A4 gate T=3 **8/8**, think mean **40.2** — **ratio 0.558 (−44%)**, gen mean 197.8 vs 229.6.
+  Extraction bug fixed (was dropping import lines; canonical extraction self-test 164/164) and
+  both arms re-run. Full 164 + 3 seeds pending.
 - **Splash vision fixed:** Splash 1.9.2 serves images with the vD MLX target + Meta packed
   INT4 assistant draft. Composite test card passed (blue square, red circle, inverted green
   triangle, `ALPHA-7`, caption; HTTP 200, 3.08 s). Wrapper `~/.local/bin/splash` backed up

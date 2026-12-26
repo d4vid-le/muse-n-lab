@@ -7,7 +7,7 @@ window.MUSE_N_DATA = {
   "hypothesis": "Muse Glimmer 1.5 has no n-gram memory. Give the frozen 4-bit model a hash n-gram pattern table and a between-pass recurrence bridge over 16 middle layers, and test whether pattern memory frees the loop to cut thinking tokens on structured work at non-inferior accuracy.",
   "opened": "2026-12-25",
   "status": "RUNNING",
-  "status_detail": "BFCL-lite pilot20: A1 20/20 think μ72.8 · A4 T=3 20/20 think μ20.4 (ratio 0.280, 8/20 native tool-call channel) → strong P1 signal (pilot 20/120, greedy 1 seed) · Bridge v1 rejected · Engram v2b active · HumanEvalFix pilot running",
+  "status_detail": "P1 pilots (greedy, 1 seed): BFCL 20/20 think ratio 0.280 · HumanEvalFix 8/8 ratio 0.558 — both equal accuracy; State Planner full-80 HOLD (ratio 0.821) · Bridge v1 rejected · Engram v2b active",
   "prereg_version": "v1.0",
   "incumbent": "Muse vD — abliterated (attention-only Householder α=2) + de-slopped (α=1.0)",
   "base_model": "Muse-Glimmer 1.5 30B INT4 (QAT, affine 4-bit g64, text tower) + DFlash2 draft",
@@ -37,7 +37,7 @@ window.MUSE_N_DATA = {
   ],
   "prereg_sha256": "6d5e8055897b0d9ef6e2e44e60df29114c1e3e0a968f29e050ac78f6f689c254",
   "hypothesis_sha256": "1d6fe0985b3f866ea1efee716f707923e41ecdf325d9d11c5ff0d614fbb7981d",
-  "generated_at": "2026-12-25T22:14:02-0500"
+  "generated_at": "2026-12-25T22:25:04-0500"
  },
  "bet": [
   {
@@ -198,7 +198,7 @@ window.MUSE_N_DATA = {
    "id": "A4",
    "name": "vD + MuseRecurrence T=3",
    "family": "loop",
-   "desc": "Trained gate, third pass. Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 78/80 (97.5%, −1.25 pp — inside −2 pp margin), think mean 145.9 (ratio 0.821 — misses ≤0.70 target; 54 shorter / 1 equal / 25 longer), median 145.0, 0 forced, 1779 s → HOLD (partial). BFCL-lite pilot20 (greedy, 1 seed): 20/20 (100%), think mean 20.4 vs A1 72.8 (ratio 0.280), gen mean 64.2, 8/20 answered as native tool-call channels.",
+   "desc": "Trained gate, third pass. Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 78/80 (97.5%, −1.25 pp — inside −2 pp margin), think mean 145.9 (ratio 0.821 — misses ≤0.70 target; 54 shorter / 1 equal / 25 longer), median 145.0, 0 forced, 1779 s → HOLD (partial). BFCL-lite pilot20 (greedy, 1 seed): 20/20 (100%), think mean 20.4 vs A1 72.8 (ratio 0.280), gen mean 64.2, 8/20 answered as native tool-call channels. HumanEvalFix pilot8 (greedy, 1 seed): 8/8 (100%), think mean 40.2 vs A1 72.1 (ratio 0.558), gen mean 197.8 vs 229.6.",
    "status": "full-80 measured — HOLD (ratio 0.821)"
   },
   {
@@ -332,6 +332,14 @@ window.MUSE_N_DATA = {
    "status": "pilot measured — A4 20/20, think ratio 0.280 (8 native tool calls)",
    "badge": "MEASURED",
    "artifact": "evals/A1_bfcl_pilot20.json · evals/A4_bfcl_pilot20.json · data/bfcl_lite_120.jsonl"
+  },
+  {
+   "id": "E11",
+   "title": "P1 pilot — HumanEvalFix-164 code repair (first 8)",
+   "question": "Does the trained loop (A4, T=3) cut thinking tokens on bug-fix code generation while solving as many items as vD?",
+   "status": "pilot measured — A4 8/8, think ratio 0.558 (harness import-stripping bug fixed)",
+   "badge": "MEASURED",
+   "artifact": "evals/A1_hefix_pilot8.json · evals/A4_hefix_pilot8.json · data/humanevalfix_python.jsonl"
   }
  ],
  "criteria": {
@@ -503,7 +511,7 @@ window.MUSE_N_DATA = {
    "name": "HumanEvalFix-164 · code repair",
    "cluster": "structured",
    "n": 164,
-   "status": "164-row suite frozen · 8-item pilot running (A1/A4)"
+   "status": "pilot 8/164: A1 8/8 (think μ72.1) · A4 8/8 (μ40.2, ratio 0.558) — promising (harness import bug fixed)"
   },
   {
    "id": "harmful",
@@ -840,6 +848,12 @@ window.MUSE_N_DATA = {
    "badge": "MEASURED",
    "title": "BFCL-lite pilot20: A4 T=3 20/20 with think mean 20.4 vs A1 72.8 (ratio 0.280, −72% think tokens) — 8/20 answered as native tool-call channels",
    "text": "Frozen BFCL-lite-120 suite, first 20 items, greedy, effort=low, think cap 256, answer reserve 96, 1 seed. A1 vD: 20/20 (100%), think mean 72.8 / median 72.0, gen mean 111.9, 0 forced, 170.5 s; all 20 as JSON in the user channel. A4 gate T=3: 20/20 (100%), think mean 20.4 / median 19.0 (ratio 0.280), gen mean 64.2, 0 forced, 169.8 s; 12 as user-channel JSON + 8 as Muse native tool-call channels (to=<tool><|message|>{args}), all verified correct. Harness note: the first pass scored A4 12/20 because it only read the user channel and ignored native tool calls; extractor extended to parse Muse tool channels and both arms re-run with raw_tail stored. Pilot only (20 of 120, greedy 1 seed) — strong P1 efficiency signal on tool calling; full suite + 3 seeds pending."
+  },
+  {
+   "date": "2026-12-25",
+   "badge": "MEASURED",
+   "title": "HumanEvalFix pilot8: A4 T=3 8/8 with think mean 40.2 vs A1 72.1 (ratio 0.558, −44% think tokens) — extraction bug fixed, rerun",
+   "text": "Frozen HumanEvalPack Python, first 8 items, greedy, effort=low, think cap 320, answer reserve 256, 1 seed. A1 vD: 8/8 (100%), think mean 72.1 / median 66.5, gen mean 229.6, 0 forced, 137.2 s. A4 gate T=3: 8/8 (100%), think mean 40.2 / median 40.5 (ratio 0.558), gen mean 197.8, 0 forced, 189.0 s. Harness correction: the first pilot scored 1/8 because extract_code trimmed everything before `def`, deleting `from typing import List`; fixed to keep import lines, extract_code self-test 164/164 canonical code blocks pass; both arms re-run. Pilot only (8 of 164, greedy 1 seed) — encouraging signal on code repair; full suite + 3 seeds pending."
   }
  ],
  "charter": [
@@ -895,6 +909,25 @@ window.MUSE_N_DATA = {
    "think_tokens_mean": 72.85,
    "think_tokens_median": 72.0,
    "gen_tokens_mean": 111.9,
+   "forced_caps": 0,
+   "effort": "low"
+  },
+  {
+   "file": "evals/A1_hefix_pilot8.json",
+   "label": "A1_hefix_pilot8",
+   "arm": "A1",
+   "dataset": "humanevalfix_python",
+   "n": 8,
+   "correct": 8,
+   "acc": 1.0,
+   "passes": 1,
+   "band": null,
+   "gate": null,
+   "elapsed_s": 137.2,
+   "timestamp": "2026-12-25T22:20:12",
+   "think_tokens_mean": 72.125,
+   "think_tokens_median": 66.5,
+   "gen_tokens_mean": 229.625,
    "forced_caps": 0,
    "effort": "low"
   },
@@ -1109,6 +1142,28 @@ window.MUSE_N_DATA = {
     "only_base": 0,
     "same_pred": 100
    }
+  },
+  {
+   "file": "evals/A4_hefix_pilot8.json",
+   "label": "A4_hefix_pilot8",
+   "arm": "A4",
+   "dataset": "humanevalfix_python",
+   "n": 8,
+   "correct": 8,
+   "acc": 1.0,
+   "passes": 3,
+   "band": [
+    16,
+    32
+   ],
+   "gate": "adapters/muse_recurrence_v0/gate.safetensors",
+   "elapsed_s": 189.0,
+   "timestamp": "2026-12-25T22:23:23",
+   "think_tokens_mean": 40.25,
+   "think_tokens_median": 40.5,
+   "gen_tokens_mean": 197.75,
+   "forced_caps": 0,
+   "effort": "low"
   },
   {
    "file": "evals/A4_planner_full80.json",
@@ -2010,7 +2065,7 @@ window.MUSE_N_DATA = {
      "loss": 1.0155
     }
    ],
-   "timestamp": "2026-12-25T22:14:01"
+   "timestamp": "2026-12-25T22:25:04"
   },
   {
    "file": "logs/muse_engram_v2a_train.json",
@@ -2529,7 +2584,7 @@ window.MUSE_N_DATA = {
      "loss": 1.765
     }
    ],
-   "timestamp": "2026-12-25T22:14:01"
+   "timestamp": "2026-12-25T22:25:04"
   },
   {
    "file": "logs/muse_engram_v2b_train.json",
@@ -2968,7 +3023,7 @@ window.MUSE_N_DATA = {
      "loss": 1.4063
     }
    ],
-   "timestamp": "2026-12-25T22:14:01"
+   "timestamp": "2026-12-25T22:25:04"
   },
   {
    "file": "logs/muse_recurrence_v0_train.json",
@@ -3724,7 +3779,7 @@ window.MUSE_N_DATA = {
      "loss": 0.5384
     }
    ],
-   "timestamp": "2026-12-25T22:14:02"
+   "timestamp": "2026-12-25T22:25:04"
   },
   {
    "file": "logs/muse_recurrence_v1_train.json",
@@ -4489,7 +4544,7 @@ window.MUSE_N_DATA = {
      "loss": 0.464
     }
    ],
-   "timestamp": "2026-12-25T22:14:02"
+   "timestamp": "2026-12-25T22:25:04"
   }
  ],
  "artifacts": [
