@@ -322,6 +322,24 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
     temp 1.0 / top_p 0.95 / top_k 64 added 2026-12-25); informational pooled planner+BFCL
     (n=200) ratio 0.628, accuracy 99.5% vs 99.0% — no across-suite pooling rule was pre-specified,
     so not used for a P1 verdict. State Planner full-80 still HOLD (finite n=80, 1–2 item flips).
+- **BFCL-lite full-120 × 3 sampling seeds (avg@3) — HOLD / PARTIAL (2026-12-26; pre-registered
+  generative protocol: temp 1.0, top_p 0.95, top_k 64; seeds 0/1/2; `evals/A{1,4}_bfcl_full120_s{0,1,2}.json`,
+  `scripts/analyze_p1_seeds.py` → `data/p1_seeds_summary.json`):**
+  | Seed | A1 | A1 think μ | A4 | A4 think μ | ratio | A4 misses |
+  |---|---|---|---|---|---|---|
+  | 0 | 120/120 (100%) | 39.1 | 119/120 (99.17%) | 30.5 | 0.781 | bfcl_088 missing text |
+  | 1 | 120/120 (100%) | 50.0 | 117/120 (97.50%) | 19.8 | 0.396 | bfcl_018 & 054 wrong tool `tool_use`; bfcl_040 arg text mismatch |
+  | 2 | 120/120 (100%) | 69.0 | 118/120 (98.33%) | 22.4 | 0.325 | bfcl_043 missing query; bfcl_093 wrong tool `tool_call` |
+  - avg@3: A1 **100%** (think μ **52.7**, median 48.5, gen μ93.5) vs A4 **98.33%** (think μ
+    **24.3**, median 20.0, gen μ71.5). Accuracy diff **−1.67 pp**, paired item bootstrap 95% CI
+    **[−3.06, −0.56]** → **non-inferiority fails** (CI lower > −2.0 pp required). Think ratio
+    **0.461** (CI **[0.420, 0.504]**) → ≤0.70 **passes**. 0 forced caps. Native tool-call channel
+    48/83/36 per seed (A1 all user-content JSON); 6 A4 errors / 360 generations, A1 0.
+  - Read: sampling makes A1 reason much less (μ52.7 vs greedy 73.7), so the ratio is 0.461 (still
+    a strong pass) rather than greedy 0.318; and A4's 1–3 tool-call errors per seed drop accuracy
+    to 98.33%, failing the accuracy non-inferiority CI. The greedy single-seed 120/120 pass was
+    optimistic. → **HOLD / PARTIAL** (direction right; CI crosses −2 pp threshold); fresh-seed
+    replication allowed. HumanEvalFix and State Planner 3-seed suites still pending.
 - **HumanEvalFix pilot (first 8 of 164 Python rows, greedy, effort=low, think cap 320,
   answer reserve 256, 1 seed; `evals/A{1,4}_hefix_pilot8.json`):**
   - A1 vD: **8/8 (100%)**, think mean **72.1** / median 66.5, gen mean 229.6, 0 forced, 137.2 s.
@@ -356,9 +374,12 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
   | Agentic State Planner | 80 | 0.821 (0.750–0.902) | −1.25 pp (−6.25..+2.50) | fail | fail | fail |
   | BFCL-lite | 120 | 0.318 (0.299–0.341) | 0.00 pp (0.00..0.00) | pass | pass | pass |
   | HumanEvalFix | 164 | 0.711 (0.647–0.776) | +1.22 pp (−1.83..+4.27) | point miss (CI crosses) | pass | HOLD/PARTIAL |
-  Overall **P1 not met → not promoted**. 3 sampling seeds (temp 1.0, top_p 0.95, top_k 64;
-  seeds 0/1/2) are the key remaining pre-registered requirement; HumanEvalFix qualifies for a
-  fresh-seed replication under HOLD/PARTIAL.
+  Overall **P1 not met → not promoted**. Under the pre-registered 3-seed sampling protocol
+  (temp 1.0, top_p 0.95, top_k 64; seeds 0/1/2) the BFCL-120 suite moved from greedy PASS to
+  **HOLD / PARTIAL** (A4 accuracy 98.33% vs A1 100%; diff −1.67 pp, CI [−3.06, −0.56] → NI
+  fails; ratio 0.461, CI [0.420, 0.504] → passes). HumanEvalFix and State Planner 3-seed
+  suites remain pending; HumanEvalFix greedy qualifies for a fresh-seed replication under
+  HOLD/PARTIAL.
 - **Frozen companion suites (built; model runs pending):**
   - `data/humanevalfix_python.jsonl` — 164 Python rows from BigCode HumanEvalPack test split
     (instruction + buggy code → fix; tests execute in a subprocess sandbox; SHA-256

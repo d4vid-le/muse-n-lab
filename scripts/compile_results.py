@@ -78,6 +78,9 @@ def main():
             raw_by_label[r["label"]] = r
         if "label" not in r or "acc" not in r:
             continue
+        # per-seed sampled runs are aggregated into avg@3 rows from data/p1_seeds_summary.json
+        if re.search(r"_s[0-2]$", str(r.get("label", ""))):
+            continue
         eval_runs.append({
             "file": f"evals/{f.name}",
             "label": r.get("label"),
@@ -97,10 +100,54 @@ def main():
             "forced_caps": r.get("forced_caps"),
             "effort": r.get("effort"),
         })
+    # ---- 3-seed avg@3 rows (pre-registered sampling protocol) ----
+    seed_summary = LAB / "data" / "p1_seeds_summary.json"
+    if seed_summary.exists():
+        try:
+            ss = json.loads(seed_summary.read_text())
+        except Exception:
+            ss = {}
+        for dataset, rec in (ss.get("suites") or {}).items():
+            if not isinstance(rec, dict) or rec.get("status") != "complete":
+                continue
+            a = rec.get("avg3") or {}
+            suffix = rec.get("suffix")
+            n = rec.get("n_items")
+            for arm in ["A1", "A4"]:
+                acc = a.get(f"{arm}_acc")
+                if acc is None or not n:
+                    continue
+                eval_runs.append({
+                    "file": f"data/p1_seeds_summary.json#{dataset}",
+                    "label": f"{arm}_{suffix}_avg3",
+                    "arm": arm,
+                    "dataset": dataset,
+                    "n": n,
+                    "correct": round(acc * n),
+                    "acc": acc,
+                    "passes": 1 if arm == "A1" else 3,
+                    "band": None if arm == "A1" else [16, 32],
+                    "gate": None if arm == "A1" else "adapters/muse_recurrence_v0/gate.safetensors",
+                    "elapsed_s": None,
+                    "timestamp": None,
+                    "think_tokens_mean": a.get(f"{arm}_think_mean"),
+                    "think_tokens_median": a.get(f"{arm}_think_median"),
+                    "gen_tokens_mean": a.get(f"{arm}_gen_mean"),
+                    "forced_caps": None,
+                    "effort": "low",
+                    "avg": "avg@3",
+                    "seeds": [0, 1, 2],
+                    "synthetic": True,
+                    "acc_diff_ci95_pp": a.get("acc_diff_ci95_pp"),
+                    "think_ratio_mean": a.get("think_ratio_mean"),
+                    "think_ratio_ci95": a.get("think_ratio_ci95"),
+                    "non_inferior": a.get("non_inferior"),
+                    "ratio_target_met": a.get("ratio_target_met"),
+                })
     # paired comparisons vs the incumbent T=1 baseline (same dataset, n, seed)
     baselines = {k: v for k, v in raw_by_label.items() if k.startswith("vD_T1") or k.startswith("A1")}
     for e in eval_runs:
-        if e["label"] in baselines:
+        if e.get("synthetic") or e["label"] in baselines:
             continue
         base = None
         for cand in baselines.values():

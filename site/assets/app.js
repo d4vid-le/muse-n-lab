@@ -245,21 +245,28 @@
     const renderSuite = (suite) => {
       const all = withThink.filter((r) => r.dataset === suite.id && r.arm !== "A2" && r.arm !== "A0");
       if (!all.length) return "";
-      const maxN = Math.max(...all.map((r) => Number(r.n) || 0));
-      const rows = all.filter((r) => Number(r.n) === maxN).sort((a, b) => String(a.arm).localeCompare(String(b.arm)));
+      const avgAll = all.filter((r) => r.avg === "avg@3");
+      const pool = avgAll.length ? avgAll : all.filter((r) => r.avg !== "avg@3");
+      const isAvg = avgAll.length > 0;
+      const maxN = Math.max(...pool.map((r) => Number(r.n) || 0));
+      const rows = pool.filter((r) => Number(r.n) === maxN).sort((a, b) => String(a.arm).localeCompare(String(b.arm)));
       const base = rows.find((r) => r.arm === "A1");
-      const kindLabel = maxN === suite.total ? "full " + suite.total + "-item suite" : "pilot (first " + maxN + " of " + suite.total + " items)";
-      let html = `<div class="ratio-suite"><div class="ratio-suite-head"><span class="mini-h">${esc(suite.name)}</span><span class="subtle mono">${kindLabel} · greedy · 1 seed</span></div><div class="ratio-wrap">`;
+      const kindLabel = isAvg
+        ? "full " + suite.total + "-item suite · 3-seed avg@3 (temp 1.0 · top_p 0.95 · top_k 64)"
+        : (maxN === suite.total ? "full " + suite.total + "-item suite" : "pilot (first " + maxN + " of " + suite.total + " items)") + " · greedy · 1 seed";
+      let html = `<div class="ratio-suite"><div class="ratio-suite-head"><span class="mini-h">${esc(suite.name)}</span><span class="subtle mono">${kindLabel}</span></div><div class="ratio-wrap">`;
       rows.forEach((r) => {
         const ratio = base && base.think_tokens_mean ? r.think_tokens_mean / base.think_tokens_mean : null;
         const accDelta = base ? (r.acc - base.acc) * 100 : null;
         const w = ratio != null ? Math.min(100, (ratio / 1.5) * 100) : 0;
         const hit = ratio != null && ratio <= 0.70;
+        const rci = isAvg && r.think_ratio_ci95 ? ` CI [${Number(r.think_ratio_ci95[0]).toFixed(2)}, ${Number(r.think_ratio_ci95[1]).toFixed(2)}]` : "";
+        const ni = isAvg && r.arm !== "A1" && r.non_inferior != null ? ` · NI ${r.non_inferior ? "pass" : "fail"}` : "";
         html += `<div class="ratio-row">
           <div class="ratio-head"><span class="arm-id ${String(r.arm).toLowerCase()}">${esc(r.arm)}</span>
             <span class="mono">${fmtPct(r.acc)} · think μ ${Number(r.think_tokens_mean).toFixed(1)} · gen ${Number(r.gen_tokens_mean || r.n_gen_tokens_mean || 0).toFixed(0)}</span></div>
           <div class="ratio-track"><div class="ratio-target" title="target 0.70"></div><div class="ratio-bar" style="width:${w.toFixed(1)}%;${hit ? "background:#f5f5f5" : ""}"></div></div>
-          <div class="subtle mono">${ratio != null ? "ratio " + ratio.toFixed(2) + (hit ? " ✓ ≤ 0.70" : "") + (accDelta != null ? " · acc " + (accDelta >= 0 ? "+" : "") + accDelta.toFixed(1) + " pp" : "") : "baseline"}</div>
+          <div class="subtle mono">${ratio != null ? "ratio " + ratio.toFixed(2) + rci + (hit ? " ✓ ≤ 0.70" : "") + (accDelta != null ? " · acc " + (accDelta >= 0 ? "+" : "") + accDelta.toFixed(1) + " pp" + ni : "") : "baseline"}</div>
         </div>`;
       });
       html += `</div></div>`;
@@ -267,7 +274,11 @@
     };
     const blocks = suites.map(renderSuite).filter(Boolean);
     if (blocks.length) {
-      host.innerHTML = blocks.join("") + `<p class="subtle" style="margin:12px 0 0">Target: think-token ratio ≤ 0.70 vs A1 and accuracy non-inferiority 95% CI lower &gt; −2.0 pp. Per suite (no across-suite pooling rule pre-specified). All rows greedy, 1 seed — 3 sampling seeds pending.</p>`;
+      const anyAvg = suites.some((s) => withThink.some((r) => r.dataset === s.id && r.avg === "avg@3"));
+      const tail = anyAvg
+        ? "3-seed avg@3 rows use temp 1.0 / top_p 0.95 / top_k 64 (seeds 0/1/2); other suites show greedy 1 seed. Remaining 3-seed suites pending."
+        : "All rows greedy, 1 seed — 3 sampling seeds pending.";
+      host.innerHTML = blocks.join("") + `<p class="subtle" style="margin:12px 0 0">Target: think-token ratio ≤ 0.70 vs A1 and accuracy non-inferiority 95% CI lower &gt; −2.0 pp. Per suite (no across-suite pooling rule pre-specified). ${tail}</p>`;
       return;
     }
     const tr = (D.training_runs || []);
@@ -288,13 +299,14 @@
       if (r.passes != null) cfg.push(`T=${r.passes}`);
       if (r.band) cfg.push(`band ${r.band[0]}–${r.band[1] - 1}`);
       if (r.gate) cfg.push("gate");
+      const avgNote = r.avg === "avg@3" ? `<div class="subtle" style="font-weight:400;color:var(--dim)">avg@3 seeds 0/1/2 · ratio ${Number(r.think_ratio_mean).toFixed(2)}${r.think_ratio_ci95 ? " CI [" + r.think_ratio_ci95.map((x) => Number(x).toFixed(2)).join(", ") + "]" : ""}${r.acc_diff_ci95_pp ? " · acc diff CI [" + r.acc_diff_ci95_pp.map((x) => Number(x).toFixed(2)).join(", ") + "] pp" : ""}</div>` : "";
       return `<tr>
         <td><strong>${esc(r.label)}</strong></td>
         <td><span class="arm-id ${String(r.arm).toLowerCase()}">${esc(r.arm)}</span></td>
         <td>${esc(r.dataset)}</td>
         <td class="num">${esc(r.n)}</td>
         <td class="num">${esc(r.correct)}</td>
-        <td class="num" style="color:#f2f2f2;font-weight:700">${fmtPct(r.acc)}${r.compare ? `<div class="subtle" style="font-weight:400;color:var(--dim)">${r.compare.only_arm} gained · ${r.compare.only_base} lost<br>same preds ${r.compare.same_pred}/${r.compare.n}</div>` : ""}${r.think_tokens_mean != null ? `<div class="subtle" style="font-weight:400;color:var(--dim)">think μ ${Number(r.think_tokens_mean).toFixed(1)} · med ${Number(r.think_tokens_median).toFixed(1)}${r.forced_caps ? " · forced " + r.forced_caps : ""}</div>` : ""}</td>
+        <td class="num" style="color:#f2f2f2;font-weight:700">${fmtPct(r.acc)}${r.compare ? `<div class="subtle" style="font-weight:400;color:var(--dim)">${r.compare.only_arm} gained · ${r.compare.only_base} lost<br>same preds ${r.compare.same_pred}/${r.compare.n}</div>` : ""}${r.think_tokens_mean != null ? `<div class="subtle" style="font-weight:400;color:var(--dim)">think μ ${Number(r.think_tokens_mean).toFixed(1)} · med ${Number(r.think_tokens_median).toFixed(1)}${r.forced_caps ? " · forced " + r.forced_caps : ""}</div>` : ""}${avgNote}</td>
         <td class="mono">${esc(cfg.join(" · ") || "—")}</td>
         <td class="num">${r.elapsed_s ? esc(r.elapsed_s) + " s" : "—"}</td>
         <td class="mono">${esc(r.file)}</td>

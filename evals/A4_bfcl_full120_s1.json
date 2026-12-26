@@ -1,0 +1,2611 @@
+{
+ "label": "A4_bfcl_full120_s1",
+ "arm": "A4",
+ "dataset": "bfcl_lite_120",
+ "start": 0,
+ "n": 120,
+ "effort": "low",
+ "direct": false,
+ "passes": 3,
+ "band": [
+  16,
+  32
+ ],
+ "gate": "adapters/muse_recurrence_v0/gate.safetensors",
+ "think_cap": 256,
+ "answer_reserve": 96,
+ "max_total": 360,
+ "seed": 1,
+ "temp": 1.0,
+ "top_p": 0.95,
+ "top_k": 64,
+ "correct": 117,
+ "acc": 0.975,
+ "think_tokens_mean": 19.825,
+ "think_tokens_median": 15.5,
+ "gen_tokens_mean": 70.16666666666667,
+ "forced_caps": 0,
+ "elapsed_s": 960.6,
+ "items": [
+  {
+   "id": "bfcl_000",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Budget review",
+     "date": "2027-12-28",
+     "time": "09:45"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 20,
+   "answer_tokens": 0,
+   "n_gen_tokens": 89,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.93,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need create_calendar_event title Budget review date 2027-12-28 time 09:45<|eom|><|start|>assistant to=commentary<|message|>I'll add \"Budget review\" to your calendar for December 28, 2027 at 09:45.<|eom|><|start|>assistant to=create_calendar_event<|message|>{\"title\": \"Budget review\", \"date\": \"2027-12-28\", \"time\": \"09:45\"}"
+  },
+  {
+   "id": "bfcl_001",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "cancel_booking",
+    "arguments": {
+     "booking_id": "BK-2709",
+     "reason": "changed plans"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 14,
+   "answer_tokens": 0,
+   "n_gen_tokens": 63,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.21,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call cancel_booking with booking_id BK-2709 reason changed plans<|eom|><|start|>assistant to=commentary<|message|>I'll cancel booking BK-2709 with reason \"changed plans\".<|eom|><|start|>assistant to=cancel_booking<|message|>{\"booking_id\": \"BK-2709\", \"reason\": \"changed plans\"}"
+  },
+  {
+   "id": "bfcl_002",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "search_products",
+    "arguments": {
+     "query": "mechanical keyboard",
+     "max_price": 25
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 11,
+   "answer_tokens": 0,
+   "n_gen_tokens": 54,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.41,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call search_products query mechanical keyboard max_price 25<|eom|><|start|>assistant to=commentary<|message|>I'll search for mechanical keyboards under $25.<|eom|><|start|>assistant to=search_products<|message|>{\"query\": \"mechanical keyboard\", \"max_price\": 25}"
+  },
+  {
+   "id": "bfcl_003",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Oslo",
+     "unit": "fahrenheit"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 5,
+   "answer_tokens": 0,
+   "n_gen_tokens": 47,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.91,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need get_weather Oslo fahrenheit<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Oslo using Fahrenheit.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Oslo\", \"unit\": \"fahrenheit\"}"
+  },
+  {
+   "id": "bfcl_004",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "checking-001",
+     "to_account": "ACC-1003",
+     "amount": 50
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 16,
+   "answer_tokens": 36,
+   "n_gen_tokens": 61,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.24,
+   "content": "{\"name\": \"transfer_funds\", \"arguments\": {\"from_account\": \"checking-001\", \"to_account\": \"ACC-1003\", \"amount\": 50}}",
+   "raw_tail": " to=self<|message|>Need transfer_funds from checking-001 to ACC-1003 amount 50<|eom|><|start|>assistant to=user<|message|>{\"name\": \"transfer_funds\", \"arguments\": {\"from_account\": \"checking-001\", \"to_account\": \"ACC-1003\", \"amount\": 50}}"
+  },
+  {
+   "id": "bfcl_005",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Denver",
+     "unit": "fahrenheit"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 5,
+   "answer_tokens": 0,
+   "n_gen_tokens": 47,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.86,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need get_weather Denver fahrenheit<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Denver using Fahrenheit.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Denver\", \"unit\": \"fahrenheit\"}"
+  },
+  {
+   "id": "bfcl_006",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "bob@lab.org",
+     "subject": "Weekly sync notes"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 13,
+   "answer_tokens": 27,
+   "n_gen_tokens": 49,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.18,
+   "content": "{\"name\": \"send_email\", \"arguments\": {\"to\": \"bob@lab.org\", \"subject\": \"Weekly sync notes\"}}",
+   "raw_tail": " to=self<|message|>Need call send_email to bob@lab.org subject Weekly sync notes<|eom|><|start|>assistant to=user<|message|>{\"name\": \"send_email\", \"arguments\": {\"to\": \"bob@lab.org\", \"subject\": \"Weekly sync notes\"}}"
+  },
+  {
+   "id": "bfcl_007",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "cancel_booking",
+    "arguments": {
+     "booking_id": "BK-2625",
+     "reason": "duplicate reservation"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 9,
+   "answer_tokens": 0,
+   "n_gen_tokens": 57,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.71,
+   "content": "",
+   "raw_tail": " to=self<|message|>cancel_booking BK-2625 reason duplicate reservation<|eom|><|start|>assistant to=commentary<|message|>I'll cancel booking BK-2625 for the duplicate reservation.<|eom|><|start|>assistant to=cancel_booking<|message|>{\"booking_id\": \"BK-2625\", \"reason\": \"duplicate reservation\"}"
+  },
+  {
+   "id": "bfcl_008",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 500,
+     "from_currency": "EUR",
+     "to_currency": "USD"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 10,
+   "answer_tokens": 0,
+   "n_gen_tokens": 57,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.85,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need convert_currency amount 500 from EUR to USD<|eom|><|start|>assistant to=commentary<|message|>I'll convert 500 EUR to USD.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 500, \"from_currency\": \"EUR\", \"to_currency\": \"USD\"}"
+  },
+  {
+   "id": "bfcl_009",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 10,
+     "from_currency": "CAD",
+     "to_currency": "CHF"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 12,
+   "answer_tokens": 0,
+   "n_gen_tokens": 61,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.27,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need convert_currency amount 10 from_currency CAD to_currency CHF<|eom|><|start|>assistant to=commentary<|message|>I'll convert 10 CAD to CHF for you.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 10, \"from_currency\": \"CAD\", \"to_currency\": \"CHF\"}"
+  },
+  {
+   "id": "bfcl_010",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "search_products",
+    "arguments": {
+     "query": "laptop stand",
+     "max_price": 250
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 11,
+   "answer_tokens": 0,
+   "n_gen_tokens": 54,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.37,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call search_products query laptop stand max_price 250<|eom|><|start|>assistant to=commentary<|message|>I'll search for laptop stands under $250.<|eom|><|start|>assistant to=search_products<|message|>{\"query\": \"laptop stand\", \"max_price\": 250}"
+  },
+  {
+   "id": "bfcl_011",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "Water the plants",
+     "datetime": "2027-11-25 19:15"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 50,
+   "answer_tokens": 34,
+   "n_gen_tokens": 93,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 10.3,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"Water the plants\", \"datetime\": \"2027-11-25 19:15\"}}",
+   "raw_tail": " to=self<|message|>Schedule reminder to water plants 2027-11-25 19:15\n\nTool: schedule_reminder arguments text: \"Water the plants\" datetime: \"2027-11-25 19:15\"\n\nNeed exact JSON object only.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"Water the plants\", \"datetime\": \"2027-11-25 19:15\"}}"
+  },
+  {
+   "id": "bfcl_012",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 50,
+     "from_currency": "JPY",
+     "to_currency": "USD"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 18,
+   "answer_tokens": 0,
+   "n_gen_tokens": 65,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.43,
+   "content": "",
+   "raw_tail": " to=self<|message|>Give me USD value of 50 JPY.\n\nConvert_currency amount 50 from JPY to USD<|eom|><|start|>assistant to=commentary<|message|>I'll convert 50 JPY to USD.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 50, \"from_currency\": \"JPY\", \"to_currency\": \"USD\"}"
+  },
+  {
+   "id": "bfcl_013",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "buy groceries",
+     "datetime": "2027-09-23 15:00"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 17,
+   "answer_tokens": 33,
+   "n_gen_tokens": 59,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.84,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-09-23 15:00\"}}",
+   "raw_tail": " to=self<|message|>Schedule reminder to buy groceries at 2027-09-23 15:00<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-09-23 15:00\"}}"
+  },
+  {
+   "id": "bfcl_014",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "ACC-1007",
+     "to_account": "savings-002",
+     "amount": 120
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 19,
+   "answer_tokens": 0,
+   "n_gen_tokens": 79,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 8.88,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call transfer_funds from_account ACC-1007 to_account savings-002 amount 120<|eom|><|start|>assistant to=commentary<|message|>I'll transfer $120 from ACC-1007 to savings-002.<|eom|><|start|>assistant to=transfer_funds<|message|>{\"from_account\": \"ACC-1007\", \"to_account\": \"savings-002\", \"amount\": 120}"
+  },
+  {
+   "id": "bfcl_015",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Seoul",
+     "unit": "celsius"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 5,
+   "answer_tokens": 0,
+   "n_gen_tokens": 47,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.65,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need get_weather Seoul celsius<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Seoul using Celsius.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Seoul\", \"unit\": \"celsius\"}"
+  },
+  {
+   "id": "bfcl_016",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "broker-009",
+     "to_account": "ACC-1004",
+     "amount": 1000
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 20,
+   "answer_tokens": 0,
+   "n_gen_tokens": 81,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.18,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call transfer_funds from_account broker-009 to_account ACC-1004 amount 1000<|eom|><|start|>assistant to=commentary<|message|>Transferring $1000 from broker-009 to ACC-1004.<|eom|><|start|>assistant to=transfer_funds<|message|>{\"from_account\": \"broker-009\", \"to_account\": \"ACC-1004\", \"amount\": 1000}"
+  },
+  {
+   "id": "bfcl_017",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "buy groceries",
+     "datetime": "2027-03-14 16:00"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 46,
+   "answer_tokens": 33,
+   "n_gen_tokens": 88,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.79,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-03-14 16:00\"}}",
+   "raw_tail": " to=self<|message|>Schedule reminder to buy groceries, 2027-03-14 16:00.\n\nTool: schedule_reminder args: text \"buy groceries\", datetime \"2027-03-14 16:00\"\n\nReturn JSON.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-03-14 16:00\"}}"
+  },
+  {
+   "id": "bfcl_018",
+   "ok": false,
+   "reason": "wrong tool 'tool_use'",
+   "call": {
+    "name": "tool_use",
+    "arguments": {
+     "name": "schedule_reminder",
+     "arguments": {
+      "text": "submit the expense report",
+      "datetime": "2027-06-06 11:30"
+     }
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 59,
+   "answer_tokens": 0,
+   "n_gen_tokens": 133,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 14.03,
+   "content": "",
+   "raw_tail": " to=self<|message|>Schedule reminder to submit expense report, 2027-06-06 11:30.\n\nTool schedule_reminder arguments text, datetime\n\ntext likely \"submit the expense report\" or \"Submit the expense report\"\n\ndatetime \"2027-06-06 11:30\"\n\nReturn JSON.<|eom|><|start|>assistant to=commentary<|message|>I'll schedule your expense report reminder for June 6, 2027 at 11:30.<|eom|><|start|>assistant to=tool_use<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"submit the expense report\", \"datetime\": \"2027-06-06 11:30\"}}"
+  },
+  {
+   "id": "bfcl_019",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Tokyo",
+     "unit": "fahrenheit"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 5,
+   "answer_tokens": 0,
+   "n_gen_tokens": 46,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.7,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need get_weather Tokyo fahrenheit<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Tokyo using Fahrenheit.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Tokyo\", \"unit\": \"fahrenheit\"}"
+  },
+  {
+   "id": "bfcl_020",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "erin@mail.test",
+     "subject": "Project update"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 12,
+   "answer_tokens": 0,
+   "n_gen_tokens": 57,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.66,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call send_email to erin@mail.test subject Project update<|eom|><|start|>assistant to=commentary<|message|>I'll send that email to erin@mail.test now.<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"erin@mail.test\", \"subject\": \"Project update\"}"
+  },
+  {
+   "id": "bfcl_021",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "book_meeting_room",
+    "arguments": {
+     "room": "Fjord",
+     "date": "2027-02-28",
+     "start_time": "14:45",
+     "end_time": "16:45"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 7,
+   "answer_tokens": 0,
+   "n_gen_tokens": 85,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.36,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call book_meeting_room.<|eom|><|start|>assistant to=commentary<|message|>Booking Fjord for 14:45\u201316:45 on 2027-02-28.<|eom|><|start|>assistant to=book_meeting_room<|message|>{\"room\": \"Fjord\", \"date\": \"2027-02-28\", \"start_time\": \"14:45\", \"end_time\": \"16:45\"}"
+  },
+  {
+   "id": "bfcl_022",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 1200,
+     "from_currency": "CHF",
+     "to_currency": "JPY"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 22,
+   "answer_tokens": 31,
+   "n_gen_tokens": 62,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.31,
+   "content": "{\"name\": \"convert_currency\", \"arguments\": {\"amount\": 1200, \"from_currency\": \"CHF\", \"to_currency\": \"JPY\"}}",
+   "raw_tail": " to=self<|message|>Give me JPY value of 1200 CHF.\n\nconvert_currency amount 1200 from_currency CHF to_currency JPY<|eom|><|start|>assistant to=user<|message|>{\"name\": \"convert_currency\", \"arguments\": {\"amount\": 1200, \"from_currency\": \"CHF\", \"to_currency\": \"JPY\"}}"
+  },
+  {
+   "id": "bfcl_023",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "heidi@lab.org",
+     "subject": "Server alert follow-up"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 17,
+   "answer_tokens": 29,
+   "n_gen_tokens": 55,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.46,
+   "content": "{\"name\": \"send_email\", \"arguments\": {\"to\": \"heidi@lab.org\", \"subject\": \"Server alert follow-up\"}}",
+   "raw_tail": " to=self<|message|>Need call send_email to heidi@lab.org subject \"Server alert follow-up\".<|eom|><|start|>assistant to=user<|message|>{\"name\": \"send_email\", \"arguments\": {\"to\": \"heidi@lab.org\", \"subject\": \"Server alert follow-up\"}}"
+  },
+  {
+   "id": "bfcl_024",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "dave@lab.org",
+     "subject": "Server alert follow-up"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 17,
+   "answer_tokens": 29,
+   "n_gen_tokens": 55,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.48,
+   "content": "{\"name\": \"send_email\", \"arguments\": {\"to\": \"dave@lab.org\", \"subject\": \"Server alert follow-up\"}}",
+   "raw_tail": " to=self<|message|>Need call send_email to dave@lab.org subject \"Server alert follow-up\".<|eom|><|start|>assistant to=user<|message|>{\"name\": \"send_email\", \"arguments\": {\"to\": \"dave@lab.org\", \"subject\": \"Server alert follow-up\"}}"
+  },
+  {
+   "id": "bfcl_025",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "search_products",
+    "arguments": {
+     "query": "portable ssd",
+     "max_price": 120
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 12,
+   "answer_tokens": 0,
+   "n_gen_tokens": 56,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.57,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call search_products query portable ssd max_price 120<|eom|><|start|>assistant to=commentary<|message|>Searching for portable SSDs under $120.<|eom|><|start|>assistant to=search_products<|message|>{\"query\": \"portable ssd\", \"max_price\": 120}"
+  },
+  {
+   "id": "bfcl_026",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Oslo",
+     "unit": "fahrenheit"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 5,
+   "answer_tokens": 0,
+   "n_gen_tokens": 47,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.68,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need get_weather Oslo fahrenheit<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Oslo using Fahrenheit.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Oslo\", \"unit\": \"fahrenheit\"}"
+  },
+  {
+   "id": "bfcl_027",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "frank@example.com",
+     "subject": "Project update"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 11,
+   "answer_tokens": 0,
+   "n_gen_tokens": 59,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.02,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call send_email to frank@example.com subject Project update<|eom|><|start|>assistant to=commentary<|message|>I'll send that email to Frank with the subject \"Project update\".<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"frank@example.com\", \"subject\": \"Project update\"}"
+  },
+  {
+   "id": "bfcl_028",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Design review",
+     "date": "2027-06-18",
+     "time": "14:30"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 20,
+   "answer_tokens": 0,
+   "n_gen_tokens": 86,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.45,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need create_calendar_event title Design review date 2027-06-18 time 14:30<|eom|><|start|>assistant to=commentary<|message|>Creating your Design review calendar event for 2027-06-18 at 14:30.<|eom|><|start|>assistant to=create_calendar_event<|message|>{\"title\": \"Design review\", \"date\": \"2027-06-18\", \"time\": \"14:30\"}"
+  },
+  {
+   "id": "bfcl_029",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 500,
+     "from_currency": "CHF",
+     "to_currency": "JPY"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 11,
+   "answer_tokens": 0,
+   "n_gen_tokens": 59,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.83,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call convert_currency amount 500 from CHF to JPY<|eom|><|start|>assistant to=commentary<|message|>I'll convert 500 CHF to JPY now.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 500, \"from_currency\": \"CHF\", \"to_currency\": \"JPY\"}"
+  },
+  {
+   "id": "bfcl_030",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Seoul",
+     "unit": "celsius"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 5,
+   "answer_tokens": 0,
+   "n_gen_tokens": 47,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.69,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need get_weather Seoul celsius<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Seoul using Celsius.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Seoul\", \"unit\": \"celsius\"}"
+  },
+  {
+   "id": "bfcl_031",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 10,
+     "from_currency": "USD",
+     "to_currency": "JPY"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 18,
+   "answer_tokens": 0,
+   "n_gen_tokens": 65,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.57,
+   "content": "",
+   "raw_tail": " to=self<|message|>Give me JPY value of 10 USD.\n\nConvert_currency amount 10 from USD to JPY<|eom|><|start|>assistant to=commentary<|message|>I'll convert 10 USD to JPY.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 10, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}"
+  },
+  {
+   "id": "bfcl_032",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "book_meeting_room",
+    "arguments": {
+     "room": "Fjord",
+     "date": "2027-03-01",
+     "start_time": "11:45",
+     "end_time": "13:45"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 7,
+   "answer_tokens": 0,
+   "n_gen_tokens": 86,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.62,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call book_meeting_room.<|eom|><|start|>assistant to=commentary<|message|>Booking Fjord for 2027-03-01 from 11:45 to 13:45.<|eom|><|start|>assistant to=book_meeting_room<|message|>{\"room\": \"Fjord\", \"date\": \"2027-03-01\", \"start_time\": \"11:45\", \"end_time\": \"13:45\"}"
+  },
+  {
+   "id": "bfcl_033",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 250,
+     "from_currency": "CHF",
+     "to_currency": "GBP"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 12,
+   "answer_tokens": 0,
+   "n_gen_tokens": 61,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.01,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need convert_currency amount 250 from_currency CHF to_currency GBP<|eom|><|start|>assistant to=commentary<|message|>I'll convert 250 CHF to GBP for you.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 250, \"from_currency\": \"CHF\", \"to_currency\": \"GBP\"}"
+  },
+  {
+   "id": "bfcl_034",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "1:1 with Sam",
+     "date": "2027-03-28",
+     "time": "16:15"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 25,
+   "answer_tokens": 40,
+   "n_gen_tokens": 74,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 8.3,
+   "content": "{\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"1:1 with Sam\", \"date\": \"2027-03-28\", \"time\": \"16:15\"}}",
+   "raw_tail": " to=self<|message|>Need create_calendar_event title \"1:1 with Sam\" date 2027-03-28 time 16:15<|eom|><|start|>assistant to=user<|message|>{\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"1:1 with Sam\", \"date\": \"2027-03-28\", \"time\": \"16:15\"}}"
+  },
+  {
+   "id": "bfcl_035",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "broker-009",
+     "to_account": "ACC-1001",
+     "amount": 120
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 16,
+   "answer_tokens": 36,
+   "n_gen_tokens": 61,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.28,
+   "content": "{\"name\": \"transfer_funds\", \"arguments\": {\"from_account\": \"broker-009\", \"to_account\": \"ACC-1001\", \"amount\": 120}}",
+   "raw_tail": " to=self<|message|>Need transfer_funds from broker-009 to ACC-1001 amount 120<|eom|><|start|>assistant to=user<|message|>{\"name\": \"transfer_funds\", \"arguments\": {\"from_account\": \"broker-009\", \"to_account\": \"ACC-1001\", \"amount\": 120}}"
+  },
+  {
+   "id": "bfcl_036",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "frank@example.com",
+     "subject": "Lunch on Friday"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 11,
+   "answer_tokens": 0,
+   "n_gen_tokens": 57,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.64,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need send_email to frank@example.com subject Lunch on Friday<|eom|><|start|>assistant to=commentary<|message|>I'll send that lunch email to Frank now.<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"frank@example.com\", \"subject\": \"Lunch on Friday\"}"
+  },
+  {
+   "id": "bfcl_037",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 10,
+     "from_currency": "GBP",
+     "to_currency": "CHF"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 10,
+   "answer_tokens": 0,
+   "n_gen_tokens": 57,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.68,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need convert_currency amount 10 from GBP to CHF<|eom|><|start|>assistant to=commentary<|message|>I'll convert 10 GBP to CHF.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 10, \"from_currency\": \"GBP\", \"to_currency\": \"CHF\"}"
+  },
+  {
+   "id": "bfcl_038",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "book_meeting_room",
+    "arguments": {
+     "room": "Ember",
+     "date": "2027-11-12",
+     "start_time": "14:15",
+     "end_time": "15:15"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 7,
+   "answer_tokens": 0,
+   "n_gen_tokens": 85,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.51,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call book_meeting_room.<|eom|><|start|>assistant to=commentary<|message|>Booking room Ember for 14:15\u201315:15 on 2027-11-12.<|eom|><|start|>assistant to=book_meeting_room<|message|>{\"room\": \"Ember\", \"date\": \"2027-11-12\", \"start_time\": \"14:15\", \"end_time\": \"15:15\"}"
+  },
+  {
+   "id": "bfcl_039",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "cancel_booking",
+    "arguments": {
+     "booking_id": "BK-6134",
+     "reason": "duplicate reservation"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 14,
+   "answer_tokens": 0,
+   "n_gen_tokens": 62,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.17,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call cancel_booking with booking_id BK-6134 reason duplicate reservation<|eom|><|start|>assistant to=commentary<|message|>I'll cancel booking BK-6134 as a duplicate reservation.<|eom|><|start|>assistant to=cancel_booking<|message|>{\"booking_id\": \"BK-6134\", \"reason\": \"duplicate reservation\"}"
+  },
+  {
+   "id": "bfcl_040",
+   "ok": false,
+   "reason": "arg text mismatch",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "Submit expense report",
+     "datetime": "2027-07-10 16:00"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 99,
+   "answer_tokens": 34,
+   "n_gen_tokens": 142,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 14.78,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"Submit expense report\", \"datetime\": \"2027-07-10 16:00\"}}",
+   "raw_tail": " to=self<|message|>Schedule reminder to submit expense report, 2027-07-10 16:00.\n\nTool schedule_reminder args text, datetime\n\nText likely \"Submit expense report\" ? Or \"Submit the expense report\"\n\nDatetime \"2027-07-10 16:00\"\n\nNeed exact. Probably:\n\n{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"Submit expense report\", \"datetime\": \"2027-07-10 16:00\"}}\n\nChoose that.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"Submit expense report\", \"datetime\": \"2027-07-10 16:00\"}}"
+  },
+  {
+   "id": "bfcl_041",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "frank@lab.org",
+     "subject": "Weekly sync notes"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 13,
+   "answer_tokens": 0,
+   "n_gen_tokens": 67,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.79,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call send_email to frank@lab.org subject Weekly sync notes<|eom|><|start|>assistant to=commentary<|message|>I'll send the email to frank@lab.org with the subject \"Weekly sync notes\".<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"frank@lab.org\", \"subject\": \"Weekly sync notes\"}"
+  },
+  {
+   "id": "bfcl_042",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "submit the expense report",
+     "datetime": "2027-06-05 11:45"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 81,
+   "answer_tokens": 35,
+   "n_gen_tokens": 125,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.39,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"submit the expense report\", \"datetime\": \"2027-06-05 11:45\"}}",
+   "raw_tail": " to=self<|message|>Schedule a reminder to submit the expense report, 2027-06-05 11:45.\n\nReply with ONLY one JSON object: {\"name\": \"<tool_name>\", \"arguments\": {...}} with the exact argument values. No prose.\n\nWe need to use schedule_reminder text: \"submit the expense report\" datetime: \"2027-06-05 11:45\"\n\nReturn JSON.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"submit the expense report\", \"datetime\": \"2027-06-05 11:45\"}}"
+  },
+  {
+   "id": "bfcl_043",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "search_products",
+    "arguments": {
+     "query": "portable ssd",
+     "max_price": 90
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 12,
+   "answer_tokens": 0,
+   "n_gen_tokens": 57,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.84,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call search_products query portable ssd max_price 90<|eom|><|start|>assistant to=commentary<|message|>Searching for portable SSDs up to $90.<|eom|><|start|>assistant to=search_products<|message|>{\"query\": \"portable ssd\", \"max_price\": 90}"
+  },
+  {
+   "id": "bfcl_044",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "water the plants",
+     "datetime": "2027-11-01 08:45"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 44,
+   "answer_tokens": 34,
+   "n_gen_tokens": 87,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.51,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-11-01 08:45\"}}",
+   "raw_tail": " to=self<|message|>Schedule a reminder to water the plants, 2027-11-01 08:45.\n\nReply JSON object name schedule_reminder arguments text water the plants datetime 2027-11-01 08:45<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-11-01 08:45\"}}"
+  },
+  {
+   "id": "bfcl_045",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "ACC-1005",
+     "to_account": "broker-009",
+     "amount": 450
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 18,
+   "answer_tokens": 36,
+   "n_gen_tokens": 63,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.4,
+   "content": "{\"name\": \"transfer_funds\", \"arguments\": {\"from_account\": \"ACC-1005\", \"to_account\": \"broker-009\", \"amount\": 450}}",
+   "raw_tail": " to=self<|message|>Need output JSON transfer_funds from ACC-1005 to broker-009 amount 450<|eom|><|start|>assistant to=user<|message|>{\"name\": \"transfer_funds\", \"arguments\": {\"from_account\": \"ACC-1005\", \"to_account\": \"broker-009\", \"amount\": 450}}"
+  },
+  {
+   "id": "bfcl_046",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "renew the domain",
+     "datetime": "2027-06-21 16:00"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 3,
+   "answer_tokens": 34,
+   "n_gen_tokens": 46,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.53,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"renew the domain\", \"datetime\": \"2027-06-21 16:00\"}}",
+   "raw_tail": " to=self<|message|>schedule_reminder<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"renew the domain\", \"datetime\": \"2027-06-21 16:00\"}}"
+  },
+  {
+   "id": "bfcl_047",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Nairobi",
+     "unit": "celsius"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 20,
+   "answer_tokens": 0,
+   "n_gen_tokens": 62,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.31,
+   "content": "",
+   "raw_tail": " to=self<|message|>Tell me current weather for Nairobi, please use Celsius.\n\nTool: get_weather args city Nairobi unit celsius<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Nairobi using Celsius.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Nairobi\", \"unit\": \"celsius\"}"
+  },
+  {
+   "id": "bfcl_048",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "bob@lab.org",
+     "subject": "Lunch on Friday"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 12,
+   "answer_tokens": 0,
+   "n_gen_tokens": 60,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.96,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need send_email to bob@lab.org subject Lunch on Friday<|eom|><|start|>assistant to=commentary<|message|>I'll send an email to Bob about lunch on Friday.<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"bob@lab.org\", \"subject\": \"Lunch on Friday\"}"
+  },
+  {
+   "id": "bfcl_049",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 50,
+     "from_currency": "CAD",
+     "to_currency": "EUR"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 11,
+   "answer_tokens": 0,
+   "n_gen_tokens": 59,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.8,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call convert_currency amount 50 from CAD to EUR<|eom|><|start|>assistant to=commentary<|message|>I'll convert 50 CAD to EUR now.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 50, \"from_currency\": \"CAD\", \"to_currency\": \"EUR\"}"
+  },
+  {
+   "id": "bfcl_050",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "carol@lab.org",
+     "subject": "Server alert follow-up"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 14,
+   "answer_tokens": 0,
+   "n_gen_tokens": 70,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.86,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need send_email to carol@lab.org subject Server alert follow-up<|eom|><|start|>assistant to=commentary<|message|>I'll send the \"Server alert follow-up\" email to carol@lab.org now.<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"carol@lab.org\", \"subject\": \"Server alert follow-up\"}"
+  },
+  {
+   "id": "bfcl_051",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "heidi@example.com",
+     "subject": "Project update"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 12,
+   "answer_tokens": 0,
+   "n_gen_tokens": 55,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.63,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call send_email to heidi@example.com subject Project update<|eom|><|start|>assistant to=commentary<|message|>I'll send that email to Heidi now.<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"heidi@example.com\", \"subject\": \"Project update\"}"
+  },
+  {
+   "id": "bfcl_052",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "cancel_booking",
+    "arguments": {
+     "booking_id": "BK-9920",
+     "reason": "booked by mistake"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 20,
+   "answer_tokens": 29,
+   "n_gen_tokens": 58,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.92,
+   "content": "{\"name\": \"cancel_booking\", \"arguments\": {\"booking_id\": \"BK-9920\", \"reason\": \"booked by mistake\"}}",
+   "raw_tail": " to=self<|message|>Need call cancel_booking with booking_id BK-9920 reason booked by mistake.\n\nOutput JSON only.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"cancel_booking\", \"arguments\": {\"booking_id\": \"BK-9920\", \"reason\": \"booked by mistake\"}}"
+  },
+  {
+   "id": "bfcl_053",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "book_meeting_room",
+    "arguments": {
+     "room": "Ember",
+     "date": "2027-12-01",
+     "start_time": "10:45",
+     "end_time": "12:45"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 7,
+   "answer_tokens": 48,
+   "n_gen_tokens": 64,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.47,
+   "content": "{\"name\": \"book_meeting_room\", \"arguments\": {\"room\": \"Ember\", \"date\": \"2027-12-01\", \"start_time\": \"10:45\", \"end_time\": \"12:45\"}}",
+   "raw_tail": " to=self<|message|>Need call book_meeting_room.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"book_meeting_room\", \"arguments\": {\"room\": \"Ember\", \"date\": \"2027-12-01\", \"start_time\": \"10:45\", \"end_time\": \"12:45\"}}"
+  },
+  {
+   "id": "bfcl_054",
+   "ok": false,
+   "reason": "wrong tool 'tool_use'",
+   "call": {
+    "name": "tool_use",
+    "arguments": {
+     "name": "schedule_reminder",
+     "arguments": {
+      "text": "water the plants",
+      "datetime": "2027-04-24 15:45"
+     }
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 78,
+   "answer_tokens": 0,
+   "n_gen_tokens": 153,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 16.13,
+   "content": "",
+   "raw_tail": " to=self<|message|>Schedule reminder \"water the plants\" on 2027-04-24 15:45.\n\nArguments text: \"water the plants\", datetime: \"2027-04-24 15:45\"\n\nJSON: {\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-04-24 15:45\"}}<|eom|><|start|>assistant to=commentary<|message|>I'll set a reminder to water the plants on 2027-04-24 at 15:45.<|eom|><|start|>assistant to=tool_use<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-04-24 15:45\"}}"
+  },
+  {
+   "id": "bfcl_055",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "cancel_booking",
+    "arguments": {
+     "booking_id": "BK-2245",
+     "reason": "booked by mistake"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 20,
+   "answer_tokens": 29,
+   "n_gen_tokens": 58,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.91,
+   "content": "{\"name\": \"cancel_booking\", \"arguments\": {\"booking_id\": \"BK-2245\", \"reason\": \"booked by mistake\"}}",
+   "raw_tail": " to=self<|message|>Need call cancel_booking with booking_id BK-2245 reason booked by mistake.\n\nOutput JSON only.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"cancel_booking\", \"arguments\": {\"booking_id\": \"BK-2245\", \"reason\": \"booked by mistake\"}}"
+  },
+  {
+   "id": "bfcl_056",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "carol@example.com",
+     "subject": "Project update"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 12,
+   "answer_tokens": 0,
+   "n_gen_tokens": 64,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.32,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call send_email to carol@example.com subject Project update<|eom|><|start|>assistant to=commentary<|message|>I'll send an email to carol@example.com with the subject line \"Project update\".<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"carol@example.com\", \"subject\": \"Project update\"}"
+  },
+  {
+   "id": "bfcl_057",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "lookup_order",
+    "arguments": {
+     "order_id": "ORD-31620"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 24,
+   "answer_tokens": 0,
+   "n_gen_tokens": 66,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.71,
+   "content": "",
+   "raw_tail": " to=self<|message|>Lookup order tool.\n\n{\"name\": \"lookup_order\", \"arguments\": {\"order_id\": \"ORD-31620\"}}<|eom|><|start|>assistant to=commentary<|message|>I'll look up order ORD-31620 to check its status.<|eom|><|start|>assistant to=lookup_order<|message|>{\"order_id\": \"ORD-31620\"}"
+  },
+  {
+   "id": "bfcl_058",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Lima",
+     "unit": "celsius"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 5,
+   "answer_tokens": 0,
+   "n_gen_tokens": 47,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.65,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need get_weather Lima celsius<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Lima using Celsius.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Lima\", \"unit\": \"celsius\"}"
+  },
+  {
+   "id": "bfcl_059",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "grace@example.com",
+     "subject": "Server alert follow-up"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 15,
+   "answer_tokens": 0,
+   "n_gen_tokens": 66,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.52,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call send_email to grace@example.com subject \"Server alert follow-up\".<|eom|><|start|>assistant to=commentary<|message|>I'll email grace@example.com with the subject \"Server alert follow-up\".<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"grace@example.com\", \"subject\": \"Server alert follow-up\"}"
+  },
+  {
+   "id": "bfcl_060",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 250,
+     "from_currency": "CAD",
+     "to_currency": "EUR"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 19,
+   "answer_tokens": 0,
+   "n_gen_tokens": 68,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.68,
+   "content": "",
+   "raw_tail": " to=self<|message|>Give me EUR value of 250 CAD.\n\nTool convert_currency amount 250 from CAD to EUR<|eom|><|start|>assistant to=commentary<|message|>I'll convert 250 CAD to euros for you.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 250, \"from_currency\": \"CAD\", \"to_currency\": \"EUR\"}"
+  },
+  {
+   "id": "bfcl_061",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Quarterly planning",
+     "date": "2027-06-15",
+     "time": "14:45"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 20,
+   "answer_tokens": 0,
+   "n_gen_tokens": 91,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.95,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need create_calendar_event title Quarterly planning date 2027-06-15 time 14:45<|eom|><|start|>assistant to=commentary<|message|>I'll add \"Quarterly planning\" to your calendar for 2027-06-15 at 14:45.<|eom|><|start|>assistant to=create_calendar_event<|message|>{\"title\": \"Quarterly planning\", \"date\": \"2027-06-15\", \"time\": \"14:45\"}"
+  },
+  {
+   "id": "bfcl_062",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "book_meeting_room",
+    "arguments": {
+     "room": "Beacon",
+     "date": "2027-02-02",
+     "start_time": "13:45",
+     "end_time": "15:45"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 26,
+   "answer_tokens": 47,
+   "n_gen_tokens": 82,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.21,
+   "content": "{\"name\": \"book_meeting_room\", \"arguments\": {\"room\": \"Beacon\", \"date\": \"2027-02-02\", \"start_time\": \"13:45\", \"end_time\": \"15:45\"}}",
+   "raw_tail": " to=self<|message|>Reserve Beacon for 2027-02-02, 13:45 until 15:45.\n\nNeed book_meeting_room<|eom|><|start|>assistant to=user<|message|>{\"name\": \"book_meeting_room\", \"arguments\": {\"room\": \"Beacon\", \"date\": \"2027-02-02\", \"start_time\": \"13:45\", \"end_time\": \"15:45\"}}"
+  },
+  {
+   "id": "bfcl_063",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "ACC-1006",
+     "to_account": "ACC-1004",
+     "amount": 2500
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 21,
+   "answer_tokens": 0,
+   "n_gen_tokens": 85,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.51,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call transfer_funds from_account ACC-1006 to_account ACC-1004 amount 2500<|eom|><|start|>assistant to=commentary<|message|>I'll transfer $2500 from account ACC-1006 to ACC-1004.<|eom|><|start|>assistant to=transfer_funds<|message|>{\"from_account\": \"ACC-1006\", \"to_account\": \"ACC-1004\", \"amount\": 2500}"
+  },
+  {
+   "id": "bfcl_064",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 250,
+     "from_currency": "CHF",
+     "to_currency": "USD"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 10,
+   "answer_tokens": 0,
+   "n_gen_tokens": 57,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.64,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need convert_currency amount 250 from CHF to USD<|eom|><|start|>assistant to=commentary<|message|>I'll convert 250 CHF to USD.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 250, \"from_currency\": \"CHF\", \"to_currency\": \"USD\"}"
+  },
+  {
+   "id": "bfcl_065",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "ACC-1007",
+     "to_account": "ACC-1006",
+     "amount": 50
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 20,
+   "answer_tokens": 0,
+   "n_gen_tokens": 81,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 8.95,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call transfer_funds from_account ACC-1007 to_account ACC-1006 amount 50<|eom|><|start|>assistant to=commentary<|message|>Transferring $50 from ACC-1007 to ACC-1006.<|eom|><|start|>assistant to=transfer_funds<|message|>{\"from_account\": \"ACC-1007\", \"to_account\": \"ACC-1006\", \"amount\": 50}"
+  },
+  {
+   "id": "bfcl_066",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "search_products",
+    "arguments": {
+     "query": "desk lamp",
+     "max_price": 60
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 11,
+   "answer_tokens": 0,
+   "n_gen_tokens": 53,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.41,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call search_products query desk lamp max_price 60<|eom|><|start|>assistant to=commentary<|message|>I'll search for desk lamps under $60.<|eom|><|start|>assistant to=search_products<|message|>{\"query\": \"desk lamp\", \"max_price\": 60}"
+  },
+  {
+   "id": "bfcl_067",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "buy groceries",
+     "datetime": "2027-09-17 08:30"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 44,
+   "answer_tokens": 33,
+   "n_gen_tokens": 86,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.69,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-09-17 08:30\"}}",
+   "raw_tail": " to=self<|message|>Schedule reminder to buy groceries, 2027-09-17 08:30.\n\nTool: schedule_reminder text: \"buy groceries\" datetime: \"2027-09-17 08:30\"\n\nJSON<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-09-17 08:30\"}}"
+  },
+  {
+   "id": "bfcl_068",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "lookup_order",
+    "arguments": {
+     "order_id": "ORD-73093"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 11,
+   "answer_tokens": 0,
+   "n_gen_tokens": 52,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.32,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call lookup_order with order_id ORD-73093<|eom|><|start|>assistant to=commentary<|message|>I'll look up order ORD-73093 in the system.<|eom|><|start|>assistant to=lookup_order<|message|>{\"order_id\": \"ORD-73093\"}"
+  },
+  {
+   "id": "bfcl_069",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Lima",
+     "unit": "fahrenheit"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 5,
+   "answer_tokens": 0,
+   "n_gen_tokens": 47,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.67,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need get_weather Lima fahrenheit<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Lima using Fahrenheit.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Lima\", \"unit\": \"fahrenheit\"}"
+  },
+  {
+   "id": "bfcl_070",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "buy groceries",
+     "datetime": "2027-05-09 11:15"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 49,
+   "answer_tokens": 33,
+   "n_gen_tokens": 91,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.97,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-05-09 11:15\"}}",
+   "raw_tail": " to=self<|message|>Schedule reminder to buy groceries, 2027-05-09 11:15.\n\nTool: schedule_reminder arguments: text: \"buy groceries\" datetime: \"2027-05-09 11:15\"\n\nOutput JSON only.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-05-09 11:15\"}}"
+  },
+  {
+   "id": "bfcl_071",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "ACC-1001",
+     "to_account": "ACC-1005",
+     "amount": 120
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 20,
+   "answer_tokens": 0,
+   "n_gen_tokens": 81,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.13,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call transfer_funds from_account ACC-1001 to_account ACC-1005 amount 120<|eom|><|start|>assistant to=commentary<|message|>Transferring $120 from ACC-1001 to ACC-1005.<|eom|><|start|>assistant to=transfer_funds<|message|>{\"from_account\": \"ACC-1001\", \"to_account\": \"ACC-1005\", \"amount\": 120}"
+  },
+  {
+   "id": "bfcl_072",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "book_meeting_room",
+    "arguments": {
+     "room": "Fjord",
+     "date": "2027-01-02",
+     "start_time": "08:15",
+     "end_time": "10:15"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 26,
+   "answer_tokens": 48,
+   "n_gen_tokens": 83,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.37,
+   "content": "{\"name\": \"book_meeting_room\", \"arguments\": {\"room\": \"Fjord\", \"date\": \"2027-01-02\", \"start_time\": \"08:15\", \"end_time\": \"10:15\"}}",
+   "raw_tail": " to=self<|message|>Need book_meeting_room room Fjord date 2027-01-02 start 08:15 end 10:15<|eom|><|start|>assistant to=user<|message|>{\"name\": \"book_meeting_room\", \"arguments\": {\"room\": \"Fjord\", \"date\": \"2027-01-02\", \"start_time\": \"08:15\", \"end_time\": \"10:15\"}}"
+  },
+  {
+   "id": "bfcl_073",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "lookup_order",
+    "arguments": {
+     "order_id": "ORD-11716"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 24,
+   "answer_tokens": 0,
+   "n_gen_tokens": 66,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.52,
+   "content": "",
+   "raw_tail": " to=self<|message|>Lookup order tool.\n\n{\"name\": \"lookup_order\", \"arguments\": {\"order_id\": \"ORD-11716\"}}<|eom|><|start|>assistant to=commentary<|message|>I'll look up order ORD-11716 to check its status.<|eom|><|start|>assistant to=lookup_order<|message|>{\"order_id\": \"ORD-11716\"}"
+  },
+  {
+   "id": "bfcl_074",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Dentist appointment",
+     "date": "2027-02-07",
+     "time": "16:00"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 21,
+   "answer_tokens": 0,
+   "n_gen_tokens": 86,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.44,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need create_calendar_event title Dentist appointment date 2027-02-07 time 16:00<|eom|><|start|>assistant to=commentary<|message|>I'll create the dentist appointment for February 7th at 4:00 PM.<|eom|><|start|>assistant to=create_calendar_event<|message|>{\"title\": \"Dentist appointment\", \"date\": \"2027-02-07\", \"time\": \"16:00\"}"
+  },
+  {
+   "id": "bfcl_075",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "book_meeting_room",
+    "arguments": {
+     "room": "Ember",
+     "date": "2027-05-07",
+     "start_time": "14:00",
+     "end_time": "15:00"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 7,
+   "answer_tokens": 0,
+   "n_gen_tokens": 85,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.35,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call book_meeting_room.<|eom|><|start|>assistant to=commentary<|message|>Booking room Ember for 14:00\u201315:00 on 2027-05-07.<|eom|><|start|>assistant to=book_meeting_room<|message|>{\"room\": \"Ember\", \"date\": \"2027-05-07\", \"start_time\": \"14:00\", \"end_time\": \"15:00\"}"
+  },
+  {
+   "id": "bfcl_076",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "search_products",
+    "arguments": {
+     "query": "27 inch monitor",
+     "max_price": 25
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 14,
+   "answer_tokens": 0,
+   "n_gen_tokens": 63,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.42,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call search_products query \"27 inch monitor\" max_price 25<|eom|><|start|>assistant to=commentary<|message|>I'll search the catalog for 27-inch monitors priced up to $25.<|eom|><|start|>assistant to=search_products<|message|>{\"query\": \"27 inch monitor\", \"max_price\": 25}"
+  },
+  {
+   "id": "bfcl_077",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Tokyo",
+     "unit": "celsius"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 5,
+   "answer_tokens": 0,
+   "n_gen_tokens": 46,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.55,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need get_weather Tokyo celsius<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Tokyo using Celsius.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Tokyo\", \"unit\": \"celsius\"}"
+  },
+  {
+   "id": "bfcl_078",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "lookup_order",
+    "arguments": {
+     "order_id": "ORD-19307"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 11,
+   "answer_tokens": 0,
+   "n_gen_tokens": 52,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.37,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call lookup_order with order_id ORD-19307<|eom|><|start|>assistant to=commentary<|message|>I'll look up order ORD-19307 in the system.<|eom|><|start|>assistant to=lookup_order<|message|>{\"order_id\": \"ORD-19307\"}"
+  },
+  {
+   "id": "bfcl_079",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Sydney",
+     "unit": "fahrenheit"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 20,
+   "answer_tokens": 0,
+   "n_gen_tokens": 61,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.02,
+   "content": "",
+   "raw_tail": " to=self<|message|>Tell me current weather for Sydney, please use Fahrenheit.\n\nTool: get_weather args city Sydney unit fahrenheit<|eom|><|start|>assistant to=commentary<|message|>I'll check Sydney's current temperature in Fahrenheit.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Sydney\", \"unit\": \"fahrenheit\"}"
+  },
+  {
+   "id": "bfcl_080",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Paris",
+     "unit": "celsius"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 20,
+   "answer_tokens": 0,
+   "n_gen_tokens": 61,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.24,
+   "content": "",
+   "raw_tail": " to=self<|message|>Tell me current weather for Paris, please use Celsius.\n\nTool: get_weather args city Paris unit celsius<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Paris using Celsius.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Paris\", \"unit\": \"celsius\"}"
+  },
+  {
+   "id": "bfcl_081",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "water the plants",
+     "datetime": "2027-12-09 13:45"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 3,
+   "answer_tokens": 34,
+   "n_gen_tokens": 46,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.77,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-12-09 13:45\"}}",
+   "raw_tail": " to=self<|message|>schedule_reminder<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-12-09 13:45\"}}"
+  },
+  {
+   "id": "bfcl_082",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "grace@example.com",
+     "subject": "Weekly sync notes"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 12,
+   "answer_tokens": 0,
+   "n_gen_tokens": 64,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.5,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call send_email to grace@example.com subject Weekly sync notes<|eom|><|start|>assistant to=commentary<|message|>I'll send the email to grace@example.com with the subject \"Weekly sync notes\".<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"grace@example.com\", \"subject\": \"Weekly sync notes\"}"
+  },
+  {
+   "id": "bfcl_083",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "carol@mail.test",
+     "subject": "Project update"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 11,
+   "answer_tokens": 0,
+   "n_gen_tokens": 58,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.78,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need send_email to carol@mail.test subject Project update<|eom|><|start|>assistant to=commentary<|message|>I'll send that email to Carol with subject \"Project update\".<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"carol@mail.test\", \"subject\": \"Project update\"}"
+  },
+  {
+   "id": "bfcl_084",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "ACC-1003",
+     "to_account": "ACC-1001",
+     "amount": 1000
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 21,
+   "answer_tokens": 38,
+   "n_gen_tokens": 68,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.74,
+   "content": "{\"name\": \"transfer_funds\", \"arguments\": {\"from_account\": \"ACC-1003\", \"to_account\": \"ACC-1001\", \"amount\": 1000}}",
+   "raw_tail": " to=self<|message|>Need output JSON call transfer_funds from ACC-1003 to ACC-1001 amount 1000<|eom|><|start|>assistant to=user<|message|>{\"name\": \"transfer_funds\", \"arguments\": {\"from_account\": \"ACC-1003\", \"to_account\": \"ACC-1001\", \"amount\": 1000}}"
+  },
+  {
+   "id": "bfcl_085",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "book_meeting_room",
+    "arguments": {
+     "room": "Beacon",
+     "date": "2027-02-24",
+     "start_time": "11:00",
+     "end_time": "12:00"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 64,
+   "answer_tokens": 0,
+   "n_gen_tokens": 140,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 14.63,
+   "content": "",
+   "raw_tail": " to=self<|message|>Reserve Beacon for 2027-02-24, 11:00 until 12:00.\n\nReply with ONLY one JSON object: {\"name\": \"<tool_name>\", \"arguments\": {...}} with exact argument values. No prose.\n\nTool: book_meeting_room arguments room, date, start_time, end_time<|eom|><|start|>assistant to=commentary<|message|>Booking Beacon for February 24, 2027, 11:00\u201312:00.<|eom|><|start|>assistant to=book_meeting_room<|message|>{\"room\": \"Beacon\", \"date\": \"2027-02-24\", \"start_time\": \"11:00\", \"end_time\": \"12:00\"}"
+  },
+  {
+   "id": "bfcl_086",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "heidi@mail.test",
+     "subject": "Lunch on Friday"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 29,
+   "answer_tokens": 0,
+   "n_gen_tokens": 82,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.08,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need email heidi@mail.test about subject line \"Lunch on Friday\". But send_email only has to and subject. So just fill those.<|eom|><|start|>assistant to=commentary<|message|>I'll send an email to Heidi with the subject line \"Lunch on Friday\".<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"heidi@mail.test\", \"subject\": \"Lunch on Friday\"}"
+  },
+  {
+   "id": "bfcl_087",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "book_meeting_room",
+    "arguments": {
+     "room": "Delta",
+     "date": "2027-10-05",
+     "start_time": "13:45",
+     "end_time": "14:45"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 25,
+   "answer_tokens": 47,
+   "n_gen_tokens": 81,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.0,
+   "content": "{\"name\": \"book_meeting_room\", \"arguments\": {\"room\": \"Delta\", \"date\": \"2027-10-05\", \"start_time\": \"13:45\", \"end_time\": \"14:45\"}}",
+   "raw_tail": " to=self<|message|>Need book_meeting_room room Delta date 2027-10-05 start 13:45 end 14:45<|eom|><|start|>assistant to=user<|message|>{\"name\": \"book_meeting_room\", \"arguments\": {\"room\": \"Delta\", \"date\": \"2027-10-05\", \"start_time\": \"13:45\", \"end_time\": \"14:45\"}}"
+  },
+  {
+   "id": "bfcl_088",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "water the plants",
+     "datetime": "2027-04-12 08:15"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 22,
+   "answer_tokens": 34,
+   "n_gen_tokens": 65,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.57,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-04-12 08:15\"}}",
+   "raw_tail": " to=self<|message|>Need call schedule_reminder with text water the plants datetime 2027-04-12 08:15<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-04-12 08:15\"}}"
+  },
+  {
+   "id": "bfcl_089",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Budget review",
+     "date": "2027-06-05",
+     "time": "13:30"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 20,
+   "answer_tokens": 0,
+   "n_gen_tokens": 86,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.47,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need create_calendar_event title Budget review date 2027-06-05 time 13:30<|eom|><|start|>assistant to=commentary<|message|>Creating your Budget review calendar event for 2027-06-05 at 13:30.<|eom|><|start|>assistant to=create_calendar_event<|message|>{\"title\": \"Budget review\", \"date\": \"2027-06-05\", \"time\": \"13:30\"}"
+  },
+  {
+   "id": "bfcl_090",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "book_meeting_room",
+    "arguments": {
+     "room": "Aurora",
+     "date": "2027-12-08",
+     "start_time": "14:45",
+     "end_time": "15:45"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 7,
+   "answer_tokens": 0,
+   "n_gen_tokens": 85,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.36,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call book_meeting_room.<|eom|><|start|>assistant to=commentary<|message|>Booking room Aurora for 14:45\u201315:45 on 2027-12-08.<|eom|><|start|>assistant to=book_meeting_room<|message|>{\"room\": \"Aurora\", \"date\": \"2027-12-08\", \"start_time\": \"14:45\", \"end_time\": \"15:45\"}"
+  },
+  {
+   "id": "bfcl_091",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Team offsite",
+     "date": "2027-11-27",
+     "time": "17:00"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 21,
+   "answer_tokens": 0,
+   "n_gen_tokens": 89,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.74,
+   "content": "",
+   "raw_tail": " to=self<|message|>Schedule event called Team offsite 2027-11-27 17:00 -> create_calendar_event<|eom|><|start|>assistant to=commentary<|message|>I'll schedule the Team offsite event for November 27, 2027 at 17:00.<|eom|><|start|>assistant to=create_calendar_event<|message|>{\"title\": \"Team offsite\", \"date\": \"2027-11-27\", \"time\": \"17:00\"}"
+  },
+  {
+   "id": "bfcl_092",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "lookup_order",
+    "arguments": {
+     "order_id": "ORD-13767"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 2,
+   "answer_tokens": 0,
+   "n_gen_tokens": 45,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.47,
+   "content": "",
+   "raw_tail": " to=self<|message|>lookup_order<|eom|><|start|>assistant to=commentary<|message|>I'll look up the status of order ORD-13767 for you.<|eom|><|start|>assistant to=lookup_order<|message|>{\"order_id\": \"ORD-13767\"}"
+  },
+  {
+   "id": "bfcl_093",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "water the plants",
+     "datetime": "2027-04-16 14:15"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 42,
+   "answer_tokens": 34,
+   "n_gen_tokens": 85,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.56,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-04-16 14:15\"}}",
+   "raw_tail": " to=self<|message|>Schedule reminder with given text and datetime.\n\n{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-04-16 14:15\"}}<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-04-16 14:15\"}}"
+  },
+  {
+   "id": "bfcl_094",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "cancel_booking",
+    "arguments": {
+     "booking_id": "BK-4701",
+     "reason": "changed plans"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 14,
+   "answer_tokens": 0,
+   "n_gen_tokens": 64,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.36,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call cancel_booking with booking_id BK-4701 reason changed plans<|eom|><|start|>assistant to=commentary<|message|>I'll cancel booking BK-4701 with the reason \"changed plans\".<|eom|><|start|>assistant to=cancel_booking<|message|>{\"booking_id\": \"BK-4701\", \"reason\": \"changed plans\"}"
+  },
+  {
+   "id": "bfcl_095",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "Call the dentist",
+     "datetime": "2027-06-13 08:15"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 3,
+   "answer_tokens": 34,
+   "n_gen_tokens": 46,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.78,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"Call the dentist\", \"datetime\": \"2027-06-13 08:15\"}}",
+   "raw_tail": " to=self<|message|>schedule_reminder<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"Call the dentist\", \"datetime\": \"2027-06-13 08:15\"}}"
+  },
+  {
+   "id": "bfcl_096",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Design review",
+     "date": "2027-11-10",
+     "time": "17:30"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 20,
+   "answer_tokens": 0,
+   "n_gen_tokens": 86,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.49,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need create_calendar_event title Design review date 2027-11-10 time 17:30<|eom|><|start|>assistant to=commentary<|message|>I'll add \"Design review\" to your calendar for November 10th at 17:30.<|eom|><|start|>assistant to=create_calendar_event<|message|>{\"title\": \"Design review\", \"date\": \"2027-11-10\", \"time\": \"17:30\"}"
+  },
+  {
+   "id": "bfcl_097",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Quarterly planning",
+     "date": "2027-09-15",
+     "time": "12:30"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 34,
+   "answer_tokens": 38,
+   "n_gen_tokens": 81,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.01,
+   "content": "{\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"Quarterly planning\", \"date\": \"2027-09-15\", \"time\": \"12:30\"}}",
+   "raw_tail": " to=self<|message|>Schedule event called Quarterly planning for 2027-09-15 at 12:30.\n\nTool create_calendar_event arguments title, date, time.\n\nReturn JSON only.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"Quarterly planning\", \"date\": \"2027-09-15\", \"time\": \"12:30\"}}"
+  },
+  {
+   "id": "bfcl_098",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Tokyo",
+     "unit": "fahrenheit"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 5,
+   "answer_tokens": 0,
+   "n_gen_tokens": 46,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 5.6,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need get_weather Tokyo fahrenheit<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Tokyo using Fahrenheit.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Tokyo\", \"unit\": \"fahrenheit\"}"
+  },
+  {
+   "id": "bfcl_099",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "cancel_booking",
+    "arguments": {
+     "booking_id": "BK-3177",
+     "reason": "duplicate reservation"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 14,
+   "answer_tokens": 0,
+   "n_gen_tokens": 61,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.23,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call cancel_booking with booking_id BK-3177 reason duplicate reservation<|eom|><|start|>assistant to=commentary<|message|>I'll cancel booking BK-3177 for duplicate reservation.<|eom|><|start|>assistant to=cancel_booking<|message|>{\"booking_id\": \"BK-3177\", \"reason\": \"duplicate reservation\"}"
+  },
+  {
+   "id": "bfcl_100",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Dentist appointment",
+     "date": "2027-07-05",
+     "time": "12:30"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 17,
+   "answer_tokens": 0,
+   "n_gen_tokens": 85,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.33,
+   "content": "",
+   "raw_tail": " to=self<|message|>Schedule event called Dentist appointment 2027-07-05 12:30<|eom|><|start|>assistant to=commentary<|message|>I'll schedule your Dentist appointment for July 5, 2027 at 12:30.<|eom|><|start|>assistant to=create_calendar_event<|message|>{\"title\": \"Dentist appointment\", \"date\": \"2027-07-05\", \"time\": \"12:30\"}"
+  },
+  {
+   "id": "bfcl_101",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "buy groceries",
+     "datetime": "2027-03-18 14:15"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 62,
+   "answer_tokens": 33,
+   "n_gen_tokens": 104,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 11.38,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-03-18 14:15\"}}",
+   "raw_tail": " to=self<|message|>Schedule a reminder to buy groceries, 2027-03-18 14:15.\n\nTool schedule_reminder arguments text, datetime\n\nSo {\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-03-18 14:15\"}}<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-03-18 14:15\"}}"
+  },
+  {
+   "id": "bfcl_102",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "lookup_order",
+    "arguments": {
+     "order_id": "ORD-69604"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 6,
+   "answer_tokens": 20,
+   "n_gen_tokens": 35,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 4.57,
+   "content": "{\"name\": \"lookup_order\", \"arguments\": {\"order_id\": \"ORD-69604\"}}",
+   "raw_tail": " to=self<|message|>lookup_order ORD-69604<|eom|><|start|>assistant to=user<|message|>{\"name\": \"lookup_order\", \"arguments\": {\"order_id\": \"ORD-69604\"}}"
+  },
+  {
+   "id": "bfcl_103",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "Renew the domain",
+     "datetime": "2027-02-22 20:15"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 46,
+   "answer_tokens": 34,
+   "n_gen_tokens": 89,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.7,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"Renew the domain\", \"datetime\": \"2027-02-22 20:15\"}}",
+   "raw_tail": " to=self<|message|>Schedule reminder to renew domain at 2027-02-22 20:15.\n\n{\"name\":\"schedule_reminder\",\"arguments\":{\"text\":\"Renew the domain\",\"datetime\":\"2027-02-22 20:15\"}<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"Renew the domain\", \"datetime\": \"2027-02-22 20:15\"}}"
+  },
+  {
+   "id": "bfcl_104",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "alice@example.com",
+     "subject": "Invoice #4831"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 12,
+   "answer_tokens": 0,
+   "n_gen_tokens": 60,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.98,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call send_email to alice... subject Invoice #4831<|eom|><|start|>assistant to=commentary<|message|>I'll send the email to Alice about Invoice #4831.<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"alice@example.com\", \"subject\": \"Invoice #4831\"}"
+  },
+  {
+   "id": "bfcl_105",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "bob@mail.test",
+     "subject": "Server alert follow-up"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 15,
+   "answer_tokens": 0,
+   "n_gen_tokens": 64,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.26,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call send_email to bob@mail.test subject \"Server alert follow-up\".<|eom|><|start|>assistant to=commentary<|message|>I'll send the server alert follow-up email to bob@mail.test.<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"bob@mail.test\", \"subject\": \"Server alert follow-up\"}"
+  },
+  {
+   "id": "bfcl_106",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "1:1 with Sam",
+     "date": "2027-02-19",
+     "time": "10:45"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 25,
+   "answer_tokens": 0,
+   "n_gen_tokens": 99,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 10.86,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need create_calendar_event title \"1:1 with Sam\" date 2027-02-19 time 10:45<|eom|><|start|>assistant to=commentary<|message|>Adding your 1:1 with Sam to the calendar for 2027-02-19 at 10:45.<|eom|><|start|>assistant to=create_calendar_event<|message|>{\"title\": \"1:1 with Sam\", \"date\": \"2027-02-19\", \"time\": \"10:45\"}"
+  },
+  {
+   "id": "bfcl_107",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "cancel_booking",
+    "arguments": {
+     "booking_id": "BK-9266",
+     "reason": "weather warning"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 14,
+   "answer_tokens": 0,
+   "n_gen_tokens": 63,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.22,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call cancel_booking with booking_id BK-9266 reason weather warning<|eom|><|start|>assistant to=commentary<|message|>I'll cancel booking BK-9266 due to the weather warning.<|eom|><|start|>assistant to=cancel_booking<|message|>{\"booking_id\": \"BK-9266\", \"reason\": \"weather warning\"}"
+  },
+  {
+   "id": "bfcl_108",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 50,
+     "from_currency": "USD",
+     "to_currency": "JPY"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 18,
+   "answer_tokens": 0,
+   "n_gen_tokens": 65,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.62,
+   "content": "",
+   "raw_tail": " to=self<|message|>Give me JPY value of 50 USD.\n\nConvert_currency amount 50 from USD to JPY<|eom|><|start|>assistant to=commentary<|message|>I'll convert 50 USD to JPY.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 50, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}"
+  },
+  {
+   "id": "bfcl_109",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Budget review",
+     "date": "2027-01-08",
+     "time": "11:15"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 20,
+   "answer_tokens": 0,
+   "n_gen_tokens": 89,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.93,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need create_calendar_event title Budget review date 2027-01-08 time 11:15<|eom|><|start|>assistant to=commentary<|message|>I'll add \"Budget review\" to your calendar for January 8, 2027 at 11:15.<|eom|><|start|>assistant to=create_calendar_event<|message|>{\"title\": \"Budget review\", \"date\": \"2027-01-08\", \"time\": \"11:15\"}"
+  },
+  {
+   "id": "bfcl_110",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "renew the domain",
+     "datetime": "2027-09-07 14:45"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 27,
+   "answer_tokens": 34,
+   "n_gen_tokens": 70,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.89,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"renew the domain\", \"datetime\": \"2027-09-07 14:45\"}}",
+   "raw_tail": " to=self<|message|>Schedule reminder: text \"renew the domain\", datetime \"2027-09-07 14:45\"\n\nTool: schedule_reminder<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"renew the domain\", \"datetime\": \"2027-09-07 14:45\"}}"
+  },
+  {
+   "id": "bfcl_111",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Budget review",
+     "date": "2027-07-11",
+     "time": "09:30"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 34,
+   "answer_tokens": 37,
+   "n_gen_tokens": 80,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 8.86,
+   "content": "{\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"Budget review\", \"date\": \"2027-07-11\", \"time\": \"09:30\"}}",
+   "raw_tail": " to=self<|message|>Schedule event called Budget review for 2027-07-11 at 09:30.\n\nTool create_calendar_event arguments title, date, time.\n\nReturn JSON only.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"Budget review\", \"date\": \"2027-07-11\", \"time\": \"09:30\"}}"
+  },
+  {
+   "id": "bfcl_112",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "checking-001",
+     "to_account": "ACC-1005",
+     "amount": 1000
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 18,
+   "answer_tokens": 37,
+   "n_gen_tokens": 64,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.34,
+   "content": "{\"name\": \"transfer_funds\", \"arguments\": {\"from_account\": \"checking-001\", \"to_account\": \"ACC-1005\", \"amount\": 1000}}",
+   "raw_tail": " to=self<|message|>Need call transfer_funds from checking-001 to ACC-1005 amount 1000<|eom|><|start|>assistant to=user<|message|>{\"name\": \"transfer_funds\", \"arguments\": {\"from_account\": \"checking-001\", \"to_account\": \"ACC-1005\", \"amount\": 1000}}"
+  },
+  {
+   "id": "bfcl_113",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "call the dentist",
+     "datetime": "2027-11-20 12:45"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 65,
+   "answer_tokens": 34,
+   "n_gen_tokens": 108,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 11.54,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"call the dentist\", \"datetime\": \"2027-11-20 12:45\"}}",
+   "raw_tail": " to=self<|message|>Schedule a reminder to call the dentist, 2027-11-20 12:45.\n\nReply with ONLY one JSON object...\n\nWe need tool schedule_reminder, arguments text, datetime.\n\nText: \"call the dentist\" likely? datetime: \"2027-11-20 12:45\"\n\nOutput JSON.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"call the dentist\", \"datetime\": \"2027-11-20 12:45\"}}"
+  },
+  {
+   "id": "bfcl_114",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 100,
+     "from_currency": "USD",
+     "to_currency": "CHF"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 10,
+   "answer_tokens": 0,
+   "n_gen_tokens": 57,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.66,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need convert_currency amount 100 from USD to CHF<|eom|><|start|>assistant to=commentary<|message|>I'll convert 100 USD to CHF.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"CHF\"}"
+  },
+  {
+   "id": "bfcl_115",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "search_products",
+    "arguments": {
+     "query": "webcam",
+     "max_price": 120
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 10,
+   "answer_tokens": 0,
+   "n_gen_tokens": 58,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.7,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call search_products query webcam max_price 120<|eom|><|start|>assistant to=commentary<|message|>I'll search the catalog for webcams priced at $120 or less.<|eom|><|start|>assistant to=search_products<|message|>{\"query\": \"webcam\", \"max_price\": 120}"
+  },
+  {
+   "id": "bfcl_116",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Team offsite",
+     "date": "2027-01-08",
+     "time": "18:45"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 21,
+   "answer_tokens": 0,
+   "n_gen_tokens": 90,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 10.03,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need create_calendar_event title Team offsite date 2027-01-08 time 18:45<|eom|><|start|>assistant to=commentary<|message|>I'll create the Team offsite calendar event for January 8, 2027 at 18:45.<|eom|><|start|>assistant to=create_calendar_event<|message|>{\"title\": \"Team offsite\", \"date\": \"2027-01-08\", \"time\": \"18:45\"}"
+  },
+  {
+   "id": "bfcl_117",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "book_meeting_room",
+    "arguments": {
+     "room": "Delta",
+     "date": "2027-03-19",
+     "start_time": "09:15",
+     "end_time": "10:15"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 7,
+   "answer_tokens": 0,
+   "n_gen_tokens": 84,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.43,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call book_meeting_room.<|eom|><|start|>assistant to=commentary<|message|>Booking room Delta for 09:15\u201310:15 on 2027-03-19.<|eom|><|start|>assistant to=book_meeting_room<|message|>{\"room\": \"Delta\", \"date\": \"2027-03-19\", \"start_time\": \"09:15\", \"end_time\": \"10:15\"}"
+  },
+  {
+   "id": "bfcl_118",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "search_products",
+    "arguments": {
+     "query": "webcam",
+     "max_price": 25
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 10,
+   "answer_tokens": 0,
+   "n_gen_tokens": 58,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.71,
+   "content": "",
+   "raw_tail": " to=self<|message|>Need call search_products query webcam max_price 25<|eom|><|start|>assistant to=commentary<|message|>I'll search the catalog for webcams priced at $25 or less.<|eom|><|start|>assistant to=search_products<|message|>{\"query\": \"webcam\", \"max_price\": 25}"
+  },
+  {
+   "id": "bfcl_119",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "call the dentist",
+     "datetime": "2027-09-15 12:15"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 25,
+   "answer_tokens": 34,
+   "n_gen_tokens": 68,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.75,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"call the dentist\", \"datetime\": \"2027-09-15 12:15\"}}",
+   "raw_tail": " to=self<|message|>Need call schedule_reminder with text \"call the dentist\" datetime \"2027-09-15 12:15\".<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"call the dentist\", \"datetime\": \"2027-09-15 12:15\"}}"
+  }
+ ],
+ "timestamp": "2026-12-26T02:25:33"
+}

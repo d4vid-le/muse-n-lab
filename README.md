@@ -89,6 +89,13 @@ layout plus `models/`, raw stdout logs and build screenshots.
   119/120 items shorter. Lab log has the nullable nuance: State Planner full-80 still HOLD
   (ratio 0.821, non-inferiority CI lower −6.25 pp); 3 sampling seeds pending; HumanEvalFix full-164 result below. Informational pooled planner+BFCL (n=200): ratio 0.628, acc 99.5% vs 99.0% (no
   pre-specified pooling rule).
+- **BFCL-lite full-120 × 3 sampling seeds (avg@3) — HOLD / PARTIAL:** pre-registered protocol
+  temp 1.0 / top_p 0.95 / top_k 64, seeds 0/1/2. A1 **100%** all seeds (think μ **52.7**);
+  A4 **98.33%** avg (119/120, 117/120, 118/120; think μ **24.3**) — accuracy diff **−1.67 pp,
+  95% CI [−3.06, −0.56] → non-inferiority fails**; think ratio **0.461 (CI 0.420–0.504)** →
+  ≤0.70 passes. 6 A4 tool-call errors / 360 generations (A1 0). Direction right, accuracy CI
+  crosses the −2 pp threshold → HOLD/PARTIAL; the single-seed greedy pass (120/120, ratio
+  0.318) was optimistic. HumanEvalFix + State Planner 3-seed suites pending.
 - **HumanEvalFix pilot8 — encouraging (pilot, 1 seed):** A1 vD **8/8**, think mean **72.1**;
   A4 gate T=3 **8/8**, think mean **40.2** — **ratio 0.558 (−44%)**, gen mean 197.8 vs 229.6.
   Extraction bug fixed (was dropping import lines; canonical extraction self-test 164/164) and
