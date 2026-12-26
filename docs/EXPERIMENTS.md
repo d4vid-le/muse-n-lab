@@ -212,9 +212,44 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
   (2,040 tokens): 2.5168 → **2.4680 (−1.94%)**.
 - MMLU-100: **85/100 (85.0%)** — 0 gained, 0 lost, 99/100 same predictions, 181.8 s.
   CMMLU-150: **100/150 (66.7%)** — +0.7 pp (+2/−1, 146/150 same predictions), 82.1 s.
-- Decision: G1 passes on both (Δ 0.0 / +0.7 pp); S2 thresholds pass (domain NLL ≥ 2% better,
-  general NLL regression ≤ +0.5%) → **ACTIVE** under the pre-registered rule, on one
-  training seed. Replication and the loop × table 2×2 (A6) are next.
+- Decision: G1 passes on both (Δ 0.0 / +0.7 pp); the proxy S2 thresholds pass (domain NLL ≥ 2%
+  better, general NLL regression ≤ +0.5%) → **ACTIVE** on one training seed. **Scope caveat:**
+  the NLL check uses 1,174 held-out domain target tokens and 2,040 general tokens (the same
+  harness used during training), not the pre-registered **1M-token** held-out suite, and
+  repeated-text NLL is not yet measured; those remain pending. Seed-1 replication was launched
+  2026-12-25 after the A6 interaction run.
+- A6 2×2 outcome (loop T=3 + Engram v2b): **negative interaction — REJECTED as a combination**
+  (MMLU 77/100, −8.0 pp, G1 fail; NLL sub-additive). Engram v2b remains a standalone active arm;
+  the loop (A4) remains the separate HOLD incumbent for P1.
+
+### A6 — loop × Engram 2×2 interaction (NEGATIVE; rejected as a combination)
+
+- Implementation: `engram_looped_forward` (`experiments/engram_muse.py`) applies Engram at
+  sites 0/11 outside the loop band and repeats layers 16–31 T=3 with bridge v0; verified
+  passes=1 == `engram_forward` (max diff 0.0) and no-Engram loop == `looped_forward` (max diff 0.0)
+  on a small model. Eval script `experiments/eval_engram_loop_interaction.py`; results
+  `evals/S2_interaction_nll.json`, `evals/A6_loop_engram_T3_*.json`.
+- Proxy S2 NLL (16 held-out GSM8K-trace rows = 1,174 target tokens; 8 WikiText-2 test chunks =
+  2,040 tokens):
+  | Cell | Domain NLL | Δ vs A1 | General NLL | Δ vs A1 |
+  |---|---|---|---|---|
+  | A1 vD | 1.1739 | — | 2.5168 | — |
+  | A4 loop T=3 | 0.7471 | −36.35% | 2.5151 | −0.07% |
+  | A5c Engram v2b | 1.0779 | −8.18% | 2.4680 | −1.94% |
+  | A6 loop + Engram | 0.7496 | −36.15% | 2.4863 | −1.21% |
+- Difference-in-differences `(A6−A4) − (A5c−A1)` on NLL (10,000 paired item resamples):
+  **domain +0.0985 nats, 95% CI [+0.0788, +0.1253]**; **general +0.0200, CI [+0.0170, +0.0246]**
+  → strongly **sub-additive**. Conditional effects: Engram effect without loop −0.0960 nats vs
+  **with loop +0.0024** (CI [+0.0002, +0.0050], marginally worse); loop effect without table
+  −0.4268 vs with table −0.3283. General text: Engram still helps with the loop (−0.0288, CI
+  [−0.0395, −0.0197]).
+- Knowledge guardrails (logit-scored): **MMLU-100 A6 77/100 (77.0%)** vs vD 85/100 → **−8.0 pp**
+  (0 gained, 8 lost, 86/100 same predictions; 285.9 s) → **G1 fails**. CMMLU-150 A6 98/150
+  (65.33%) vs vD 99/150 → −0.7 pp (+11/−12, 123/150 same predictions; 133.0 s). Both A4 and
+  A5c alone were prediction-identical to vD on MMLU.
+- Read: no synergy — the trained loop already captures the held-out trace NLL gain (Engram adds
+  ~nothing on top), and stacking the two breaks MMLU. **A6 REJECTED** as a combined arm; do not
+  promote a loop+table stack. NLL token-count caveat (1,174 / 2,040 vs 1M pre-registered) applies.
 
 ## E6 — Structured-work pilot: Agentic State Planner (P1)
 

@@ -91,6 +91,13 @@ layout plus `models/`, raw stdout logs and build screenshots.
   A4 gate T=3 **8/8**, think mean **40.2** — **ratio 0.558 (−44%)**, gen mean 197.8 vs 229.6.
   Extraction bug fixed (was dropping import lines; canonical extraction self-test 164/164) and
   both arms re-run. Full 164 + 3 seeds pending.
+- **A6 loop × Engram 2×2 — NEGATIVE (rejected as a combination):** proxy S2 NLL cells
+  A1 1.1739 / A4 0.7471 / A5c 1.0779 / A6 0.7496 (domain, 1,174 tok); difference-in-differences
+  **+0.0985 nats (CI 0.0788–0.1253)** → sub-additive; with the loop Engram adds ~nothing on
+  domain (+0.0024) though it still helps general text (−0.0288). Combined arm **MMLU-100
+  77/100 (−8.0 pp → G1 fail)**; CMMLU 98/150 (65.3%). Engram v2b alone stays ACTIVE on its
+  proxy S2 + G1 (caveat: 1,174/2,040 tokens, **1M-token S2 suite pending**; seed-1 replication
+  running). Full-164 HumanEvalFix queued.
 - **Splash vision fixed:** Splash 1.9.2 serves images with the vD MLX target + Meta packed
   INT4 assistant draft. Composite test card passed (blue square, red circle, inverted green
   triangle, `ALPHA-7`, caption; HTTP 200, 3.08 s). Wrapper `~/.local/bin/splash` backed up

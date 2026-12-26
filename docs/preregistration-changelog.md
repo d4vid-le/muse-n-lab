@@ -46,3 +46,10 @@
   bridge v0 gate (T=3, band 16–31) with Engram v2b at sites 0/11 (outside the loop band), plus
   `eval_engram_loop_interaction.py` for the S2 2×2 NLL difference-in-differences. Existing arm
   definition, no new threshold.
+
+- **S2 scope note (2026-12-25):** the NLL checks reported for Engram v2a/v2b and the A6 2×2 use
+  1,174 held-out domain target tokens (16 GSM8K-trace rows) and 2,040 general tokens (8
+  WikiText-2 test chunks) — the training harness's held-out sets, far below the pre-registered
+  S2 **1M held-out tokens**, and repeated-text NLL is not yet implemented. "S2 pass / ACTIVE"
+  labels are therefore **proxy-S2** until the 1M-token suite and repeated-text split are run.
+  No threshold changed; this narrows what may be claimed.
