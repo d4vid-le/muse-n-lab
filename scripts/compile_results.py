@@ -105,7 +105,7 @@ def main():
         base = None
         for cand in baselines.values():
             if (cand.get("dataset") == e["dataset"] and cand.get("n") == e["n"]
-                    and cand.get("seed") == raw_by_label[e["label"]].get("seed")):
+                    and (cand.get("seed") or 0) == (raw_by_label[e["label"]].get("seed") or 0)):
                 base = cand
                 break
         if base is None:
