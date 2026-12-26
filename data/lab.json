@@ -7,7 +7,7 @@
     "hypothesis": "Muse Glimmer 1.5 has no n-gram memory. Give the frozen 4-bit model a hash n-gram pattern table and a between-pass recurrence bridge over 16 middle layers, and test whether pattern memory frees the loop to cut thinking tokens on structured work at non-inferior accuracy.",
     "opened": "2026-12-25",
     "status": "RUNNING",
-    "status_detail": "Engram v2b PASSES S2 + G1 (domain NLL −8.2%, general NLL −1.9%, MMLU 85/100 = unchanged, CMMLU 66.7% +0.7 pp) · State Planner full-80 run in progress",
+    "status_detail": "P1 full-80 (greedy 1 seed): A4 78/80 (97.5%, −1.25 pp) think mean 145.9 vs A1 177.7 → ratio 0.821 (misses ≤0.70; pilot16 was optimistic) · A3 77/80 (−2.5 pp, ratio 0.830) → HOLD · Engram v2b active",
     "prereg_version": "v1.0",
     "incumbent": "Muse vD — abliterated (attention-only Householder α=2) + de-slopped (α=1.0)",
     "base_model": "Muse-Glimmer 1.5 30B INT4 (QAT, affine 4-bit g64, text tower) + DFlash2 draft",
@@ -188,15 +188,15 @@
       "id": "A3",
       "name": "vD + MuseRecurrence T=2",
       "family": "loop",
-      "desc": "Trained rank-136 InputGate (2.7M params, 180 SFT steps on GSM8K-train). Init identity 0.000e+00. Held-out NLL 1.1739 → 0.7436 (−36.7%). MMLU-100 85/100, CMMLU-150 99/150 — 250/250 predictions identical to vD. Planner pilot (first 16, greedy): 15/16 (93.8%), think mean 157.2 (ratio 0.721), median 150.5, forced 0, 287 s.",
-      "status": "pilot measured (P1 n=16)"
+      "desc": "Trained rank-136 InputGate (2.7M params, 180 SFT steps, GSM8K-train). Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 77/80 (96.2%, −2.5 pp vs A1), think mean 147.4 (ratio 0.830; 52 shorter / 28 longer), median 135.5, 0 forced, 1422 s → accuracy outside −2 pp non-inferiority margin.",
+      "status": "full-80 measured — HOLD (−2.5 pp)"
     },
     {
       "id": "A4",
       "name": "vD + MuseRecurrence T=3",
       "family": "loop",
-      "desc": "Same trained gate, third pass. Held-out NLL 0.7471 (−36.4%). MMLU-100 85/100, CMMLU-150 99/150 — 250/250 predictions identical to vD. Planner pilot (first 16, greedy): 16/16 (100%), think mean 146.9 (ratio 0.673 ≤ 0.70), median 135.0, forced 0, 335 s.",
-      "status": "pilot measured (P1 n=16)"
+      "desc": "Trained gate, third pass. Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 78/80 (97.5%, −1.25 pp — inside −2 pp margin), think mean 145.9 (ratio 0.821 — misses ≤0.70 target; 54 shorter / 1 equal / 25 longer), median 145.0, 0 forced, 1779 s → HOLD (partial).",
+      "status": "full-80 measured — HOLD (ratio 0.821)"
     },
     {
       "id": "A5",
@@ -303,9 +303,9 @@
       "id": "E8",
       "title": "Structured-work pilot — Agentic State Planner (P1)",
       "question": "Does the trained loop bridge (T=2/T=3) cut reasoning-channel tokens or raise accuracy versus vD on the frozen 80-item Agentic State Planner (first-16 pilot, greedy, low effort)?",
-      "status": "pilot measured — encouraging",
-      "badge": "MEASURED",
-      "artifact": "evals/A1_planner_pilot16.json · evals/A3_planner_pilot16.json · evals/A4_planner_pilot16.json"
+      "status": "full-80 measured — HOLD (A4 ratio 0.821, accuracy −1.25 pp)",
+      "badge": "HOLD",
+      "artifact": "evals/A1_planner_full80.json · evals/A3_planner_full80.json · evals/A4_planner_full80.json"
     }
   ],
   "criteria": {
@@ -463,7 +463,7 @@
       "name": "Agentic State Planner",
       "cluster": "structured",
       "n": 80,
-      "status": "pilot 16/80: A1 15/16 (think μ218) · A3 15/16 (μ157, ratio 0.721) · A4 16/16 (μ147, ratio 0.673); full 80 + 3 seeds pending"
+      "status": "full-80: A1 79/80 (think μ177.7) · A3 77/80 (μ147.4, ratio 0.830, −2.5 pp) · A4 78/80 (μ145.9, ratio 0.821, −1.25 pp) → HOLD; 3 seeds + BFCL/HumanEvalFix pending"
     },
     {
       "id": "bfcl",
@@ -796,6 +796,12 @@
       "badge": "ACTIVE",
       "title": "Muse-Engram v2b PASSES S2 + G1: domain NLL −8.2%, general NLL −1.9%, MMLU unchanged 85/100, CMMLU +0.7 pp",
       "text": "Lightest recipe: 34.0M params, sites 0/11, rank 16, gate cap 0.05, lr 3e-4, 65% WikiText-2 general mix, 100 steps (1.59 s/step, init identity 0.000e+00). Held-out GSM8K-trace NLL 1.1739 → 1.0779 (−8.18%); held-out WikiText-2 test NLL 2.5168 → 2.4680 (−1.94%). MMLU-100 85/100 (85.0%, 0 gained / 0 lost, 99/100 same predictions, 181.8 s); CMMLU-150 100/150 (66.7%, +0.7 pp: +2/−1, 82.1 s). Guardrail G1 (Δ ≥ −1.5 pp) passes on both; S2 thresholds pass (domain ≥2% better, general regression ≤+0.5%). → Engram v2b is ACTIVE per pre-registered decision rule, on 1 training seed; replication and the loop × table 2×2 are next."
+    },
+    {
+      "date": "2026-12-25",
+      "badge": "HOLD",
+      "title": "P1 full-80 State Planner (greedy, 1 seed): A4 78/80 with think ratio 0.821 — misses the ≤0.70 target; the 16-item pilot was optimistic → HOLD",
+      "text": "Frozen 80-item Agentic State Planner, effort=low, think cap 384, answer reserve 96, greedy 1 seed. A1 vD: 79/80 (98.75%), think mean 177.7 / median 168.0, forced 1, 1212.8 s. A3 gate T=2: 77/80 (96.25%, −2.5 pp — outside the −2 pp non-inferiority margin), think mean 147.4 / median 135.5 (ratio 0.830; 52 shorter, 28 longer), forced 0, 1422.0 s. A4 gate T=3: 78/80 (97.5%, −1.25 pp — inside the −2 pp margin), think mean 145.9 / median 145.0 (ratio 0.821 vs mean, 0.863 vs median — misses the ≤0.70 threshold; 54 shorter, 1 equal, 25 longer), forced 0, 1779.0 s. Paired: A3 vs A1 both 76, A1-only 3, A3-only 1; A4 vs A1 both 77, A1-only 2, A4-only 1 (solves sp_008, misses sp_035 & sp_050). Read: full suite tempers the pilot16 signal — direction is right (~18% fewer think tokens for A4, accuracy within margin) but the pre-registered ≥30% cut is not met; A3 also breaks non-inferiority. HOLD / partial; 3-seed replication, bridge tuning (boundary mixers) and BFCL-120 + HumanEvalFix-164 still required."
     }
   ],
   "charter": [

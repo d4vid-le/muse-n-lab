@@ -1,0 +1,2379 @@
+{
+ "label": "A3_planner_full80",
+ "arm": "A3",
+ "dataset": "state_planner_80",
+ "subset": "full80",
+ "start": 0,
+ "n": 80,
+ "effort": "low",
+ "passes": 2,
+ "band": [
+  16,
+  32
+ ],
+ "gate": "adapters/muse_recurrence_v0/gate.safetensors",
+ "think_cap": 384,
+ "answer_reserve": 96,
+ "max_total": 520,
+ "correct": 77,
+ "acc": 0.9625,
+ "think_tokens_mean": 147.4125,
+ "think_tokens_median": 135.5,
+ "answer_tokens_mean": 54.225,
+ "gen_tokens_mean": 210.7625,
+ "forced_caps": 0,
+ "elapsed_s": 1422.0,
+ "items": [
+  {
+   "id": "sp_000",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "D",
+     "qty": 4
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 81,
+   "answer_tokens": 42,
+   "n_gen_tokens": 132,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 10.99,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"D\", \"qty\": 4}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A6 B1 C4 D2\nGoal: A2 B1 C4 D5\n\nNeed at most 5.\n\nA needs -4, D +3, B,C same.\n\nTransfer A->D 4 gives A2 D6 then remove D 1 => D5\n\n3 calls."
+  },
+  {
+   "id": "sp_001",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "D",
+     "qty": 7
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 6
+    }
+   ],
+   "think_tokens": 123,
+   "answer_tokens": 42,
+   "n_gen_tokens": 174,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 14.18,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"D\", \"qty\": 7}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 6}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A3 B9 C3 D9\nGoal: A3 B2 C3 D10\n\nAllowed tools...\n\nNeed at most 5.\n\nB needs -7, D +1, A,C same.\n\nTransfer B->D 7 gives B2 D16 then remove D 6 => D10\n\nThat's 2 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"D\",\"qty\":7},{\"tool\":\"remove\",\"bin\":\"D\",\"qty\":6}]\n\nReturn only JSON array."
+  },
+  {
+   "id": "sp_002",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 3
+    },
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 4
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 7
+    }
+   ],
+   "think_tokens": 221,
+   "answer_tokens": 66,
+   "n_gen_tokens": 296,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 24.31,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 3}, {\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 4}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 7}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A9 B4 C7 D8\nGoal: A6 B3 C18 D8\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed: A -3, B -1, C +11, D 0\n\nTransfer A->B 3? Then A6 B7 need B3 => transfer B->C 4? Then B3 C11 need C18 add 7\n\nTotal 4 calls.\n\n[{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"B\",\"qty\":3},{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"C\",\"qty\":4},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":7}]\n\nCheck: A6 B7 C11 D8 -> B3 C15? Wait 11+4=15 +7=22 no.\n\nLet's recal"
+  },
+  {
+   "id": "sp_003",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 2
+    },
+    {
+     "tool": "add",
+     "bin": "A",
+     "qty": 5
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 1
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 5
+    }
+   ],
+   "think_tokens": 133,
+   "answer_tokens": 72,
+   "n_gen_tokens": 214,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 17.09,
+   "content": "[{\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 2}, {\"tool\": \"add\", \"bin\": \"A\", \"qty\": 5}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 1}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 5}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A5 B4 C2 D5\nGoal: A10 B5 C0 D10\n\nTools transfer, add, remove, swap\n\nAt most 5 calls.\n\nNeed net: A +5, B +1, C -2, D +5\n\nTotal initial 16, goal 25, +9 net add minus remove.\n\nSimple: remove C 2 => C0\nadd A 5 => A10\nadd B 1 => B5\nadd D 5 => D10\n\nThat's 4 calls.\n\nOutput JSON array only."
+  },
+  {
+   "id": "sp_004",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 7
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "C",
+     "qty": 7
+    }
+   ],
+   "think_tokens": 175,
+   "answer_tokens": 48,
+   "n_gen_tokens": 233,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 19.34,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 7}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"C\", \"qty\": 7}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A3 B8 C2 D9\nGoal: A3 B1 C16 D2\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed transform.\n\nA unchanged 3.\nB 8->1 decrease 7\nC 2->16 increase 14\nD 9->2 decrease 7\n\nTotal initial 22 goal 22 so transfers only? B->C 7, D->C 7 => C 2+14=16 yes.\n\nSo 2 transfers: B to C 7, D to C 7\n\nWithin 5.\n\nOutput [{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"C\",\"qty\":7},{\"tool\":\"transfer\",\"from\":\"D\",\"to\":\"C\",\"qty\":7}]"
+  },
+  {
+   "id": "sp_005",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "C",
+     "qty": 3
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 122,
+   "answer_tokens": 42,
+   "n_gen_tokens": 173,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 14.26,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"C\", \"qty\": 3}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A4 B4 C9 D7\nGoal: A1 B4 C11 D7\n\nAllowed tools...\n\nNeed at most 5.\n\nA needs -3, C +2, others same.\n\nTransfer A->C qty3 gives A1 C12 then remove C 1 => C11\n\nThat's 2 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"C\",\"qty\":3},{\"tool\":\"remove\",\"bin\":\"C\",\"qty\":1}]\n\nReturn only JSON array."
+  },
+  {
+   "id": "sp_006",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 14
+    },
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 150,
+   "answer_tokens": 42,
+   "n_gen_tokens": 201,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 16.88,
+   "content": "[{\"tool\": \"add\", \"bin\": \"B\", \"qty\": 14}, {\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A6 B5 C8 D5\nGoal: A4 B21 C8 D5\n\nAllowed tools...\n\nNeed at most 5.\n\nA decrease 2, B increase 16. Total increase 14. So add 14 to B? Then transfer 2 A->B gives A4 B21. That's 2 calls.\n\n[{\"tool\":\"add\",\"bin\":\"B\",\"qty\":16},{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"B\",\"qty\":2}]\n\nCheck B 5+16+2=23 not 21. So add 14: 5+14+2=21 yes.\n\nReturn that."
+  },
+  {
+   "id": "sp_007",
+   "ok": false,
+   "reason": "final state mismatch",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 9
+    },
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 3
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 3
+    }
+   ],
+   "think_tokens": 151,
+   "answer_tokens": 60,
+   "n_gen_tokens": 220,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 18.88,
+   "content": "[{\"tool\": \"add\", \"bin\": \"B\", \"qty\": 9}, {\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 3}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 3}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A4 B3 C1 D1\nGoal: A1 B12 C4 D1\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nTotal initial 9, goal 18, need +9 net.\n\nA -3, B +9, C +3, D 0\n\nIdea: add to B 9? Then transfer A->B 3? Then A=1 B=12 done. C add 3 =>4. That's 3 calls.\n\nCheck: add B 9, transfer A->B 3, add C 3\n\nWorks within 5.\n\nOutput JSON array."
+  },
+  {
+   "id": "sp_008",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 8
+    },
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 1
+    },
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "B",
+     "qty": 7
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 233,
+   "answer_tokens": 84,
+   "n_gen_tokens": 326,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 25.4,
+   "content": "[{\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 8}, {\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 1}, {\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"B\", \"qty\": 7}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A1 B1 C9 D8\nGoal: A0 B9 C4 D0\n\nTools transfer, add, remove, swap\n\nAt most 5 calls.\n\nNeed sum initial =19 goal=13 diff -6\n\nRemove D 8 => D0, sum 11\nNeed B 9 from 1 +8, C 4 from 9 -5, A 0 from1 -1\n\nTransfer A->B 1 => A0 B2\nTransfer C->B 7 => C2 B9\nAdd C 2 => C4\n\nTotal: remove D8, transfer A->B1, transfer C->B7, add C2 =4 calls works.\n\nCheck: initial 1,1,9,8\nremove D8 =>1,1,9,0\ntransfer A->B1 =>0,2,9,0\ntransfer C->B7 =>0,"
+  },
+  {
+   "id": "sp_009",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 5
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "C",
+     "qty": 2
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 4
+    },
+    {
+     "tool": "add",
+     "bin": "A",
+     "qty": 4
+    }
+   ],
+   "think_tokens": 272,
+   "answer_tokens": 84,
+   "n_gen_tokens": 365,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 28.68,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 5}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"C\", \"qty\": 2}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 4}, {\"tool\": \"add\", \"bin\": \"A\", \"qty\": 4}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A7 B0 C4 D6\nGoal: A6 B5 C6 D0\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nTotal initial 17, goal 17. So net add/remove zero? A -1, B +5, C +2, D -6 total 0.\n\nWe can transfer D->B 5, D->C 2, A->? Wait A needs -1, D left  -1? D 6-5-2=-1 need remove 1. Then A->? B? No B done. A->C? C would 7. A->D? D 1. Hmm.\n\nAlternative: Transfer A->B 5 (A2 B5) Transfer D->C 2 (C6 D4) Remove D 4 (D0) Add A "
+  },
+  {
+   "id": "sp_010",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "swap",
+     "a": "A",
+     "b": "B"
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 3
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 8
+    }
+   ],
+   "think_tokens": 159,
+   "answer_tokens": 54,
+   "n_gen_tokens": 222,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 17.66,
+   "content": "[{\"tool\": \"swap\", \"a\": \"A\", \"b\": \"B\"}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 3}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 8}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A1 B5 C6 D9\nGoal: A5 B1 C9 D1\n\nAllowed tools transfer, add, remove, swap\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nWe can swap A and B? Then A5 B1 C6 D9 need C 6->9 add 3, D 9->1 remove 8 => 3 calls.\n\nSwap A B, add C 3, remove D 8\n\nCheck: [{\"tool\":\"swap\",\"a\":\"A\",\"b\":\"B\"},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":3},{\"tool\":\"remove\",\"bin\":\"D\",\"qty\":8}]\n\nThat's it."
+  },
+  {
+   "id": "sp_011",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 2
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 5
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 133,
+   "answer_tokens": 60,
+   "n_gen_tokens": 202,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 16.36,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 2}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 5}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A9 B2 C9 D1\nGoal: A9 B0 C16 D3\n\nAllowed tools...\n\nNeed at most 5.\n\nB 2 ->0, C 9->16 (+7), D 1->3 (+2), A unchanged.\n\nTransfer B->C 2 => B0 C11\nAdd C 5 => C16\nAdd D 2 => D3\n\nThat's 3 calls.\n\nCheck tools: transfer from B to C qty2, add bin C qty5, add bin D qty2\n\nReturn JSON array."
+  },
+  {
+   "id": "sp_012",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "remove",
+     "bin": "A",
+     "qty": 7
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 3
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 167,
+   "answer_tokens": 54,
+   "n_gen_tokens": 230,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 18.16,
+   "content": "[{\"tool\": \"remove\", \"bin\": \"A\", \"qty\": 7}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 3}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A8 B6 C4 D1\nGoal: A1 B6 C1 D0\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed reduce A 8->1 diff -7, C 4->1 -3, D 1->0 -1, B unchanged 6.\n\nCan transfer A->B 7 then B 13 need remove 7 from B, etc.\n\nSimpler: remove A 7, remove C 3, remove D 1 => 3 calls.\n\n[{\"tool\":\"remove\",\"bin\":\"A\",\"qty\":7},{\"tool\":\"remove\",\"bin\":\"C\",\"qty\":3},{\"tool\":\"remove\",\"bin\":\"D\",\"qty\":1}]\n\nCheck."
+  },
+  {
+   "id": "sp_013",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 8
+    },
+    {
+     "tool": "remove",
+     "bin": "B",
+     "qty": 9
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 172,
+   "answer_tokens": 60,
+   "n_gen_tokens": 241,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 18.87,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 8}, {\"tool\": \"remove\", \"bin\": \"B\", \"qty\": 9}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A8 B9 C4 D8\nGoal: A0 B8 C6 D8\n\nAllowed tools...\n\nNeed at most 5.\n\nA ->0 need remove 8 or transfer 8 to somewhere. B 9->8 decrease 1. C 4->6 increase 2. D 8->8 same.\n\nTransfer A->B 8 => A0 B17 C4 D8 then remove B 9 => B8 then add C 2 => C6 Done 3 steps.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"B\",\"qty\":8},{\"tool\":\"remove\",\"bin\":\"B\",\"qty\":9},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":2}]\n\nOutput only JSON array."
+  },
+  {
+   "id": "sp_014",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "D",
+     "qty": 4
+    },
+    {
+     "tool": "remove",
+     "bin": "B",
+     "qty": 4
+    }
+   ],
+   "think_tokens": 122,
+   "answer_tokens": 42,
+   "n_gen_tokens": 173,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.83,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"D\", \"qty\": 4}, {\"tool\": \"remove\", \"bin\": \"B\", \"qty\": 4}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A6 B5 C8 D0\nGoal: A2 B1 C8 D4\n\nAllowed tools...\n\nNeed at most 5.\n\nWe need A -4, B -4, C 0, D +4\n\nTransfer A->D 4 gives A2 B5 C8 D4 then B->? need B 1, so remove B 4 => total 2 calls.\n\nCheck: transfer A to D qty4, remove B qty4\n\nWorks.\n\nOutput JSON array only."
+  },
+  {
+   "id": "sp_015",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 6
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 4
+    }
+   ],
+   "think_tokens": 101,
+   "answer_tokens": 36,
+   "n_gen_tokens": 146,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 11.83,
+   "content": "[{\"tool\": \"add\", \"bin\": \"B\", \"qty\": 6}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 4}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A5 B2 C9 D7\nGoal: A5 B8 C13 D7\n\nNeed B +6, C +4. Total +10. So add 10? Could add to B 6, C 4. That's 2 calls.\n\n[{\"tool\":\"add\",\"bin\":\"B\",\"qty\":6},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":4}]\n\nCheck."
+  },
+  {
+   "id": "sp_016",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "remove",
+     "bin": "A",
+     "qty": 2
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 5
+    }
+   ],
+   "think_tokens": 113,
+   "answer_tokens": 36,
+   "n_gen_tokens": 158,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.69,
+   "content": "[{\"tool\": \"remove\", \"bin\": \"A\", \"qty\": 2}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 5}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A3 B8 C5 D0\nGoal: A1 B8 C0 D0\n\nNeed remove 2 from A, 5 from C. But can transfer? A->? Need A 1, so remove 2 from A. C 0 remove 5.\n\nUse remove tools.\n\n[{\"tool\":\"remove\",\"bin\":\"A\",\"qty\":2},{\"tool\":\"remove\",\"bin\":\"C\",\"qty\":5}]\n\nCheck at most 5."
+  },
+  {
+   "id": "sp_017",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 2
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 1
+    },
+    {
+     "tool": "remove",
+     "bin": "B",
+     "qty": 1
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 204,
+   "answer_tokens": 78,
+   "n_gen_tokens": 291,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 24.37,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 2}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 1}, {\"tool\": \"remove\", \"bin\": \"B\", \"qty\": 1}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A2 B7 C4 D1\nGoal: A0 B8 C3 D2\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nA 2->0, B 7->8 (+1), C 4->3 (-1), D 1->2 (+1)\n\nTotal initial 14, goal 13, net -1\n\nTransfer A->B 2: A0 B9 C4 D1\nRemove C 1: C3\nRemove B 1: B8\nAdd D 1: D2\n\nThat's 4 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"B\",\"qty\":2},{\"tool\":\"remove\",\"bin\":\"C\",\"qty\":1},{\"tool\":\"remove\",\"bin\":\"B\",\"qty\":1},{\"tool\":\"add\",\"bin"
+  },
+  {
+   "id": "sp_018",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "A",
+     "qty": 5
+    },
+    {
+     "tool": "remove",
+     "bin": "B",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 120,
+   "answer_tokens": 42,
+   "n_gen_tokens": 171,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 14.74,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"A\", \"qty\": 5}, {\"tool\": \"remove\", \"bin\": \"B\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A2 B3 C8 D7\nGoal: A7 B2 C8 D2\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed transform.\n\nC already 8 keep.\n\nA needs +5, B -1, D -5\n\nTotal initial sum =20 Goal sum=19 diff -1\n\nWe can: transfer D->A 5 : A7 B3 C8 D2\nThen remove B 1 : B2 done.\n\n2 calls."
+  },
+  {
+   "id": "sp_019",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "A",
+     "qty": 2
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 96,
+   "answer_tokens": 36,
+   "n_gen_tokens": 142,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 12.47,
+   "content": "[{\"tool\": \"add\", \"bin\": \"A\", \"qty\": 2}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A3 B5 C1 D1\nGoal: A5 B5 C1 D2\n\nNeed at most 5.\n\nA needs +2, D +1, others same.\n\nAdd A 2, Add D 1 => 2 calls.\n\n[{\"tool\":\"add\",\"bin\":\"A\",\"qty\":2},{\"tool\":\"add\",\"bin\":\"D\",\"qty\":1}]"
+  },
+  {
+   "id": "sp_020",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 6
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 105,
+   "answer_tokens": 36,
+   "n_gen_tokens": 150,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.07,
+   "content": "[{\"tool\": \"add\", \"bin\": \"B\", \"qty\": 6}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A1 B2 C6 D8\nGoal: A1 B8 C6 D10\n\nAllowed tools...\n\nNeed at most 5.\n\nB needs +6, D +2. Total +8. Add to B 6, add to D 2 => 2 calls.\n\n[{\"tool\":\"add\",\"bin\":\"B\",\"qty\":6},{\"tool\":\"add\",\"bin\":\"D\",\"qty\":2}]\n\nCheck."
+  },
+  {
+   "id": "sp_021",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "D",
+     "qty": 3
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 5
+    }
+   ],
+   "think_tokens": 102,
+   "answer_tokens": 42,
+   "n_gen_tokens": 154,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.41,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"D\", \"qty\": 3}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 5}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A7 B6 C8 D0\nGoal: A7 B3 C8 D8\n\nAllowed tools...\n\nNeed at most 5.\n\nB -> D 3 units: B3 D3 then add D 5 => D8\n\nSo 2 calls.\n\n[{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"D\",\"qty\":3},{\"tool\":\"add\",\"bin\":\"D\",\"qty\":5}]"
+  },
+  {
+   "id": "sp_022",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "A",
+     "qty": 5
+    },
+    {
+     "tool": "add",
+     "bin": "A",
+     "qty": 4
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 5
+    }
+   ],
+   "think_tokens": 137,
+   "answer_tokens": 60,
+   "n_gen_tokens": 206,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 17.57,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"A\", \"qty\": 5}, {\"tool\": \"add\", \"bin\": \"A\", \"qty\": 4}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 5}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A3 B6 C5 D0\nGoal: A12 B11 C0 D0\n\nTools transfer, add, remove, swap\n\nAt most 5 calls.\n\nNeed total sum initial 14, goal 23, need +9 net. C 5 ->0, D 0->0.\n\nIdea: add to A? Let's do: transfer C->A 5 => A8 B6 C0 D0\nadd A 4 => A12 B6\nadd B 5 => A12 B11 C0 D0 Done 3 calls.\n\nCheck:"
+  },
+  {
+   "id": "sp_023",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 8
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "C",
+     "qty": 4
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 8
+    }
+   ],
+   "think_tokens": 196,
+   "answer_tokens": 66,
+   "n_gen_tokens": 271,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 22.75,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 8}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"C\", \"qty\": 4}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 8}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A1 B9 C2 D7\nGoal: A1 B1 C22 D3\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed transform.\n\nA stays 1.\nB 9->1 decrease 8\nC 2->22 increase 20\nD 7->3 decrease 4\n\nTotal initial 19, goal 27 increase 8. So adds - removes =8\n\nUse transfers: B->C 8 => B1 C10\nD->C 4 => D3 C14\nThen add C 8 => C22\n\nThat's 3 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"C\",\"qty\":8},{\"tool\":\"transfer\",\"from\":\"D\",\"to\":\"C\",\""
+  },
+  {
+   "id": "sp_024",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 6
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 2
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 9
+    }
+   ],
+   "think_tokens": 162,
+   "answer_tokens": 54,
+   "n_gen_tokens": 225,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 19.12,
+   "content": "[{\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 6}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 2}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 9}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A4 B6 C4 D6\nGoal: A4 B15 C2 D0\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed transform.\n\nA stays 4. So don't touch A except swap? Swap A with something then back? Simpler: B needs +9, C -2, D -6\n\nRemove D 6 => D0\nRemove C 2 => C2\nAdd B 9 => B15\n\nThat's 3 calls.\n\nCheck: [{\"tool\":\"remove\",\"bin\":\"D\",\"qty\":6},{\"tool\":\"remove\",\"bin\":\"C\",\"qty\":2},{\"tool\":\"add\",\"bin\":\"B\",\"qty\":9}]\n\nWorks."
+  },
+  {
+   "id": "sp_025",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "A",
+     "qty": 6
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 6
+    }
+   ],
+   "think_tokens": 150,
+   "answer_tokens": 36,
+   "n_gen_tokens": 195,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 16.66,
+   "content": "[{\"tool\": \"add\", \"bin\": \"A\", \"qty\": 6}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 6}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A8 B0 C3 D5\nGoal: A14 B0 C9 D5\n\nAllowed tools...\n\nNeed at most 5.\n\nA needs +6, C +6. So add 6 to C, transfer 6 from C to A? But C only 3 initially. Add 6 to C =>9, transfer 6 to A => A14 C3 not.\n\nAdd 6 to A? No add tool only? Description: add bin C qty n - maybe any bin? Probably generic. Similarly remove any.\n\nSimplest: add A 6, add C 6 => done 2 calls.\n\nUse that."
+  },
+  {
+   "id": "sp_026",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 2
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "B",
+     "qty": 5
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 2
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 155,
+   "answer_tokens": 84,
+   "n_gen_tokens": 248,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 20.92,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 2}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"B\", \"qty\": 5}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 2}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A6 B1 C4 D8\nGoal: A4 B8 C6 D4\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nDifferences: A -2, B +7, C +2, D -4 total initial 19 goal 22 net +3\n\nUse transfers + adds/removes.\n\nSimple: transfer A->B 2 => A4 B3\ntransfer D->B 5 => D3 B8\nadd C 2 => C6\nadd D 1 => D4\n\nThat's 4 calls.\n\nCheck: A4 B8 C6 D4 yes.\n\nOutput JSON array."
+  },
+  {
+   "id": "sp_027",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "remove",
+     "bin": "B",
+     "qty": 2
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 2
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 111,
+   "answer_tokens": 54,
+   "n_gen_tokens": 175,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 15.1,
+   "content": "[{\"tool\": \"remove\", \"bin\": \"B\", \"qty\": 2}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 2}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A5 B4 C5 D2\nGoal: A5 B2 C3 D0\n\nNeed at most 5.\n\nB -2, C -2, D -2\n\nRemove B 2, C 2, D 2 => 3 calls.\n\n[{\"tool\":\"remove\",\"bin\":\"B\",\"qty\":2},{\"tool\":\"remove\",\"bin\":\"C\",\"qty\":2},{\"tool\":\"remove\",\"bin\":\"D\",\"qty\":2}]"
+  },
+  {
+   "id": "sp_028",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "A",
+     "qty": 1
+    },
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "A",
+     "qty": 2
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 197,
+   "answer_tokens": 66,
+   "n_gen_tokens": 272,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 22.86,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"A\", \"qty\": 1}, {\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"A\", \"qty\": 2}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A0 B1 C4 D7\nGoal: A3 B0 C0 D7\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed move 4 from C to A? But A needs 3, B needs 0. So transfer C->B 1, then C->A 3. That's 2 calls. Done.\n\n[{\"tool\":\"transfer\",\"from\":\"C\",\"to\":\"B\",\"qty\":1},{\"tool\":\"transfer\",\"from\":\"C\",\"to\":\"A\",\"qty\":3}]\n\nCheck: B 1+1=2 not 0. Oops.\n\nAlternative: transfer B->A 1, then C->A 2, then remove C 2. That's 3.\n\nA:0+1+2=3 B:0 C:4-2-2=0"
+  },
+  {
+   "id": "sp_029",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "C",
+     "qty": 6
+    },
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 3
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 3
+    }
+   ],
+   "think_tokens": 121,
+   "answer_tokens": 66,
+   "n_gen_tokens": 196,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 16.72,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"C\", \"qty\": 6}, {\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 3}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 3}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A6 B9 C6 D4\nGoal: A0 B6 C18 D4\n\nAllowed tools...\n\nNeed at most 5.\n\nA->? A to 0, B 9->6 decrease 3, C 6->18 increase 12, D same.\n\nTransfer A->C 6 : A0 B9 C12 D4\nTransfer B->C 3 : A0 B6 C15 D4\nAdd C 3 : C18 done.\n\n3 calls."
+  },
+  {
+   "id": "sp_030",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "D",
+     "qty": 2
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 8
+    }
+   ],
+   "think_tokens": 123,
+   "answer_tokens": 42,
+   "n_gen_tokens": 174,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 14.96,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"D\", \"qty\": 2}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 8}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A4 B4 C6 D0\nGoal: A2 B4 C6 D10\n\nAllowed tools...\n\nNeed at most 5.\n\nA needs -2, D +10. So transfer 2 from A to D gives A2 D2. Then add 8 to D => D10. That's 2 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"D\",\"qty\":2},{\"tool\":\"add\",\"bin\":\"D\",\"qty\":8}]\n\nReply only JSON array."
+  },
+  {
+   "id": "sp_031",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "B",
+     "qty": 3
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "B",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 85,
+   "answer_tokens": 48,
+   "n_gen_tokens": 142,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 12.43,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"B\", \"qty\": 3}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"B\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A7 B7 C3 D1\nGoal: A7 B11 C0 D0\n\nNeed move C3 + D1 =4 to B. B 7+4=11.\n\nTools: transfer C->B 3, transfer D->B 1\n\nThat's 2 calls.\n\nOutput JSON array only."
+  },
+  {
+   "id": "sp_032",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "swap",
+     "a": "A",
+     "b": "C"
+    },
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 2
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 3
+    }
+   ],
+   "think_tokens": 215,
+   "answer_tokens": 60,
+   "n_gen_tokens": 284,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 23.79,
+   "content": "[{\"tool\": \"swap\", \"a\": \"A\", \"b\": \"C\"}, {\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 2}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 3}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A2 B3 C9 D1\nGoal: A9 B1 C1 D1\n\nTools transfer, add, remove, swap\n\nNeed <=5 calls.\n\nWe need A +7, B -2, C -8, D 0\n\nTotal initial 15, goal 12, net -3\n\nIdea: swap A and C: A9 B3 C2 D1\nThen transfer B->C 1? B2 C3 no.\n\nSwap A C then transfer A->B? A9->? Need B1 so move 2 from B to C? B1 C4\n\nThen remove C 3 => C1 Done? Let's check: start 2,3,9,1 swap A C => 9,3,2,1 transfer B->C 2 => 9,1,4,1 remove C 3 => 9,1,1,1 Yes 3 calls"
+  },
+  {
+   "id": "sp_033",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "A",
+     "qty": 4
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "A",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 188,
+   "answer_tokens": 48,
+   "n_gen_tokens": 245,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 20.64,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"A\", \"qty\": 4}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"A\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A2 B6 C7 D2\nGoal: A7 B2 C7 D1\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed transform.\n\nC already 7 keep.\n\nA needs +5, B needs -4, D needs -1\n\nTotal initial sum =17 Goal sum=17 So transfers only? A+5, B-4, D-1 net 0. So transfer 4 from B to A, 1 from D to A. That's 2 calls.\n\nCheck: A 2+4+1=7 B 6-4=2 C7 D2-1=1 Done.\n\nOutput [{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"A\",\"qty\":4},{\"tool\":\"transfer\",\"from\":"
+  },
+  {
+   "id": "sp_034",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "A",
+     "qty": 5
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 6
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 6
+    }
+   ],
+   "think_tokens": 134,
+   "answer_tokens": 54,
+   "n_gen_tokens": 197,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 16.89,
+   "content": "[{\"tool\": \"add\", \"bin\": \"A\", \"qty\": 5}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 6}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 6}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A6 B7 C0 D9\nGoal: A11 B13 C0 D15\n\nAllowed tools transfer, add, remove, swap\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed increase A +5, B +6, D +6, C 0\n\nTotal increase 17. Adds/removes/transfers/swaps.\n\nSimplest: add A 5, add B 6, add D 6 => 3 calls.\n\nCheck format: {\"tool\":\"add\",\"bin\":\"A\",\"qty\":5} etc\n\nOutput array."
+  },
+  {
+   "id": "sp_035",
+   "ok": false,
+   "reason": "final state mismatch",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 5
+    },
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "D",
+     "qty": 1
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 5
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 9
+    }
+   ],
+   "think_tokens": 184,
+   "answer_tokens": 84,
+   "n_gen_tokens": 277,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 23.29,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 5}, {\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"D\", \"qty\": 1}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 5}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 9}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A8 B9 C5 D3\nGoal: A3 B13 C0 D12\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nTotal initial 25, goal 28 diff +3\n\nC 5->0 remove 5 or transfer.\nD 3->12 +9\nA 8->3 -5\nB 9->13 +4\n\nSum -5+4-5+9=+3\n\nIdea: transfer A->B 5 => A3 B14 C5 D3\ntransfer B->D 1 => A3 B13 C5 D3\nremove C 5 => A3 B13 C0 D3\nadd D 9 => A3 B13 C0 D12\n\nThat's 4 calls.\n\nCheck:"
+  },
+  {
+   "id": "sp_036",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 3
+    },
+    {
+     "tool": "remove",
+     "bin": "B",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 94,
+   "answer_tokens": 36,
+   "n_gen_tokens": 139,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 12.15,
+   "content": "[{\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 3}, {\"tool\": \"remove\", \"bin\": \"B\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A0 B3 C9 D6\nGoal: A0 B2 C6 D6\n\nNeed B -1, C -3\n\nTransfer B->C 1? Then B2 C10 no.\n\nRemove C 3 => C6, B3 need B2 remove B1\n\nSo: remove C 3, remove B 1\n\n2 calls."
+  },
+  {
+   "id": "sp_037",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 1
+    },
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "A",
+     "qty": 2
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 81,
+   "answer_tokens": 66,
+   "n_gen_tokens": 156,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.51,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 1}, {\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"A\", \"qty\": 2}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A8 B9 C9 D2\nGoal: A9 B8 C9 D0\n\nNeed at most 5.\n\nTransfer A->B 1 => A7 B10\nTransfer B->A 2 => A9 B8\nRemove D 2 => D0\n\nThat's 3."
+  },
+  {
+   "id": "sp_038",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "D",
+     "qty": 6
+    },
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "D",
+     "qty": 3
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 190,
+   "answer_tokens": 66,
+   "n_gen_tokens": 265,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 22.38,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"D\", \"qty\": 6}, {\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"D\", \"qty\": 3}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A2 B9 C3 D3\nGoal: A2 B3 C0 D14\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed transform.\n\nA stays 2. B 9->3 decrease 6. C 3->0 decrease 3. D 3->14 increase 11. Total initial 17 goal 19 increase 2.\n\nOptions: transfer B->D 6 => B3 D9. Then C->D 3 => C0 D12. Need D+2 => add D 2. That's 3 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"D\",\"qty\":6},{\"tool\":\"transfer\",\"from\":\"C\",\"to\":\"D\",\"qty\":3},{\"t"
+  },
+  {
+   "id": "sp_039",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "B",
+     "qty": 1
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 6
+    }
+   ],
+   "think_tokens": 83,
+   "answer_tokens": 42,
+   "n_gen_tokens": 134,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 11.76,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"B\", \"qty\": 1}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 6}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A0 B5 C7 D6\nGoal: A0 B6 C0 D6\n\nNeed move 1 from C to B, and remove 6 from C.\n\nTransfer C->B qty1, then remove C qty6.\n\nCheck: B6 C6 then remove6 =>0\n\n2 calls."
+  },
+  {
+   "id": "sp_040",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "remove",
+     "bin": "A",
+     "qty": 2
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 6
+    }
+   ],
+   "think_tokens": 128,
+   "answer_tokens": 36,
+   "n_gen_tokens": 173,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 14.85,
+   "content": "[{\"tool\": \"remove\", \"bin\": \"A\", \"qty\": 2}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 6}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A9 B3 C6 D3\nGoal: A7 B3 C0 D3\n\nNeed reduce A by2, C by6. Transfer A->C 2? Then A7 C8 no. Remove C 6 => C0, A9. Transfer A->? Need A7. Transfer A->B 2 => B5 no. Transfer A->D 2 => D5 no. Swap? Swap A and C: A6 C9 no.\n\nRemove A2, C6: 2 calls."
+  },
+  {
+   "id": "sp_041",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 4
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 4
+    }
+   ],
+   "think_tokens": 133,
+   "answer_tokens": 42,
+   "n_gen_tokens": 184,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 15.82,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 4}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 4}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A6 B9 C6 D3\nGoal: A6 B5 C14 D3\n\nAllowed tools...\n\nNeed at most 5.\n\nB needs -4, C +8. So transfer B->C 4 gives B5 C10. Need +4 to C. add C 4.\n\nTotal 2 calls.\n\n[{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"C\",\"qty\":4},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":4}]\n\nCheck: A6 B5 C14 D3 yes.\n\nReply only JSON array."
+  },
+  {
+   "id": "sp_042",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 5
+    },
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "C",
+     "qty": 3
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 5
+    }
+   ],
+   "think_tokens": 178,
+   "answer_tokens": 66,
+   "n_gen_tokens": 253,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 21.26,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 5}, {\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"C\", \"qty\": 3}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 5}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A9 B0 C5 D2\nGoal: A1 B5 C8 D7\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nTotal initial 16, goal 21 diff +5\n\nWe can add 5 to C? C 5->10 then transfer? Let's think.\n\nGoal A1: need -8 from A\nB5: +5\nC8: +3\nD7: +5\n\nTotal +5\n\nOperations max 5.\n\nTry: transfer A->B 5 => A4 B5 C5 D2\ntransfer A->C 3 => A1 B5 C8 D2\nadd D 5 => A1 B5 C8 D7 Done 3 calls.\n\nCheck:"
+  },
+  {
+   "id": "sp_043",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 1
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 6
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 135,
+   "answer_tokens": 60,
+   "n_gen_tokens": 204,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 17.4,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 1}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 6}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A5 B9 C1 D3\nGoal: A5 B8 C8 D4\n\nNeed at most 5.\n\nB -1, C +7, D +1, A 0\n\nTransfer B->C 1 => B8 C2\nAdd C 6 => C8\nAdd D 1 => D4\n\nDone 3 calls.\n\n[{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"C\",\"qty\":1},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":6},{\"tool\":\"add\",\"bin\":\"D\",\"qty\":1}]"
+  },
+  {
+   "id": "sp_044",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "C",
+     "qty": 6
+    },
+    {
+     "tool": "remove",
+     "bin": "B",
+     "qty": 6
+    }
+   ],
+   "think_tokens": 149,
+   "answer_tokens": 42,
+   "n_gen_tokens": 200,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 17.11,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"C\", \"qty\": 6}, {\"tool\": \"remove\", \"bin\": \"B\", \"qty\": 6}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A8 B6 C2 D0\nGoal: A2 B0 C8 D0\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nPlan:\n\nNeed transform.\n\nA 8->2 decrease 6\nB 6->0 decrease 6\nC 2->8 increase 6\nD 0->0\n\nTotal initial 16 goal 10 decrease 6\n\nOptions: transfer A->C 6 => A2 B6 C8 D0 then remove B 6 => done 2 steps.\n\nCheck: transfer from A to C qty6, remove bin B qty6\n\nReturn that."
+  },
+  {
+   "id": "sp_045",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "D",
+     "qty": 5
+    },
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "D",
+     "qty": 2
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 4
+    }
+   ],
+   "think_tokens": 202,
+   "answer_tokens": 66,
+   "n_gen_tokens": 278,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 23.37,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"D\", \"qty\": 5}, {\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"D\", \"qty\": 2}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 4}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A6 B4 C9 D2\nGoal: A1 B2 C9 D13\n\nAllowed tools transfer, add, remove, swap\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed transform.\n\nC already 9, keep.\n\nA 6->1 decrease 5\nB 4->2 decrease 2\nD 2->13 increase 11\n\nTotal initial sum =21 Goal sum=25 increase 4\n\nTransfer A->D 5 : A1 B4 C9 D7\nTransfer B->D 2 : A1 B2 C9 D9\nAdd D 4 : D13\n\nThat's 3 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"D\",\"qty\":5},{\"tool\":\"transf"
+  },
+  {
+   "id": "sp_046",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "B",
+     "qty": 6
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "A",
+     "qty": 1
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 155,
+   "answer_tokens": 66,
+   "n_gen_tokens": 230,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 19.53,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"B\", \"qty\": 6}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"A\", \"qty\": 1}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A3 B1 C1 D7\nGoal: A4 B7 C0 D0\n\nTools transfer, add, remove, swap\n\nAt most 5 calls.\n\nNeed sum initial =12 goal=11 so net -1\n\nC 1->0 remove 1 or transfer 1 out\nD 7->0 remove 7 or transfer\n\nA 3->4 +1\nB 1->7 +6\n\nTotal increase 7 decrease 8\n\nIdea: transfer D->B 6 => B7 D1\ntransfer D->A 1 => A4 D0\nremove C 1 => C0\n\nThat's 3 calls."
+  },
+  {
+   "id": "sp_047",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "B",
+     "qty": 8
+    },
+    {
+     "tool": "add",
+     "bin": "A",
+     "qty": 2
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 167,
+   "answer_tokens": 60,
+   "n_gen_tokens": 236,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 19.98,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"B\", \"qty\": 8}, {\"tool\": \"add\", \"bin\": \"A\", \"qty\": 2}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A0 B3 C8 D2\nGoal: A2 B12 C0 D2\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed transform.\n\nC 8 ->0, B 3->12 (+9), A 0->2\n\nTotal initial sum=13 Goal sum=16 diff +3\n\nTransfer C->B 8 => B11 C0\nAdd A 2 => A2\nAdd B 1 => B12\n\nThat's 3 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"C\",\"to\":\"B\",\"qty\":8},{\"tool\":\"add\",\"bin\":\"A\",\"qty\":2},{\"tool\":\"add\",\"bin\":\"B\",\"qty\":1}]\n\nDone"
+  },
+  {
+   "id": "sp_048",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "A",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 55,
+   "answer_tokens": 24,
+   "n_gen_tokens": 88,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 8.06,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"A\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A8 B1 C7 D0\nGoal: A9 B0 C7 D0\n\nNeed move 1 from B to A.\n\ntransfer from B to A qty1"
+  },
+  {
+   "id": "sp_049",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 1
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 9
+    }
+   ],
+   "think_tokens": 125,
+   "answer_tokens": 36,
+   "n_gen_tokens": 170,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 14.68,
+   "content": "[{\"tool\": \"add\", \"bin\": \"B\", \"qty\": 1}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 9}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A5 B1 C5 D2\nGoal: A5 B2 C5 D11\n\nAllowed tools...\n\nNeed at most 5.\n\nB needs +1, D needs +9, total +10. Add to D 9? Then B? Transfer from ? A would decrease. C decrease.\n\nAdd to B 1, add to D 9 => 2 calls.\n\n[{\"tool\":\"add\",\"bin\":\"B\",\"qty\":1},{\"tool\":\"add\",\"bin\":\"D\",\"qty\":9}]\n\nCheck."
+  },
+  {
+   "id": "sp_050",
+   "ok": false,
+   "reason": "final state mismatch",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "D",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 75,
+   "answer_tokens": 24,
+   "n_gen_tokens": 108,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.7,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"D\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A4 B2 C6 D4\nGoal: A4 B0 C6 D8\n\nNeed move 2 from B to D. transfer B->D qty2\n\nOne call.\n\n[{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"D\",\"qty\":2}]"
+  },
+  {
+   "id": "sp_051",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "remove",
+     "bin": "A",
+     "qty": 4
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 3
+    }
+   ],
+   "think_tokens": 64,
+   "answer_tokens": 36,
+   "n_gen_tokens": 109,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.78,
+   "content": "[{\"tool\": \"remove\", \"bin\": \"A\", \"qty\": 4}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 3}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A4 B2 C1 D3\nGoal: A0 B2 C1 D0\n\nNeed remove A 4, D 3. B,C unchanged.\n\nUse remove A 4, remove D 3."
+  },
+  {
+   "id": "sp_052",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "B",
+     "qty": 4
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 92,
+   "answer_tokens": 42,
+   "n_gen_tokens": 143,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 12.52,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"B\", \"qty\": 4}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A5 B8 C6 D1\nGoal: A5 B12 C2 D0\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed B +4, C -4, D -1, A same.\n\nTransfer C->B 4 : B12 C2\nRemove D 1 : D0\n\n2 calls."
+  },
+  {
+   "id": "sp_053",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "D",
+     "qty": 3
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 100,
+   "answer_tokens": 42,
+   "n_gen_tokens": 151,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.14,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"D\", \"qty\": 3}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A6 B9 C0 D1\nGoal: A6 B6 C0 D3\n\nNeed B -3, D +2. Transfer B->D 3 gives B6 D4. Then remove D 1 gives D3. Done.\n\n[{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"D\",\"qty\":3},{\"tool\":\"remove\",\"bin\":\"D\",\"qty\":1}]"
+  },
+  {
+   "id": "sp_054",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "D",
+     "qty": 5
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 11
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 177,
+   "answer_tokens": 60,
+   "n_gen_tokens": 246,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 20.79,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"D\", \"qty\": 5}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 11}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A5 B2 C0 D5\nGoal: A0 B2 C1 D21\n\nAllowed tools transfer, add, remove, swap\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed sum initial =12 goal=24 diff +12. Need add 12? But C needs 1, D needs +16, A -5, B 0. So transfer A->D 5 gives A0 D10. Then add D 11 => D21. Add C 1 => C1. That's 3 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"D\",\"qty\":5},{\"tool\":\"add\",\"bin\":\"D\",\"qty\":11},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":1}]\n\n"
+  },
+  {
+   "id": "sp_055",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "swap",
+     "a": "A",
+     "b": "B"
+    },
+    {
+     "tool": "remove",
+     "bin": "A",
+     "qty": 5
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 1
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 232,
+   "answer_tokens": 72,
+   "n_gen_tokens": 313,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 26.14,
+   "content": "[{\"tool\": \"swap\", \"a\": \"A\", \"b\": \"B\"}, {\"tool\": \"remove\", \"bin\": \"A\", \"qty\": 5}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 1}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A5 B9 C8 D5\nGoal: A4 B6 C6 D5\n\nNeed at most 5.\n\nDifferences: A -1, B -3, C -2, D 0 total -6\n\nRemove 1 from A, 3 from B, 2 from C = 6 ops too many.\n\nTransfer? A->? etc.\n\nSwap? A5 B9 C8 D5 swap A B => A9 B5 C8 D5 then remove 5 from A =>4, remove1 from B? Wait B5 need6 increase1 add1 to B, remove2 from C =>6 total 4 ops: swap A B, remove A5, add B1, remove C2\n\nCheck: start 5,9,8,5 swap A B =>9,5,8,5 remove A5 =>4,5,8,5 ad"
+  },
+  {
+   "id": "sp_056",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "swap",
+     "a": "A",
+     "b": "C"
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 4
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 3
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 239,
+   "answer_tokens": 72,
+   "n_gen_tokens": 320,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 26.74,
+   "content": "[{\"tool\": \"swap\", \"a\": \"A\", \"b\": \"C\"}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 4}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 3}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A4 B7 C8 D3\nGoal: A8 B10 C0 D4\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nTotal initial 22, goal 22. So net add/remove zero? C 8->0 remove 8, D 3->4 +1, A +4, B +3 total +8. So need add 8 remove 8 etc.\n\nTry: swap A and C? A8 C4 then remove C 4 => C0 then transfer? Need B 7->10 +3, D 3->4 +1, A 8 ok. So need +4 from somewhere. Add to B 3, add to D 1 => total adds 4, removes 4. That's 1 sw"
+  },
+  {
+   "id": "sp_057",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 4
+    },
+    {
+     "tool": "remove",
+     "bin": "A",
+     "qty": 1
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 181,
+   "answer_tokens": 60,
+   "n_gen_tokens": 250,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 21.11,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 4}, {\"tool\": \"remove\", \"bin\": \"A\", \"qty\": 1}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A8 B4 C8 D1\nGoal: A3 B8 C8 D0\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed transform.\n\nA 8->3 decrease 5\nB 4->8 increase 4\nC 8->8 same\nD 1->0 decrease1\n\nTotal initial 21 goal 19 decrease2\n\nTransfer A->B 4 : A4 B8 C8 D1\nRemove A 1 : A3\nRemove D1 : D0\n\nThat's 3 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"B\",\"qty\":4},{\"tool\":\"remove\",\"bin\":\"A\",\"qty\":1},{\"tool\":\"remove\",\"bin\":\"D\",\"qty\":1}]\n\nW"
+  },
+  {
+   "id": "sp_058",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 3
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 9
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 2
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 206,
+   "answer_tokens": 78,
+   "n_gen_tokens": 293,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 24.57,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 3}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 9}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 2}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A8 B1 C0 D2\nGoal: A5 B13 C2 D0\n\nAllowed tools transfer, add, remove, swap\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nTotal initial 11, goal 20, need +9 net.\n\nD 2->0 remove 2\nC 0->2 add 2\nA 8->5 -3\nB 1->13 +12\n\nTransfer A->B 3 gives A5 B4\nThen add B 9 => B13\nAdd C 2\nRemove D 2\n\nThat's 5 calls.\n\n[{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"B\",\"qty\":3},{\"tool\":\"add\",\"bin\":\"B\",\"qty\":9},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":2"
+  },
+  {
+   "id": "sp_059",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "C",
+     "qty": 4
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 4
+    },
+    {
+     "tool": "remove",
+     "bin": "B",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 125,
+   "answer_tokens": 60,
+   "n_gen_tokens": 194,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 16.63,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"C\", \"qty\": 4}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 4}, {\"tool\": \"remove\", \"bin\": \"B\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A7 B3 C0 D4\nGoal: A3 B2 C0 D4\n\nNeed reduce A by4, B by1. Transfer A->B 4? Then A3 B7 no. Transfer A->C 4 then remove C 4 => A3 B3 C0. Then transfer B->? Need B2, remove B1 => done.\n\nSequence: transfer A->C 4, remove C 4, remove B 1\n\nCheck <=5.\n\nOutput JSON array only."
+  },
+  {
+   "id": "sp_060",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "C",
+     "qty": 4
+    },
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "D",
+     "qty": 4
+    }
+   ],
+   "think_tokens": 180,
+   "answer_tokens": 48,
+   "n_gen_tokens": 238,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 20.15,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"C\", \"qty\": 4}, {\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"D\", \"qty\": 4}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A6 B9 C5 D5\nGoal: A2 B5 C9 D9\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nDifferences: A -4, B -4, C +4, D +4\n\nTotal initial 25 goal 25 same. So transfers only? Need move 4 from A to C, 4 from B to D. That's 2 calls.\n\nCheck: A 6-4=2 ok, C 5+4=9, B 9-4=5, D 5+4=9\n\nYes.\n\nOutput [{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"C\",\"qty\":4},{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"D\",\"qty\":4}]"
+  },
+  {
+   "id": "sp_061",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 6
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "C",
+     "qty": 5
+    }
+   ],
+   "think_tokens": 136,
+   "answer_tokens": 48,
+   "n_gen_tokens": 193,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 16.51,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 6}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"C\", \"qty\": 5}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A7 B4 C3 D8\nGoal: A1 B10 C8 D3\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nTotal initial 22, goal 22. So transfers/swaps only? Add/remove net 0.\n\nWe need A -6, B +6, C +5, D -5\n\nTransfer A->B 6 => A1 B10 C3 D8\nThen need C+5 D-5 : transfer D->C 5 => C8 D3 Done in 2."
+  },
+  {
+   "id": "sp_062",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "remove",
+     "bin": "A",
+     "qty": 1
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 8
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 135,
+   "answer_tokens": 54,
+   "n_gen_tokens": 198,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 16.91,
+   "content": "[{\"tool\": \"remove\", \"bin\": \"A\", \"qty\": 1}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 8}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A7 B1 C9 D6\nGoal: A6 B9 C9 D7\n\nNeed at most 5.\n\nC already 9. Need A -1, B +8, D +1 total +8. So add 8 to B? Then A 6 via remove 1, D 7 via add 1. That's 3 calls.\n\n[{\"tool\":\"remove\",\"bin\":\"A\",\"qty\":1},{\"tool\":\"add\",\"bin\":\"B\",\"qty\":8},{\"tool\":\"add\",\"bin\":\"D\",\"qty\":1}]\n\nCheck."
+  },
+  {
+   "id": "sp_063",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "D",
+     "qty": 7
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "C",
+     "qty": 7
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 4
+    },
+    {
+     "tool": "remove",
+     "bin": "B",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 252,
+   "answer_tokens": 84,
+   "n_gen_tokens": 346,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 28.88,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"D\", \"qty\": 7}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"C\", \"qty\": 7}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 4}, {\"tool\": \"remove\", \"bin\": \"B\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A7 B8 C5 D0\nGoal: A0 B7 C8 D0\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed transform.\n\nA 7->0, B 8->7, C 5->8, D 0->0\n\nNet: A -7, B -1, C +3, D 0 total -5\n\nUse swap? Swap A and C: A5 B8 C7 D0 then transfer A->? Need A0, so transfer 5 A->B? Then B13 no.\n\nTry: transfer 7 A->D : A0 B8 C5 D7 then transfer 7 D->C : A0 B8 C12 D0 then remove 4 C: C8 then remove 1 B: B7 Done 4 steps.\n\nCheck: [{\"tool\":\"tr"
+  },
+  {
+   "id": "sp_064",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 1
+    },
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "D",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 113,
+   "answer_tokens": 48,
+   "n_gen_tokens": 170,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 14.64,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 1}, {\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"D\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A6 B3 C7 D8\nGoal: A6 B0 C8 D10\n\nAllowed tools...\n\nNeed at most 5.\n\nB -> ? B 3 to 0, need +1 to C, +2 to D. So transfer B->C 1, B->D 2 . That's 2 moves. C 7+1=8, D 8+2=10, B 0. Done.\n\nJSON array."
+  },
+  {
+   "id": "sp_065",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 3
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 2
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "B",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 225,
+   "answer_tokens": 60,
+   "n_gen_tokens": 294,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 24.67,
+   "content": "[{\"tool\": \"add\", \"bin\": \"C\", \"qty\": 3}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 2}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"B\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A2 B4 C1 D5\nGoal: A2 B5 C4 D2\n\nNeed at most 5.\n\nA unchanged. B +1, C +3, D -3 total +1\n\nAdd to C 3, remove D 3, transfer D->B 1\n\nThat's 3 calls.\n\n[{\"tool\":\"add\",\"bin\":\"C\",\"qty\":3},{\"tool\":\"remove\",\"bin\":\"D\",\"qty\":3},{\"tool\":\"transfer\",\"from\":\"D\",\"to\":\"B\",\"qty\":1}]\n\nCheck D:5-3-1=1 not 2. Wait need D 2. So remove 2? Then total: B+1 C+3 D-2-1=2 total +2. Need -1 somewhere. Remove B? No.\n\nAlternative: transfer C? Let's so"
+  },
+  {
+   "id": "sp_066",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 5
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 4
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 110,
+   "answer_tokens": 60,
+   "n_gen_tokens": 179,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 15.4,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 5}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 4}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A9 B5 C9 D1\nGoal: A4 B10 C5 D0\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nDifferences: A -5, B +5, C -4, D -1\n\nTransfer A->B 5 gives A4 B10 C9 D1\nRemove C 4 => C5\nRemove D 1 => D0\n\n3 calls."
+  },
+  {
+   "id": "sp_067",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 3
+    },
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 1
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 223,
+   "answer_tokens": 66,
+   "n_gen_tokens": 299,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 25.08,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 3}, {\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 1}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A5 B3 C2 D5\nGoal: A2 B5 C3 D6\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nDifferences: A -3, B +2, C +1, D +1 total +1\n\nSo add 1 somewhere, transfer 3 from A to B? Then A2 B6 C2 D5 need B-1 C+1 D+1 => transfer 1 B->C, 1 B->D? That would be B4... Hmm.\n\nTry: transfer A->B 3 => A2 B6 C2 D5\ntransfer B->C 1 => B5 C3\nadd D 1 => D6 Done 3 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"B\",\"q"
+  },
+  {
+   "id": "sp_068",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "A",
+     "qty": 5
+    },
+    {
+     "tool": "add",
+     "bin": "A",
+     "qty": 4
+    }
+   ],
+   "think_tokens": 93,
+   "answer_tokens": 42,
+   "n_gen_tokens": 144,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 12.61,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"A\", \"qty\": 5}, {\"tool\": \"add\", \"bin\": \"A\", \"qty\": 4}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A4 B4 C6 D5\nGoal: A13 B4 C6 D0\n\nAllowed tools...\n\nNeed at most 5 calls.\n\nD -> A 5 units: A9 D0\nThen add A 4: A13\n\nThat's 2 calls.\n\nCheck: transfer D to A qty5, add A qty4\n\nReturn JSON array."
+  },
+  {
+   "id": "sp_069",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "A",
+     "qty": 5
+    },
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "B",
+     "qty": 2
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 189,
+   "answer_tokens": 66,
+   "n_gen_tokens": 264,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 22.22,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"A\", \"qty\": 5}, {\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"B\", \"qty\": 2}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A2 B4 C7 D2\nGoal: A7 B6 C0 D0\n\nAllowed tools transfer, add, remove, swap\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nTotal initial =15 Goal=13 diff -2\n\nC 7->0, D2->0 total 9 removed from C+D, A +5, B+2 total +7 net -2\n\nSo transfer 5 from C to A, 2 from C to B, then remove 2 from D? Wait C after transfers 0, D 2 remove 2 => done in 3 calls.\n\nCheck: transfer C->A 5: A7 C2\ntransfer C->B 2: B6 C0\nremove D 2: D"
+  },
+  {
+   "id": "sp_070",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 1
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 6
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 4
+    }
+   ],
+   "think_tokens": 159,
+   "answer_tokens": 54,
+   "n_gen_tokens": 222,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 18.86,
+   "content": "[{\"tool\": \"add\", \"bin\": \"B\", \"qty\": 1}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 6}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 4}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A5 B8 C6 D9\nGoal: A5 B9 C12 D13\n\nNeed at most 5 tool calls.\n\nDifferences: B +1, C +6, D +4, A 0\n\nTotal initial 28, goal 39 diff +11\n\nCould add: B 1, C 6, D 4 = 3 calls. That's within 5.\n\nUse add tool.\n\n[{\"tool\":\"add\",\"bin\":\"B\",\"qty\":1},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":6},{\"tool\":\"add\",\"bin\":\"D\",\"qty\":4}]\n\nCheck format: tool add bin qty\n\nYes.\n\nReturn only JSON array."
+  },
+  {
+   "id": "sp_071",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 16
+    },
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "A",
+     "qty": 8
+    },
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "D",
+     "qty": 9
+    }
+   ],
+   "think_tokens": 123,
+   "answer_tokens": 66,
+   "n_gen_tokens": 198,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 16.88,
+   "content": "[{\"tool\": \"add\", \"bin\": \"C\", \"qty\": 16}, {\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"A\", \"qty\": 8}, {\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"D\", \"qty\": 9}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A0 B0 C1 D0\nGoal: A8 B0 C0 D9\n\nTools transfer, add, remove, swap\n\nAt most 5 calls.\n\nNeed total units: initial 1, goal 17. So add 16 net.\n\nAdd to C? Then transfer to A and D.\n\nPlan: add C 16 => C=17\ntransfer C->A 8 => A8 C9\ntransfer C->D 9 => D9 C0\n\nThat's 3 calls."
+  },
+  {
+   "id": "sp_072",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "swap",
+     "a": "A",
+     "b": "B"
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 6
+    }
+   ],
+   "think_tokens": 112,
+   "answer_tokens": 36,
+   "n_gen_tokens": 158,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.73,
+   "content": "[{\"tool\": \"swap\", \"a\": \"A\", \"b\": \"B\"}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 6}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A1 B8 C3 D9\nGoal: A8 B1 C9 D9\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nPlan:\n\nNeed swap A and B: A8 B1 done. Then C 3->9 add 6. D already 9.\n\nSo 2 calls.\n\n[{\"tool\":\"swap\",\"a\":\"A\",\"b\":\"B\"},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":6}]"
+  },
+  {
+   "id": "sp_073",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "B",
+     "qty": 7
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 4
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 148,
+   "answer_tokens": 60,
+   "n_gen_tokens": 217,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 18.46,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"B\", \"qty\": 7}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 4}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A1 B8 C7 D3\nGoal: A1 B19 C0 D2\n\nAllowed tools...\n\nNeed at most 5.\n\nWe need B +11, C -7, D -1, A same.\n\nTransfer C->B 7 gives B15 C0. Then add B 4 => B19. Remove D 1 => D2. That's 3 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"C\",\"to\":\"B\",\"qty\":7},{\"tool\":\"add\",\"bin\":\"B\",\"qty\":4},{\"tool\":\"remove\",\"bin\":\"D\",\"qty\":1}]\n\nReturn only JSON array."
+  },
+  {
+   "id": "sp_074",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 7
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 6
+    }
+   ],
+   "think_tokens": 105,
+   "answer_tokens": 36,
+   "n_gen_tokens": 151,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.16,
+   "content": "[{\"tool\": \"add\", \"bin\": \"B\", \"qty\": 7}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 6}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A0 B3 C5 D4\nGoal: A0 B10 C5 D10\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed B +7, D +6, A,C unchanged.\n\nAdd B 7, Add D 6 => 2 calls.\n\n[{\"tool\":\"add\",\"bin\":\"B\",\"qty\":7},{\"tool\":\"add\",\"bin\":\"D\",\"qty\":6}]"
+  },
+  {
+   "id": "sp_075",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "A",
+     "qty": 4
+    },
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 4
+    }
+   ],
+   "think_tokens": 158,
+   "answer_tokens": 48,
+   "n_gen_tokens": 215,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 18.28,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"A\", \"qty\": 4}, {\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 4}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A1 B8 C3 D3\nGoal: A5 B0 C7 D3\n\nAllowed tools...\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed transform.\n\nB 8 ->0, A 1->5 (+4), C 3->7 (+4), D unchanged 3\n\nTotal initial 15, goal 15. So transfers only? B to A 4, B to C 4 => 2 calls.\n\n[{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"A\",\"qty\":4},{\"tool\":\"transfer\",\"from\":\"B\",\"to\":\"C\",\"qty\":4}]\n\nCheck: A5 B0 C7 D3 yes."
+  },
+  {
+   "id": "sp_076",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 8
+    },
+    {
+     "tool": "remove",
+     "bin": "B",
+     "qty": 3
+    }
+   ],
+   "think_tokens": 106,
+   "answer_tokens": 42,
+   "n_gen_tokens": 157,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.6,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 8}, {\"tool\": \"remove\", \"bin\": \"B\", \"qty\": 3}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A8 B6 C5 D1\nGoal: A0 B11 C5 D1\n\nAllowed tools...\n\nNeed at most 5.\n\nTransfer A->B 8 gives A0 B14 C5 D1 need B11 remove 3 from B.\n\nSo: [{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"B\",\"qty\":8},{\"tool\":\"remove\",\"bin\":\"B\",\"qty\":3}]\n\nCheck."
+  },
+  {
+   "id": "sp_077",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "C",
+     "qty": 1
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 109,
+   "answer_tokens": 42,
+   "n_gen_tokens": 160,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.89,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"C\", \"qty\": 1}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A2 B2 C5 D5\nGoal: A1 B2 C8 D5\n\nNeed at most 5.\n\nA decrease 1, C increase 3.\n\nTransfer A->C qty1 => A1 C6 then add C qty2 => C8\n\nDone 2 calls.\n\n[{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"C\",\"qty\":1},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":2}]"
+  },
+  {
+   "id": "sp_078",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 4
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 4
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 7
+    }
+   ],
+   "think_tokens": 105,
+   "answer_tokens": 60,
+   "n_gen_tokens": 174,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 15.0,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 4}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 4}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 7}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A4 B5 C5 D1\nGoal: A0 B16 C5 D5\n\nTools transfer, add, remove, swap\n\nAt most 5 calls.\n\nNeed B +11, A -4, D +4, C same.\n\nTransfer A->B 4 => A0 B9 D1\nAdd D 4 => D5\nAdd B 7 => B16\n\nThat's 3 calls."
+  },
+  {
+   "id": "sp_079",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "B",
+     "qty": 9
+    },
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "D",
+     "qty": 2
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 4
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 233,
+   "answer_tokens": 84,
+   "n_gen_tokens": 326,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 27.24,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"B\", \"qty\": 9}, {\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"D\", \"qty\": 2}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 4}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D hold integer quantities.\n\nInitial: A6 B4 C9 D4\nGoal: A4 B14 C0 D10\n\nAllowed tools transfer, add, remove, swap\n\nReply ONLY JSON array at most 5 tool calls\n\nNeed plan.\n\nTotal initial sum =23 Goal sum=28 diff +5\n\nC 9->0 remove 9 or transfer out.\n\nD 4->10 +6\nB 4->14 +10\nA 6->4 -2\n\nIdea: transfer C->B 9 => B13 C0\ntransfer A->D 2 => A4 D6\nadd D 4 => D10\ntransfer A? Wait B need 14, have 13 need +1 add B 1\n\nThat's 4 calls.\n\nCheck: [{\"tool\":\"transfer\",\"from\":\"C\""
+  }
+ ],
+ "timestamp": "2026-12-25T21:19:27",
+ "source": "evals/A3_planner_pilot16.json + logs/planner_rest_A3.json"
+}

@@ -219,6 +219,19 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
   - Read: encouraging pilot for P1 (A4 meets the 0.70 ratio target at non-inferior/better accuracy)
     but NOT a promotion: n=16 of 80, greedy 1 seed, the accuracy delta is one item. Next: full
     80 items × 3 seeds, then BFCL-120 and HumanEvalFix-164.
+- **Full-80 results (2026-12-25; all 80 frozen items, greedy, effort=low, 1 seed; `evals/A{1,3,4}_planner_full80.json`):**
+  - A1 vD: **79/80 (98.75%)**, think mean **177.7** / median 168.0, forced 1, 1212.8 s (wrong: sp_008 illegal op).
+  - A3 gate T=2: **77/80 (96.25%, −2.5 pp)**, think mean **147.4** / median 135.5, **ratio 0.830**, 0 forced,
+    1422.0 s. 52 items shorter, 28 longer. Accuracy outside the −2 pp non-inferiority margin.
+  - A4 gate T=3: **78/80 (97.5%, −1.25 pp)**, think mean **145.9** / median 145.0, **ratio 0.821**
+    (median ratio 0.863), 0 forced, 1779.0 s. 54 shorter, 1 equal, 25 longer. Accuracy inside the
+    −2 pp margin, but ratio misses the pre-registered **≤ 0.70** threshold.
+  - Paired: A3 vs A1 both 76, A1-only 3, A3-only 1. A4 vs A1 both 77, A1-only 2, A4-only 1 (A4
+    solves sp_008; misses sp_035 & sp_050).
+  - Read: the 16-item pilot was optimistic. Full suite shows a real but smaller effect (~18% fewer
+    think tokens for A4 at accuracy −1.25 pp) and does NOT meet the primary P1 threshold →
+    **HOLD / PARTIAL**, not promoted. Next: 3-seed replication, boundary mixers / better bridge
+    training (current v0 = InputGate only), BFCL-120 and HumanEvalFix-164.
 - **Frozen companion suites (built; model runs pending):**
   - `data/humanevalfix_python.jsonl` — 164 Python rows from BigCode HumanEvalPack test split
     (instruction + buggy code → fix; tests execute in a subprocess sandbox; SHA-256

@@ -61,8 +61,14 @@ layout plus `models/`, raw stdout logs and build screenshots.
   gate T=2 15/16, mean 157.2 (ratio 0.721); A4 gate T=3 **16/16, mean 146.9 (ratio 0.673 ≤
   0.70 target)**, 0 forced caps. Encouraging but **not a promotion** — n=16, greedy, the
   accuracy delta is one item; full 80 × 3 seeds and BFCL/HumanEvalFix still required.
-  HumanEvalPack Python (164 rows, hash `8c10bb7e…`) frozen; BFCL and execution harness still
-  pending.
+  HumanEvalPack Python (164 rows, hash `8c10bb7e…`) frozen; BFCL-lite-120 built; HumanEvalFix
+  harness self-tested (canonical 164/164, buggy 0/164).
+- **P1 State Planner full-80 (greedy, 1 seed) — HOLD:** A1 vD **79/80 (98.75%)**, think mean
+  177.7; A3 gate T=2 **77/80 (96.25%, −2.5 pp)** mean 147.4 (ratio 0.830); A4 gate T=3
+  **78/80 (97.5%, −1.25 pp)** mean 145.9 (**ratio 0.821** — misses the ≤0.70 target). The
+  pilot-16 result was optimistic; full suite shows ~18% fewer think tokens for A4 at accuracy
+  within the −2 pp margin, so P1 is not met. **HOLD / PARTIAL**; 3-seed replication, bridge
+  tuning, BFCL-lite-120 and HumanEvalFix-164 still pending.
 - **Splash vision fixed:** Splash 1.9.2 serves images with the vD MLX target + Meta packed
   INT4 assistant draft. Composite test card passed (blue square, red circle, inverted green
   triangle, `ALPHA-7`, caption; HTTP 200, 3.08 s). Wrapper `~/.local/bin/splash` backed up
