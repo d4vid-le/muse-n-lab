@@ -169,6 +169,47 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
   (no `--language-only`, expected input `text, image`).
 - Result JSON: `evals/splash_vision_result.json`; server log `logs/splash_vision_server.log`.
 
-## E6 / E7 — Relay-LoRA and 2×2 interaction (planned)
+### Engram v2a — safer graft (HOLD, near-pass)
+
+- Recipe: sites [0, 11], rank 32, gate cap 0.1, lr 5e-4, 120 steps, 50% WikiText-2 general
+  text chunks (256 tok) mixed into the GSM8K-train SFT stream; 34.4M params; identity at init
+  0.000e+00; 1.86 s/step.
+- Held-out GSM8K-trace NLL: 1.1739 → **0.8131 (−30.7%)**. Held-out WikiText-2 test NLL
+  (8 chunks, 2,040 tokens): 2.5168 → **2.4261 (−3.6%)**.
+- MMLU-100: **83/100 (83.0%)** vs vD 85.0% → −2.0 pp (0 gained, 2 lost). CMMLU-150:
+  **101/150 (67.3%)** vs 66.0% → +1.3 pp (4 gained, 2 lost).
+- Guardrail G1 needs Δ ≥ −1.5 pp on each: CMMLU passes, MMLU misses by 0.5 pp → **HOLD**,
+  not promoted. Huge improvement over v1 (MMLU −13.0, CMMLU −27.3). Next: single site,
+  rank 16, cap 0.05, more general mix.
+
+## E6 — Structured-work pilot: Agentic State Planner (P1)
+
+- **Frozen suite:** `data/state_planner_80.jsonl` (80 items, seed 20261225; SHA-256
+  `2dcddef3…`). Bins A–D integers; tools `transfer/add/remove/swap`; each item generated
+  by 2–4 legal ops; goal differs in ≥ 2 bins; max 5 ops. Verifier
+  (`make_state_planner.verify`) simulates any proposed JSON plan and accepts any legal plan
+  ending at the goal. Prompt in `make_state_planner.prompt_for`; reply = JSON array only.
+- **Harness:** `experiments/eval_planner.py` uses the cached looped runner
+  (`make_loop_caches` + `looped_forward_cached`, KV cache per layer application; verified
+  T=1 cached == uncached maxdiff 0.000e+00 and T=2 zero-gate == T=1 maxdiff 0.000e+00).
+  Greedy, `reasoning_effort=low`, think cap 384, answer reserve 96, max total 520 tokens;
+  reasoning vs answer channels separated by the Muse channel parser; think tokens =
+  tokenized reasoning-channel length. Channel-aware budget forcing feeds
+  `<|eom|><|start|>assistant to=user<|message|>` if the cap is reached while still thinking.
+- **Pilot subset:** first 16 of the 80 frozen items, greedy, 1 seed, arms A1 / A3 / A4
+  (`experiments/run_planner_pilot.sh`). Smoke on 2 items (T=1): 2/2 correct, think mean
+  161 tokens, 44 s total (~22 s/item). Direct-answer channel smoke: 0/2 (needs thinking).
+- **Pilot results (2026-12-25; first 16 of 80, greedy, effort=low, 1 seed; `evals/A{1,3,4}_planner_pilot16.json`):**
+  - A1 vD: **15/16 (93.8%)**, think mean **218.1** / median 198.0, forced 1, 278.5 s (miss: sp_008 illegal op).
+  - A3 gate T=2: **15/16 (93.8%)**, think mean **157.2** / median 150.5, **ratio 0.721**, 0 forced, 286.9 s (miss: sp_007 state mismatch; solved sp_008).
+  - A4 gate T=3: **16/16 (100%)**, think mean **146.9** / median 135.0, **ratio 0.673 ≤ 0.70 target**, 0 forced, 334.8 s. 13/16 items shorter than A1, 0 equal, 3 longer.
+  - Read: encouraging pilot for P1 (A4 meets the 0.70 ratio target at non-inferior/better accuracy)
+    but NOT a promotion: n=16 of 80, greedy 1 seed, the accuracy delta is one item. Next: full
+    80 items × 3 seeds, then BFCL-120 and HumanEvalFix-164.
+- **Also frozen (not yet run):** `data/humanevalfix_python.jsonl` — 164 Python rows from
+  BigCode HumanEvalPack test split (instruction + buggy code → fix; tests execute in a
+  sandbox; SHA-256 `8c10bb7e…`). BFCL-120 still to build.
+
+## E7 — Relay-LoRA and 2×2 interaction (planned)
 
 Not started. Criteria and thresholds are in `docs/PREREGISTRATION.md`.

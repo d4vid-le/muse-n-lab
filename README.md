@@ -45,6 +45,19 @@ layout plus `models/`, raw stdout logs and build screenshots.
   66→38.7 (−27.3 pp) → **rejected in current form** under G1; redesign queued (general-text
   mix, smaller gates, S2 domain-vs-general NLL). Adapter (148 MB fp32) stays local (GitHub
   100 MB limit).
+- **Muse-Engram v2a (safer recipe, HOLD):** sites 0/11, rank 32, gate cap 0.1, lr 5e-4, 50%
+  WikiText-2 general-text mix, 120 steps. Held-out domain NLL **−30.7%** (1.1739→0.8131),
+  general WikiText NLL **−3.6%** (2.5168→2.4261); MMLU-100 **83/100** (85→83, −2.0 pp) and
+  CMMLU-150 **101/150** (66→67.3%, +1.3 pp). Guardrail G1 (Δ ≥ −1.5 pp each) passes CMMLU
+  but MMLU misses by 0.5 pp → **HOLD**, not promoted. Adapter (137 MB fp32) stays local.
+- **P1 structured-work pilot in progress:** frozen Agentic State Planner (80 items, hash
+  `2dcddef3…`) built; cached looped-generation harness verified bit-exact; first-16 pilot
+  **pilot result (first 16 of 80, greedy, 1 seed):** A1 vD 15/16, think mean 218.1; A3
+  gate T=2 15/16, mean 157.2 (ratio 0.721); A4 gate T=3 **16/16, mean 146.9 (ratio 0.673 ≤
+  0.70 target)**, 0 forced caps. Encouraging but **not a promotion** — n=16, greedy, the
+  accuracy delta is one item; full 80 × 3 seeds and BFCL/HumanEvalFix still required.
+  HumanEvalPack Python (164 rows, hash `8c10bb7e…`) frozen; BFCL and execution harness still
+  pending.
 - **Splash vision fixed:** Splash 1.9.2 serves images with the vD MLX target + Meta packed
   INT4 assistant draft. Composite test card passed (blue square, red circle, inverted green
   triangle, `ALPHA-7`, caption; HTTP 200, 3.08 s). Wrapper `~/.local/bin/splash` backed up

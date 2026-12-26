@@ -115,7 +115,8 @@ def main():
         from engram_muse import MuseEngram, engram_forward
         cfg = json.load(open(os.path.join(args.engram, "engram_config.json")))
         engram = MuseEngram(cfg["hidden"], heads=cfg["heads"], rows=cfg["rows"], dim=cfg["dim"],
-                            orders=tuple(cfg["orders"]), sites=tuple(cfg["sites"]), rank=cfg["rank"], pad_id=cfg["pad_id"])
+                            orders=tuple(cfg["orders"]), sites=tuple(cfg["sites"]), rank=cfg["rank"], pad_id=cfg["pad_id"],
+                            gate_cap=cfg.get("gate_cap", 0.5))
         engram.coefs = cfg["coefs"]; engram.salts = cfg["salts"]
         sd = mx.load(os.path.join(args.engram, "engram.safetensors"))
         engram.emb = sd["emb"]

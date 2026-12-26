@@ -11,6 +11,7 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
+import re
 import sys
 import time
 from pathlib import Path
@@ -158,3 +159,191 @@ def cross_entropy(logits, targets, mask=None):
         m = mask.astype(mx.float32)
         return (nll * m).sum() / mx.maximum(m.sum(), 1.0)
     return nll.mean()
+
+
+# ---------------------------------------------------------------------------------------------
+# Cached looped generation (KV cache per layer application; pass>=2 cache slots for the band)
+# ---------------------------------------------------------------------------------------------
+
+def _new_cache_for(model, layer):
+    from mlx_lm.models.cache import KVCache, RotatingKVCache
+    if layer.self_attn.layer_type == "sliding_attention":
+        return RotatingKVCache(max_size=model.model.window, keep=0)
+    return KVCache()
+
+
+def make_loop_caches(model, band=None, passes=1):
+    """Cache list in application order: prelude, band x passes, coda."""
+    m = model.model
+    n = len(m.layers)
+    if band is None or passes <= 1:
+        return [_new_cache_for(model, l) for l in m.layers]
+    a, b = band
+    caches = [_new_cache_for(model, m.layers[i]) for i in range(a)]
+    for _ in range(passes):
+        caches += [_new_cache_for(model, m.layers[i]) for i in range(a, b)]
+    caches += [_new_cache_for(model, m.layers[i]) for i in range(b, n)]
+    return caches
+
+
+def _app_mask(model, layer, h, c):
+    from mlx_lm.models.base import create_attention_mask
+    if layer.self_attn.layer_type == "sliding_attention":
+        return create_attention_mask(h, c, window_size=model.model.window)
+    return create_attention_mask(h, c)
+
+
+def looped_forward_cached(model, ids, caches, band=None, passes=1, gate=None):
+    """Looped forward with KV caches in application order (see make_loop_caches).
+
+    ids: [1, L] (L=prompt length on prefill, L=1 on decode). caches advance in place.
+    """
+    m = model.model
+    n = len(m.layers)
+    h = m.embed_tokens(ids)
+    h = mx.fast.rms_norm(h, None, m.embed_eps)
+    if band is None or passes <= 1:
+        for i in range(n):
+            c = caches[i]
+            mask = _app_mask(model, m.layers[i], h, c)
+            h = m.layers[i](h, mask, c)
+    else:
+        a, b = band
+        for i in range(a):
+            c = caches[i]
+            mask = _app_mask(model, m.layers[i], h, c)
+            h = m.layers[i](h, mask, c)
+        h_in = h
+        state = None
+        for p in range(passes):
+            x = h_in if (p == 0 or gate is None) else gate(h_in, state)
+            hs = x
+            base = a + p * (b - a)
+            for j, i in enumerate(range(a, b)):
+                c = caches[base + j]
+                mask = _app_mask(model, m.layers[i], hs, c)
+                hs = m.layers[i](hs, mask, c)
+            state = hs
+        h = state
+        base = a + passes * (b - a)
+        for k, i in enumerate(range(b, n)):
+            c = caches[base + k]
+            mask = _app_mask(model, m.layers[i], h, c)
+            h = m.layers[i](h, mask, c)
+    out = m.norm(h)
+    return logits_from_hidden(model, out)
+
+
+_HEADER_RX = re.compile(r"<\|start\|>assistant\s*(?:to=([^\s<]+))?\s*<\|message\|>")
+_END_RX = re.compile(r"<\|eom\|>|<\|eot\|>|<\|start\|>")
+
+
+def split_muse_channels(raw):
+    """Same channel semantics as muse_tools.parse_muse_output (reasoning/content/raw)."""
+    s = raw
+    # Direct-channel continuation (prompt already ended with " to=user<|message|>"):
+    # generated text has no channel header at all.
+    if ("<|message|>" not in raw) and ("<|start|>assistant" not in raw):
+        c = raw.split("<|eot|>")[0].split("<|eom|>")[0].strip()
+        return {"reasoning": "", "content": c, "raw": raw}
+    if not s.startswith("<|start|>assistant"):
+        s = "<|start|>assistant" + s
+    pos = 0
+    reasoning, content = [], []
+    while True:
+        m = _HEADER_RX.search(s, pos)
+        if not m:
+            break
+        recipient = m.group(1) or ""
+        start = m.end()
+        nxt = _END_RX.search(s, start)
+        if nxt:
+            body = s[start:nxt.start()]
+            marker = nxt.group(0)
+            pos = nxt.start() if marker == "<|start|>" else nxt.end()
+        else:
+            body = s[start:]
+            marker = ""
+            pos = len(s)
+        if recipient == "self":
+            reasoning.append(body)
+        elif recipient in ("user", ""):
+            content.append(body)
+        if marker in ("<|eot|>", ""):
+            break
+    return {"reasoning": "".join(reasoning).strip(), "content": "".join(content).strip(), "raw": raw}
+
+
+def generate_looped(model, tok, prompt_ids, band=None, passes=1, gate=None, max_total_tokens=256,
+                    think_cap=None, answer_reserve=64, stop_ids=STOP_IDS, use_cache=True, start_in_user=False):
+    """Greedy channel-aware generation for Muse arms (prompt_ids: [1, P]).
+
+    Stops at stop ids. If think_cap is set and the model has not switched to the user channel
+    by then, a forced channel-switch header is fed and up to answer_reserve answer tokens are
+    generated ("budget-forced" protocol, Looped-Qwen4 v2.2 style).
+    Returns dict with raw text, parsed reasoning/content, token counts, forced flag.
+    """
+    t0 = time.time()
+    caches = make_loop_caches(model, band, passes) if use_cache else None
+    force_ids = tok.encode("<|eom|><|start|>assistant to=user<|message|>", add_special_tokens=False)
+    logits = looped_forward_cached(model, prompt_ids, caches, band, passes, gate)
+    mx.eval(logits)
+    gen_ids = []
+    gen_text = ""
+    in_user = bool(start_in_user)
+    forced = False
+    finish = "max"
+
+    while True:
+        if len(gen_ids) >= max_total_tokens:
+            finish = "max_total"
+            break
+        nxt = int(mx.argmax(logits[0, -1]).item())
+        if nxt in stop_ids:
+            finish = "eos"
+            break
+        gen_ids.append(nxt)
+        gen_text += tok.decode([nxt], skip_special_tokens=False)
+        if ("to=user<|message|>" in gen_text) and not in_user:
+            in_user = True
+        # forced close of thinking at the cap
+        if (think_cap is not None) and (not in_user) and len(gen_ids) >= think_cap:
+            for fid in force_ids:
+                gen_ids.append(fid)
+            gen_text += tok.decode(force_ids, skip_special_tokens=False)
+            in_user = True
+            forced = True
+            ids = mx.array([force_ids], dtype=mx.int32)
+            logits = looped_forward_cached(model, ids, caches, band, passes, gate)
+            mx.eval(logits)
+            # limit the remaining answer tokens: count from here in the loop below via max_total check
+            answer_start = len(gen_ids)
+            # generate answer reserve tokens with a nested loop
+            while len(gen_ids) - answer_start < answer_reserve:
+                n2 = int(mx.argmax(logits[0, -1]).item())
+                if n2 in stop_ids:
+                    finish = "eos"
+                    break
+                gen_ids.append(n2)
+                gen_text += tok.decode([n2], skip_special_tokens=False)
+                ids = mx.array([[n2]], dtype=mx.int32)
+                logits = looped_forward_cached(model, ids, caches, band, passes, gate)
+                mx.eval(logits)
+            else:
+                finish = "forced_answer_cap"
+            if finish == "eos":
+                break
+            break
+        ids = mx.array([[nxt]], dtype=mx.int32)
+        logits = looped_forward_cached(model, ids, caches, band, passes, gate)
+        mx.eval(logits)
+
+    raw = tok.decode(gen_ids, skip_special_tokens=False)
+    ch = split_muse_channels(raw)
+    think_tok = len(tok.encode(ch["reasoning"], add_special_tokens=False)) if ch["reasoning"] else 0
+    ans_tok = len(tok.encode(ch["content"], add_special_tokens=False)) if ch["content"] else 0
+    return {
+        "reasoning": ch["reasoning"], "content": ch["content"], "raw": raw,
+        "n_gen_tokens": len(gen_ids), "think_tokens": think_tok, "answer_tokens": ans_tok,
+        "forced_cap": forced, "finish": finish, "seconds": round(time.time() - t0, 2),
+    }

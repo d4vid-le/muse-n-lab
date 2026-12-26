@@ -18,8 +18,9 @@ import mlx.nn as nn
 
 
 class EngramSite(nn.Module):
-    def __init__(self, hidden, engram_dim, rank=64):
+    def __init__(self, hidden, engram_dim, rank=64, cap=0.5):
         super().__init__()
+        self.cap = float(cap)
         self.w1 = nn.Linear(hidden + engram_dim, rank, bias=False)
         self.w2 = nn.Linear(rank, hidden, bias=True)
         self.w1.weight = mx.random.normal(self.w1.weight.shape, dtype=mx.float32) * (1.0 / np.sqrt(hidden + engram_dim))
@@ -33,17 +34,18 @@ class EngramSite(nn.Module):
         en = mx.sqrt(mx.mean(ef * ef, axis=-1, keepdims=True) + 1e-6)
         x = mx.concatenate([hf / hn, ef / en], axis=-1)
         delta = self.w2(nn.tanh(self.w1(x)))
-        # bounded correction like the loop gate (cap 0.5 * rms(h))
+        # bounded correction (cap * rms(h)); v1 used 0.5, v2 can lower it
         dn = mx.sqrt(mx.mean(delta * delta, axis=-1, keepdims=True) + 1e-6)
-        scale = mx.minimum(1.0, (0.5 * hn) / (dn + 1e-6))
+        scale = mx.minimum(1.0, (self.cap * hn) / (dn + 1e-6))
         return (hf + delta * scale).astype(h.dtype)
 
 
 class MuseEngram(nn.Module):
     def __init__(self, hidden=6656, heads=4, rows=1 << 18, dim=32, orders=(2, 3), sites=(0, 11, 19, 27),
-                 rank=64, pad_id=200018, seed=7):
+                 rank=64, pad_id=200018, seed=7, gate_cap=0.5):
         super().__init__()
         self.heads, self.rows, self.dim, self.pad_id = heads, rows, dim, pad_id
+        self.gate_cap = float(gate_cap)
         self.orders = [orders[h % len(orders)] for h in range(heads)]
         rng = np.random.default_rng(seed)
         # odd multipliers per head and position; mod R
@@ -51,7 +53,7 @@ class MuseEngram(nn.Module):
         self.salts = [int(rng.integers(0, rows)) for _ in range(heads)]
         self.emb = mx.random.normal((heads * rows, dim), dtype=mx.float32) * 0.02
         self.sites = tuple(sites)
-        self.site_gates = {str(s): EngramSite(hidden, heads * dim, rank=rank) for s in self.sites}
+        self.site_gates = {str(s): EngramSite(hidden, heads * dim, rank=rank, cap=gate_cap) for s in self.sites}
 
     def lookup(self, ids):
         """ids int32 [B, L] -> e [B, L, heads*dim] float32."""

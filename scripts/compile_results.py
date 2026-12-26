@@ -29,6 +29,8 @@ def arm_for_label(label: str) -> str:
         return "A1"
     if label.startswith("vD_loop") or label.startswith("A2"):
         return "A2"
+    if label.startswith("A5b"):
+        return "A5b"
     m = re.match(r"^(A[3-7])", label)
     if m:
         return m.group(1)
@@ -69,6 +71,11 @@ def main():
             "gate": r.get("gate"),
             "elapsed_s": r.get("elapsed_s"),
             "timestamp": r.get("timestamp"),
+            "think_tokens_mean": r.get("think_tokens_mean"),
+            "think_tokens_median": r.get("think_tokens_median"),
+            "gen_tokens_mean": r.get("gen_tokens_mean"),
+            "forced_caps": r.get("forced_caps"),
+            "effort": r.get("effort"),
         })
     # paired comparisons vs the incumbent T=1 baseline (same dataset, n, seed)
     baselines = {k: v for k, v in raw_by_label.items() if k.startswith("vD_T1") or k.startswith("A1")}

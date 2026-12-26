@@ -1,0 +1,520 @@
+{
+ "label": "A1_planner_pilot16",
+ "arm": "A1",
+ "dataset": "state_planner_80",
+ "start": 0,
+ "n": 16,
+ "effort": "low",
+ "passes": 1,
+ "band": null,
+ "gate": null,
+ "think_cap": 384,
+ "answer_reserve": 96,
+ "max_total": 520,
+ "correct": 15,
+ "acc": 0.9375,
+ "think_tokens_mean": 218.125,
+ "think_tokens_median": 198.0,
+ "answer_tokens_mean": 59.3125,
+ "gen_tokens_mean": 286.6875,
+ "forced_caps": 1,
+ "elapsed_s": 278.5,
+ "items": [
+  {
+   "id": "sp_000",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "D",
+     "qty": 3
+    },
+    {
+     "tool": "remove",
+     "bin": "A",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 186,
+   "answer_tokens": 42,
+   "n_gen_tokens": 237,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 15.29,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"D\", \"qty\": 3}, {\"tool\": \"remove\", \"bin\": \"A\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A6 B1 C4 D2\nGoal: A2 B1 C4 D5\n\nAllowed tools...\n\nNeed at most 5.\n\nWe need A -4, D +3, B,C same.\n\nTransfer A->D 4 would give A2 D6 not 5. Transfer A->D 3 gives A3 D5. Need A 2: remove? But remove only? Tool spec: remove bin D qty n - example? Probably any bin? It says {\"tool\":\"remove\",\"bin\":\"D\",\"qty\":n} maybe generic. Similarly add bin C.\n\nAssume any bin allowed.\n\nThen: transfer A->D 3, remove A 1 => A2 D5 done in 2.\n\nBut maybe add/rem"
+  },
+  {
+   "id": "sp_001",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "D",
+     "qty": 7
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 6
+    }
+   ],
+   "think_tokens": 136,
+   "answer_tokens": 42,
+   "n_gen_tokens": 187,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 11.5,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"D\", \"qty\": 7}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 6}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A3 B9 C3 D9\nGoal: A3 B2 C3 D10\n\nAllowed tools JSON objects:\ntransfer from to qty\nadd bin qty\nremove bin qty\nswap a b\n\nAt most 5 calls.\n\nNeed B 9->2 decrease 7, D 9->10 increase1, A,C same.\n\nTransfer B->D 7 gives B2 D16 too much. Then remove D 6 => D10. That's 2 calls.\n\nCheck: transfer B to D qty7, remove D qty6.\n\nWorks.\n\nOutput only JSON array."
+  },
+  {
+   "id": "sp_002",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "C",
+     "qty": 3
+    },
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 1
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 7
+    }
+   ],
+   "think_tokens": 108,
+   "answer_tokens": 66,
+   "n_gen_tokens": 183,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 11.43,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"C\", \"qty\": 3}, {\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 1}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 7}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A9 B4 C7 D8\nGoal: A6 B3 C18 D8\n\nAllowed tools: transfer, add, remove, swap\n\nAt most 5 calls.\n\nNeed A -3, B -1, C +11, D 0\n\nTransfer A->C 3 => A6 C10\nTransfer B->C 1 => B3 C11\nAdd C 7 => C18\n\nThat's 3 calls."
+  },
+  {
+   "id": "sp_003",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "A",
+     "qty": 2
+    },
+    {
+     "tool": "add",
+     "bin": "A",
+     "qty": 3
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 1
+    },
+    {
+     "tool": "add",
+     "bin": "D",
+     "qty": 5
+    }
+   ],
+   "think_tokens": 268,
+   "answer_tokens": 78,
+   "n_gen_tokens": 355,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 21.11,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"A\", \"qty\": 2}, {\"tool\": \"add\", \"bin\": \"A\", \"qty\": 3}, {\"tool\": \"add\", \"bin\": \"B\", \"qty\": 1}, {\"tool\": \"add\", \"bin\": \"D\", \"qty\": 5}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A5 B4 C2 D5\nGoal: A10 B5 C0 D10\n\nAt most 5 tool calls.\n\nNeed net: A +5, B +1, C -2, D +5 total +9\n\nOperations: transfer preserves total, add +, remove -, swap preserves.\n\nWe need C to 0: remove 2 from C, or transfer 2 out.\n\nD +5: add 5, or transfer in.\n\nA +5, B +1\n\nIdea: transfer C->? 2 to ... then add etc.\n\nTry 5 steps:\n1 transfer C->A 2 : A7 B4 C0 D5\n2 transfer B->? hmm\n\nNeed A10 (+3 more), B5 (+1), D10 (+5) total +9 from adds. So 3"
+  },
+  {
+   "id": "sp_004",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 7
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "C",
+     "qty": 7
+    }
+   ],
+   "think_tokens": 220,
+   "answer_tokens": 48,
+   "n_gen_tokens": 277,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 17.41,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 7}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"C\", \"qty\": 7}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A3 B8 C2 D9\nGoal: A3 B1 C16 D2\n\nAllowed tools: transfer, add, remove, swap\n\nAt most 5 calls.\n\nNeed transform.\n\nA stays 3. So use A as temp? Swap etc.\n\nWe need B 8->1 (-7), C 2->16 (+14), D 9->2 (-7)\n\nTotal initial sum=22, goal=22. So transfers only? But add/remove allowed any bin? Description: add bin C qty n, remove bin D qty n but presumably any? Probably generic.\n\nSimplest: transfer B->C 7 => B1 C9. Need C16 +7, D9->2 -7 transfer D"
+  },
+  {
+   "id": "sp_005",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "C",
+     "qty": 3
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 1
+    }
+   ],
+   "think_tokens": 301,
+   "answer_tokens": 42,
+   "n_gen_tokens": 353,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 21.2,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"C\", \"qty\": 3}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 1}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A4 B4 C9 D7\nGoal: A1 B4 C11 D7\n\nAllowed tools: transfer, add, remove, swap\n\nAt most 5.\n\nNeed A -3, C +2, others same.\n\nTransfer A->C 3 gives A1 C12. Need C11 remove 1 from C. But remove tool only? Description: {\"tool\":\"remove\",\"bin\":\"D\",\"qty\":n} example? Probably any bin? Similarly add bin C example. Might be generic.\n\nTry: transfer A to C 3, remove C 1 => done 2 steps.\n\nBut maybe add/remove restricted? Safer use transfer to D then ba"
+  },
+  {
+   "id": "sp_006",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 16
+    },
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "B",
+     "qty": 16
+    },
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "D",
+     "qty": 2
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 325,
+   "answer_tokens": 84,
+   "n_gen_tokens": 418,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 25.0,
+   "content": "[{\"tool\": \"add\", \"bin\": \"C\", \"qty\": 16}, {\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"B\", \"qty\": 16}, {\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"D\", \"qty\": 2}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A6 B5 C8 D5\nGoal: A4 B21 C8 D5\n\nAllowed tools JSON objects:\ntransfer from to qty\nadd bin qty\nremove bin qty\nswap a b\n\nAt most 5 tool calls.\n\nNeed B increase 16, A decrease 2. Total sum initial 24, goal 38, increase 14. So add 14 somewhere? But C,D same. So add to B? Then A transfer 2 to B: B=5+2+14=21, A=4. That's 2 calls.\n\nBut maybe tools restricted? Description: add bin C qty n - maybe only C? remove bin D only? Unclear pattern: exa"
+  },
+  {
+   "id": "sp_007",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "remove",
+     "bin": "A",
+     "qty": 3
+    },
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 9
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 3
+    }
+   ],
+   "think_tokens": 194,
+   "answer_tokens": 37,
+   "n_gen_tokens": 241,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 14.68,
+   "content": "[{\"tool\":\"remove\",\"bin\":\"A\",\"qty\":3},{\"tool\":\"add\",\"bin\":\"B\",\"qty\":9},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":3}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A4 B3 C1 D1\nGoal: A1 B12 C4 D1\n\nAt most 5 tool calls.\n\nNeed net: A -3, B +9, C +3, D 0\n\nTransfers preserve sum. Add/remove change.\n\nWe can add to B 9, add to C 3, remove from A 3 => 3 calls. But tools? add bin C qty n - any bin? Probably yes. remove bin D qty n any.\n\nSo: remove A 3 => A1\nadd B 9 => B12\nadd C 3 => C4\nD unchanged 1. That's 3 calls.\n\nCheck format.\n\n[{\"tool\":\"remove\",\"bin\":\"A\",\"qty\":3},{\"tool\":\"add\",\"bin\":\"B\",\"qty\":9},{\"t"
+  },
+  {
+   "id": "sp_008",
+   "ok": false,
+   "reason": "op 3 illegal",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 1
+    },
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "B",
+     "qty": 8
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "C",
+     "qty": 3
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 8
+    }
+   ],
+   "think_tokens": 381,
+   "answer_tokens": 90,
+   "n_gen_tokens": 480,
+   "forced_cap": true,
+   "finish": "eos",
+   "seconds": 27.99,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 1}, {\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"B\", \"qty\": 8}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"C\", \"qty\": 3}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 8}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A1 B1 C9 D8\nGoal: A0 B9 C4 D0\n\nTools: transfer from to qty, add bin qty, remove bin qty, swap a b\n\nAt most 5 calls.\n\nNeed reduce C 9->4 remove 5? But add/remove only specific? Description: add bin C qty n, remove bin D qty n - maybe any bin? Probably examples? Likely any bin allowed? It says {\"tool\":\"add\",\"bin\":\"C\",\"qty\":n} add n units to a bin - maybe bin can be any? Similarly remove.\n\nIf generic, easy: transfer A->B 1 => A0 B2 ; tra"
+  },
+  {
+   "id": "sp_009",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 1
+    },
+    {
+     "tool": "transfer",
+     "from": "D",
+     "to": "B",
+     "qty": 4
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 2
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 128,
+   "answer_tokens": 84,
+   "n_gen_tokens": 221,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.54,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 1}, {\"tool\": \"transfer\", \"from\": \"D\", \"to\": \"B\", \"qty\": 4}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 2}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A7 B0 C4 D6\nGoal: A6 B5 C6 D0\n\nAt most 5 tool calls.\n\nNeed net: A -1, B +5, C +2, D -6\n\nTransfers preserve sum. Add/remove change.\n\nWe can do: transfer A->B 1 => A6 B1\ntransfer D->B 4 => D2 B5\nremove D 2 => D0\nadd C 2 => C6\n\nThat's 4 calls. Works.\n\nOutput JSON array only."
+  },
+  {
+   "id": "sp_010",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "swap",
+     "a": "A",
+     "b": "B"
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 3
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 8
+    }
+   ],
+   "think_tokens": 151,
+   "answer_tokens": 54,
+   "n_gen_tokens": 215,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.05,
+   "content": "[{\"tool\": \"swap\", \"a\": \"A\", \"b\": \"B\"}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 3}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 8}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A1 B5 C6 D9\nGoal: A5 B1 C9 D1\n\nAt most 5 tool calls.\n\nNeed find sequence.\n\nWe can swap etc.\n\nTry: swap A B => A5 B1 C6 D9 matches A,B. Need C 6->9 add 3, D 9->1 remove 8. That's 3 calls total.\n\nswap A B, add C 3, remove D 8\n\nCheck tools format.\n\n[{\"tool\":\"swap\",\"a\":\"A\",\"b\":\"B\"},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":3},{\"tool\":\"remove\",\"bin\":\"D\",\"qty\":8}]"
+  },
+  {
+   "id": "sp_011",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "C",
+     "qty": 2
+    },
+    {
+     "tool": "transfer",
+     "from": "C",
+     "to": "D",
+     "qty": 2
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 7
+    }
+   ],
+   "think_tokens": 285,
+   "answer_tokens": 66,
+   "n_gen_tokens": 360,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 21.38,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"C\", \"qty\": 2}, {\"tool\": \"transfer\", \"from\": \"C\", \"to\": \"D\", \"qty\": 2}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 7}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A9 B2 C9 D1\nGoal: A9 B0 C16 D3\n\nTools: transfer, add, remove, swap\n\nAt most 5 calls.\n\nNeed B 2->0, C 9->16 (+7), D 1->3 (+2), A unchanged 9.\n\nTransfer B->C 2 gives B0 C11. Need C +5, D +2 total +7. Add C 5, ??? D add? Only add tool specified bin C? Description: {\"tool\":\"add\",\"bin\":\"C\",\"qty\":n} add n units to a bin - maybe any bin? Similarly remove bin D. Probably generic.\n\nTry: transfer B->C 2, add C 5, add D 2 => 3 calls. Works if ad"
+  },
+  {
+   "id": "sp_012",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "swap",
+     "a": "A",
+     "b": "D"
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 8
+    },
+    {
+     "tool": "remove",
+     "bin": "C",
+     "qty": 3
+    }
+   ],
+   "think_tokens": 186,
+   "answer_tokens": 54,
+   "n_gen_tokens": 249,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 15.13,
+   "content": "[{\"tool\": \"swap\", \"a\": \"A\", \"b\": \"D\"}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 8}, {\"tool\": \"remove\", \"bin\": \"C\", \"qty\": 3}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A8 B6 C4 D1\nGoal: A1 B6 C1 D0\n\nAt most 5 tool calls.\n\nNeed reduce A 8->1 (-7), C 4->1 (-3), D1->0 (-1), B unchanged 6.\n\nUse transfers? Transfer A->? would increase other. Could transfer A->D 7 then remove D 8? That's 2. C->? transfer C->A 3 then ... Hmm.\n\nSwap? Swap A and D: A1 D8 then remove D 8 => A1 D0, B6 C4. Then need C 4->1 remove 3. Total 3 calls: swap A D, remove D 8, remove C 3. Works.\n\nCheck tools allowed any bin.\n\nOutput JS"
+  },
+  {
+   "id": "sp_013",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "B",
+     "qty": 8
+    },
+    {
+     "tool": "remove",
+     "bin": "B",
+     "qty": 9
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 2
+    }
+   ],
+   "think_tokens": 202,
+   "answer_tokens": 60,
+   "n_gen_tokens": 272,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 16.41,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"B\", \"qty\": 8}, {\"tool\": \"remove\", \"bin\": \"B\", \"qty\": 9}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 2}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A8 B9 C4 D8\nGoal: A0 B8 C6 D8\n\nAllowed tools...\n\nNeed at most 5.\n\nWe need A 8->0, B 9->8, C 4->6, D 8->8\n\nTransfer A->? 8 units somewhere then remove? But D unchanged, B -1, C +2 total -? Sum initial 29, goal 22 diff -7. So remove 7 somewhere, transfers net.\n\nSimple: transfer A->B 8 => A0 B17 C4 D8\nremove B 9 => B8\nadd C 2 => C6\nDone 3 calls.\n\nCheck tools format.\n\n[{\"tool\":\"transfer\",\"from\":\"A\",\"to\":\"B\",\"qty\":8},{\"tool\":\"remove\",\"bin\""
+  },
+  {
+   "id": "sp_014",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "transfer",
+     "from": "A",
+     "to": "D",
+     "qty": 4
+    },
+    {
+     "tool": "transfer",
+     "from": "B",
+     "to": "D",
+     "qty": 4
+    },
+    {
+     "tool": "remove",
+     "bin": "D",
+     "qty": 4
+    }
+   ],
+   "think_tokens": 251,
+   "answer_tokens": 66,
+   "n_gen_tokens": 326,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 19.57,
+   "content": "[{\"tool\": \"transfer\", \"from\": \"A\", \"to\": \"D\", \"qty\": 4}, {\"tool\": \"transfer\", \"from\": \"B\", \"to\": \"D\", \"qty\": 4}, {\"tool\": \"remove\", \"bin\": \"D\", \"qty\": 4}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A6 B5 C8 D0\nGoal: A2 B1 C8 D4\n\nAllowed tools JSON objects:\ntransfer from to qty\nadd bin qty\nremove bin qty\nswap a b\n\nAt most 5 calls.\n\nNeed net: A -4, B -4, C 0, D +4\n\nTotal initial 19, goal 15, so remove 4 net, or transfers+...\n\nSimple: transfer A->D 4 => A2 D4 done A,D. Need B 5->1 remove 4. That's 2 calls.\n\nBut maybe tools restricted? Description: add bin C, remove bin D ??? Probably any bin? Example shows C, D but maybe only those"
+  },
+  {
+   "id": "sp_015",
+   "ok": true,
+   "reason": "ok",
+   "plan": [
+    {
+     "tool": "add",
+     "bin": "B",
+     "qty": 6
+    },
+    {
+     "tool": "add",
+     "bin": "C",
+     "qty": 4
+    }
+   ],
+   "think_tokens": 168,
+   "answer_tokens": 36,
+   "n_gen_tokens": 213,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 13.71,
+   "content": "[{\"tool\": \"add\", \"bin\": \"B\", \"qty\": 6}, {\"tool\": \"add\", \"bin\": \"C\", \"qty\": 4}]",
+   "reasoning": "You are state-planning agent. Bins A,B,C,D integer.\n\nInitial: A5 B2 C9 D7\nGoal: A5 B8 C13 D7\n\nNeed at most 5 tool calls.\n\nWe need B +6, C +4, others same. So add B 6, add C 4 => 2 calls. But tools? add bin C qty n - presumably any bin? Description: {\"tool\":\"add\",\"bin\":\"C\",\"qty\":n} add n units to a bin . Likely any bin allowed. Similarly remove any.\n\nSo [{\"tool\":\"add\",\"bin\":\"B\",\"qty\":6},{\"tool\":\"add\",\"bin\":\"C\",\"qty\":4}]\n\nThat's valid.\n\nCheck if add only C? Probably generic.\n\nAlternative use trans"
+  }
+ ],
+ "timestamp": "2026-12-25T19:39:58"
+}

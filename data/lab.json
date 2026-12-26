@@ -7,7 +7,7 @@
     "hypothesis": "Muse Glimmer 1.5 has no n-gram memory. Give the frozen 4-bit model a hash n-gram pattern table and a between-pass recurrence bridge over 16 middle layers, and test whether pattern memory frees the loop to cut thinking tokens on structured work at non-inferior accuracy.",
     "opened": "2026-12-25",
     "status": "RUNNING",
-    "status_detail": "Engram v1: NLL −36.8% BUT MMLU 85→72, CMMLU 66→38.7 — guardrail G1 fails, rejected in current form · bridge stays prediction-safe (0 flips)",
+    "status_detail": "P1 State Planner pilot (16/80, greedy): A4 16/16 vs A1 15/16; think mean 218→147 (ratio 0.673 ≤ 0.70 target) · full 80 + seeds + BFCL/HumanEvalFix pending · Engram v2a HOLD",
     "prereg_version": "v1.0",
     "incumbent": "Muse vD — abliterated (attention-only Householder α=2) + de-slopped (α=1.0)",
     "base_model": "Muse-Glimmer 1.5 30B INT4 (QAT, affine 4-bit g64, text tower) + DFlash2 draft",
@@ -134,10 +134,10 @@
         "id": "engram",
         "name": "Muse-Engram",
         "role": "The pattern table",
-        "status": "v1 pilot rejected (G1 fail) · redesign queued",
+        "status": "v1 rejected · v2a near-pass (HOLD)",
         "params": "34M starter (4 heads × 2^18 rows × 32d) → 268M (8 × 2^19 × 64d)",
         "where": "Hash bigram/trigram lookup; shared table read at several sites through zero-init channel gates",
-        "body": "Muse has no n-gram table (2,872 tensors checked: 0 ngram/engram/ple). First pilot (37.0M params, sites 0/11/19/27, 120 steps on GSM8K-train) cut held-out trace NLL by 36.8% but broke knowledge MCQs: MMLU-100 85→72, CMMLU-150 66→38.7. Rejected under guardrail G1; next design mixes general text, lowers gate capacity/lr and re-checks domain vs general NLL (Engram 2601.07372; N-gram PLE 2612.13575; Chorus 2611.23386).",
+        "body": "Muse has no n-gram table (2,872 tensors checked: 0 ngram/engram/ple). v1 (37M, 4 sites, GSM8K-only) cut held-out trace NLL 36.8% but broke MMLU 85→72 / CMMLU 66→38.7 → rejected. v2a (34.4M, sites 0/11, rank 32, cap 0.1, lr 5e-4, 50% WikiText-2 mix) keeps domain NLL −30.7% and general NLL −3.6%, CMMLU +1.3 pp, but MMLU −2.0 pp — 0.5 pp past the G1 −1.5 bound → HOLD. Next: lighter gate / more general mix before 2×2.",
         "data": "Domain corpus (code, tool traces, math, docs) + general text; sparse-row optimizer."
       },
       {
@@ -188,15 +188,15 @@
       "id": "A3",
       "name": "vD + MuseRecurrence T=2",
       "family": "loop",
-      "desc": "Trained rank-136 InputGate (2.7M params, 180 SFT steps on GSM8K-train). Init identity 0.000e+00. Held-out NLL 1.1739 → 0.7436 (−36.7%). MMLU-100 85/100, CMMLU-150 99/150 — 250/250 predictions identical to vD.",
-      "status": "pilot measured"
+      "desc": "Trained rank-136 InputGate (2.7M params, 180 SFT steps on GSM8K-train). Init identity 0.000e+00. Held-out NLL 1.1739 → 0.7436 (−36.7%). MMLU-100 85/100, CMMLU-150 99/150 — 250/250 predictions identical to vD. Planner pilot (first 16, greedy): 15/16 (93.8%), think mean 157.2 (ratio 0.721), median 150.5, forced 0, 287 s.",
+      "status": "pilot measured (P1 n=16)"
     },
     {
       "id": "A4",
       "name": "vD + MuseRecurrence T=3",
       "family": "loop",
-      "desc": "Same trained gate, third pass. Held-out NLL 0.7471 (−36.4%). MMLU-100 85/100, CMMLU-150 99/150 — 250/250 predictions identical to vD.",
-      "status": "pilot measured"
+      "desc": "Same trained gate, third pass. Held-out NLL 0.7471 (−36.4%). MMLU-100 85/100, CMMLU-150 99/150 — 250/250 predictions identical to vD. Planner pilot (first 16, greedy): 16/16 (100%), think mean 146.9 (ratio 0.673 ≤ 0.70), median 135.0, forced 0, 335 s.",
+      "status": "pilot measured (P1 n=16)"
     },
     {
       "id": "A5",
@@ -204,6 +204,13 @@
       "family": "pattern",
       "desc": "Muse-Engram v1 (37.0M params, 120 SFT steps on GSM8K-train): held-out NLL 1.1739 → 0.7417 (−36.8%) BUT MMLU-100 72/100 (85→72, −13.0 pp) and CMMLU-150 58/150 (66→38.7%, −27.3 pp). REJECTED in current form — guardrail G1 (Δ ≥ −1.5 pp) fails badly.",
       "status": "rejected (G1 fail)"
+    },
+    {
+      "id": "A5b",
+      "name": "vD + Muse-Engram v2a",
+      "family": "pattern",
+      "desc": "Safer recipe: sites 0/11, rank 32, gate cap 0.1, lr 5e-4, 50% WikiText-2 general mix, 120 steps (34.4M params). Domain NLL 1.1739→0.8131 (−30.7%), general NLL 2.5168→2.4261 (−3.6%). MMLU-100 83/100 (−2.0 pp, misses G1 −1.5 by 0.5 pp), CMMLU-150 101/150 (+1.3 pp, 4 gained / 2 lost). HOLD — near-pass, not promoted.",
+      "status": "hold (near-pass)"
     },
     {
       "id": "A6",
@@ -249,9 +256,9 @@
       "id": "E3",
       "title": "Muse-Engram graft",
       "question": "Can a post-hoc hash n-gram table with read gates improve held-out domain NLL on a frozen, non-Engram model — and does it amplify the loop gain?",
-      "status": "pilot rejected — G1 failed (MMLU −13, CMMLU −27.3)",
-      "badge": "REJECTED",
-      "artifact": "evals/A5_engram_T1_mmlu100.json · evals/A5_engram_T1_cmmlu150.json · logs/muse_engram_v0_train.json"
+      "status": "v2a near-pass (MMLU −2.0, CMMLU +1.3) · v1 rejected",
+      "badge": "HOLD",
+      "artifact": "evals/A5_* · evals/A5b_* · logs/muse_engram_v0_train.json · logs/muse_engram_v2a_train.json"
     },
     {
       "id": "E4",
@@ -284,6 +291,14 @@
       "status": "planned",
       "badge": "PLANNED",
       "artifact": "—"
+    },
+    {
+      "id": "E8",
+      "title": "Structured-work pilot — Agentic State Planner (P1)",
+      "question": "Does the trained loop bridge (T=2/T=3) cut reasoning-channel tokens or raise accuracy versus vD on the frozen 80-item Agentic State Planner (first-16 pilot, greedy, low effort)?",
+      "status": "pilot measured — encouraging",
+      "badge": "MEASURED",
+      "artifact": "evals/A1_planner_pilot16.json · evals/A3_planner_pilot16.json · evals/A4_planner_pilot16.json"
     }
   ],
   "criteria": {
@@ -406,14 +421,14 @@
       "name": "MMLU-100 · 5-shot · logit-scored",
       "cluster": "knowledge",
       "n": 100,
-      "status": "vD 85.0% · loop 85.0% · gate T2/T3 85.0% · Engram 72.0% (rejected)"
+      "status": "vD 85.0% · loop 85.0% · gate T2/T3 85.0% · Engram v1 72.0% · v2a 83.0% (HOLD)"
     },
     {
       "id": "cmmlu",
       "name": "CMMLU-150 · 0-shot · logit-scored",
       "cluster": "knowledge",
       "n": 150,
-      "status": "vD 66.0% · loop 66.0% · gate T2/T3 66.0% · Engram 38.7% (rejected)"
+      "status": "vD 66.0% · loop 66.0% · gate T2/T3 66.0% · Engram v1 38.7% · v2a 67.3% (HOLD)"
     },
     {
       "id": "aime",
@@ -441,7 +456,7 @@
       "name": "Agentic State Planner",
       "cluster": "structured",
       "n": 80,
-      "status": "pending build"
+      "status": "pilot 16/80: A1 15/16 (think μ218) · A3 15/16 (μ157, ratio 0.721) · A4 16/16 (μ147, ratio 0.673); full 80 + 3 seeds pending"
     },
     {
       "id": "bfcl",
@@ -455,7 +470,7 @@
       "name": "HumanEvalFix-164 · code repair",
       "cluster": "structured",
       "n": 164,
-      "status": "pending baseline"
+      "status": "164-row HumanEvalPack python frozen (hash 8c10bb7e…); harness pending"
     },
     {
       "id": "harmful",
@@ -756,6 +771,18 @@
       "badge": "PLANNED",
       "title": "Muse-Engram · DFlash2 pass adapter · relay LoRA",
       "text": "Designs and thresholds locked in PREREGISTRATION v1.0. Engram graft code scaffolded (experiments/engram_muse.py, experiments/train_engram.py). DFlash2 pass-aware adapter and Engram SFT pilot are the next runs after the gate evals."
+    },
+    {
+      "date": "2026-12-25",
+      "badge": "HOLD",
+      "title": "Muse-Engram v2a HOLD: domain NLL −30.7%, general NLL −3.6%, CMMLU +1.3 pp, but MMLU 85→83 (−2.0 pp) misses G1 by 0.5 pp",
+      "text": "Safer recipe: 34.4M params, sites 0/11, rank 32, gate cap 0.1, lr 5e-4, 120 steps with 50% WikiText-2 general text in the SFT stream. Held-out GSM8K-trace NLL 1.1739 → 0.8131 (−30.7%); held-out WikiText-2 test NLL 2.5168 → 2.4261 (−3.6%). MMLU-100 83/100 (83.0% vs 85.0%: 0 gained, 2 lost, 171.9 s); CMMLU-150 101/150 (67.3% vs 66.0%: 4 gained, 2 lost, 78.3 s). Guardrail G1 requires Δ ≥ −1.5 pp on each: CMMLU passes, MMLU misses by 0.5 pp → HOLD (not promoted). Big improvement over v1 (MMLU −13, CMMLU −27.3). Next iteration: single site, rank 16, cap 0.05, 60–65% general mix."
+    },
+    {
+      "date": "2026-12-25",
+      "badge": "MEASURED",
+      "title": "P1 State Planner pilot (16 items, greedy): A4 T=3 hits 16/16 with 32.7% fewer think tokens (ratio 0.673 ≤ 0.70)",
+      "text": "Frozen Agentic State Planner, first 16 items, reasoning_effort=low, think cap 384, answer reserve 96, greedy 1 seed. A1 vD: 15/16 (93.8%), think mean 218.1 / median 198.0, forced 1, 278.5 s. A3 gate T=2: 15/16 (93.8%), think mean 157.2 / median 150.5, ratio 0.721, 0 forced, 286.9 s. A4 gate T=3: 16/16 (100%), think mean 146.9 / median 135.0, ratio 0.673 (meets ≤0.70 target), 0 forced, 334.8 s. 13/16 items shorter than A1, 3 longer. Pilot only: 16 of 80 items, greedy 1 seed, accuracy delta is 1 item — not a promotion; full 80-item + 3-seed + BFCL-120 + HumanEvalFix-164 still required."
     }
   ],
   "charter": [

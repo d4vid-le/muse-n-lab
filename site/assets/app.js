@@ -235,6 +235,27 @@
   }
   function renderRatioChart() {
     const host = $("#chart-ratio");
+    const pr = (D.eval_runs || []).filter((r) => r.dataset === "state_planner_80" && r.think_tokens_mean != null);
+    if (pr.length) {
+      const base = pr.find((r) => r.arm === "A1");
+      const rows = pr.slice().sort((a, b) => String(a.arm).localeCompare(String(b.arm)));
+      let html = `<div class="ratio-wrap">`;
+      rows.forEach((r) => {
+        const ratio = base && base.think_tokens_mean ? r.think_tokens_mean / base.think_tokens_mean : null;
+        const accDelta = base ? (r.acc - base.acc) * 100 : null;
+        const w = ratio != null ? Math.min(100, (ratio / 1.5) * 100) : 0;
+        const hit = ratio != null && ratio <= 0.70;
+        html += `<div class="ratio-row">
+          <div class="ratio-head"><span class="arm-id ${String(r.arm).toLowerCase()}">${esc(r.arm)}</span>
+            <span class="mono">${fmtPct(r.acc)} · think μ ${Number(r.think_tokens_mean).toFixed(1)} · gen ${Number(r.gen_tokens_mean || r.n_gen_tokens_mean || 0).toFixed(0)}</span></div>
+          <div class="ratio-track"><div class="ratio-target" title="target 0.70"></div><div class="ratio-bar" style="width:${w.toFixed(1)}%;${hit ? "background:#f5f5f5" : ""}"></div></div>
+          <div class="subtle mono">${ratio != null ? "ratio " + ratio.toFixed(2) + (hit ? " ✓ ≤ 0.70" : "") + (accDelta != null ? " · acc " + (accDelta >= 0 ? "+" : "") + accDelta.toFixed(1) + " pp" : "") : "baseline"}</div>
+        </div>`;
+      });
+      html += `</div><p class="subtle" style="margin:10px 0 0">State Planner pilot (frozen first-${esc(rows[0] && rows[0].n)} items · effort ${esc(rows[0] && rows[0].effort || "low")} · greedy · 1 seed). Target: ratio ≤ 0.70 with accuracy non-inferior within −2 pp. Provisional — pilot subset only.</p>`;
+      host.innerHTML = html;
+      return;
+    }
     const tr = (D.training_runs || []);
     if (!tr.length) {
       host.innerHTML = `<div class="chart-empty">Awaiting bridge runs.<br>Target: think-token ratio <b style="color:#f2f2f2">≤ 0.70</b> vs A1 with accuracy non-inferior within −2 pp.<br><span class="dim">No fabricated preview bars — the chart fills from measured think-token counts.</span></div>`;
@@ -259,7 +280,7 @@
         <td>${esc(r.dataset)}</td>
         <td class="num">${esc(r.n)}</td>
         <td class="num">${esc(r.correct)}</td>
-        <td class="num" style="color:#f2f2f2;font-weight:700">${fmtPct(r.acc)}${r.compare ? `<div class="subtle" style="font-weight:400;color:var(--dim)">${r.compare.only_arm} gained · ${r.compare.only_base} lost<br>same preds ${r.compare.same_pred}/${r.compare.n}</div>` : ""}</td>
+        <td class="num" style="color:#f2f2f2;font-weight:700">${fmtPct(r.acc)}${r.compare ? `<div class="subtle" style="font-weight:400;color:var(--dim)">${r.compare.only_arm} gained · ${r.compare.only_base} lost<br>same preds ${r.compare.same_pred}/${r.compare.n}</div>` : ""}${r.think_tokens_mean != null ? `<div class="subtle" style="font-weight:400;color:var(--dim)">think μ ${Number(r.think_tokens_mean).toFixed(1)} · med ${Number(r.think_tokens_median).toFixed(1)}${r.forced_caps ? " · forced " + r.forced_caps : ""}</div>` : ""}</td>
         <td class="mono">${esc(cfg.join(" · ") || "—")}</td>
         <td class="num">${r.elapsed_s ? esc(r.elapsed_s) + " s" : "—"}</td>
         <td class="mono">${esc(r.file)}</td>
