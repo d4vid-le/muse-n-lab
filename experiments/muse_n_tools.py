@@ -359,16 +359,49 @@ def split_muse_channels(raw):
     return {"reasoning": "".join(reasoning).strip(), "content": "".join(content).strip(), "raw": raw}
 
 
-def generate_looped(model, tok, prompt_ids, band=None, passes=1, gate=None, max_total_tokens=256,
-                    think_cap=None, answer_reserve=64, stop_ids=STOP_IDS, use_cache=True, start_in_user=False):
-    """Greedy channel-aware generation for Muse arms (prompt_ids: [1, P]).
+def _pick_token(row, temp=0.0, top_p=1.0, top_k=0, rng=None):
+    """Pick the next token id from a 1-D logit row (greedy when temp<=0, else seeded sampling)."""
+    row = np.asarray(row, dtype=np.float32).astype(np.float64)
+    if temp is None or temp <= 0:
+        return int(row.argmax())
+    row = row / float(temp)
+    row = row - row.max()
+    p = np.exp(row)
+    p /= p.sum()
+    if top_k and top_k > 0 and top_k < p.size:
+        kth = np.partition(p, -int(top_k))[-int(top_k)]
+        p = np.where(p >= kth, p, 0.0)
+        p /= p.sum()
+    if top_p and top_p < 1.0:
+        order = np.argsort(-p)
+        prior = np.cumsum(p[order]) - p[order]
+        keep = np.zeros(p.size, dtype=bool)
+        keep[order[prior < top_p]] = True
+        p = p * keep
+        s = p.sum()
+        if s > 0:
+            p /= s
+        else:
+            p = np.zeros(p.size); p[int(row.argmax())] = 1.0
+    return int(rng.choice(p.size, p=p))
 
+
+def generate_looped(model, tok, prompt_ids, band=None, passes=1, gate=None, max_total_tokens=256,
+                    think_cap=None, answer_reserve=64, stop_ids=STOP_IDS, use_cache=True, start_in_user=False,
+                    temp=0.0, top_p=1.0, top_k=0, seed=None):
+    """Channel-aware generation for Muse arms (prompt_ids: [1, P]).
+
+    temp=0 (default) is greedy; temp>0 samples with top_k/top_p using a seeded numpy RNG.
     Stops at stop ids. If think_cap is set and the model has not switched to the user channel
     by then, a forced channel-switch header is fed and up to answer_reserve answer tokens are
     generated ("budget-forced" protocol, Looped-Qwen4 v2.2 style).
     Returns dict with raw text, parsed reasoning/content, token counts, forced flag.
     """
     t0 = time.time()
+    rng = np.random.default_rng(seed) if temp and temp > 0 else None
+
+    def pick_next(logits_t):
+        return _pick_token(np.array(logits_t[0, -1].astype(mx.float32)), temp, top_p, top_k, rng)
     caches = make_loop_caches(model, band, passes) if use_cache else None
     force_ids = tok.encode("<|eom|><|start|>assistant to=user<|message|>", add_special_tokens=False)
     logits = looped_forward_cached(model, prompt_ids, caches, band, passes, gate)
@@ -383,7 +416,7 @@ def generate_looped(model, tok, prompt_ids, band=None, passes=1, gate=None, max_
         if len(gen_ids) >= max_total_tokens:
             finish = "max_total"
             break
-        nxt = int(mx.argmax(logits[0, -1]).item())
+        nxt = pick_next(logits)
         if nxt in stop_ids:
             finish = "eos"
             break
@@ -405,7 +438,7 @@ def generate_looped(model, tok, prompt_ids, band=None, passes=1, gate=None, max_
             answer_start = len(gen_ids)
             # generate answer reserve tokens with a nested loop
             while len(gen_ids) - answer_start < answer_reserve:
-                n2 = int(mx.argmax(logits[0, -1]).item())
+                n2 = pick_next(logits)
                 if n2 in stop_ids:
                     finish = "eos"
                     break

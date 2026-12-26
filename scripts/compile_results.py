@@ -31,6 +31,8 @@ def arm_for_label(label: str) -> str:
         return "A2"
     if label.startswith("A5b"):
         return "A5b"
+    if label.startswith("A5c"):
+        return "A5c"
     if label.startswith("A4b"):
         return "A4b"
     m = re.match(r"^(A[3-7])", label)
@@ -56,6 +58,22 @@ def main():
             r = json.loads(f.read_text())
         except Exception:
             continue
+        # generative evals store per-item results under "items"; derive ok/preds for paired compare
+        if "label" in r and "items" in r and ("ok" not in r or "preds" not in r):
+            its = r.get("items") or []
+            if its and "ok" not in r:
+                r["ok"] = [bool(x.get("ok")) for x in its]
+            if its and "preds" not in r:
+                preds = []
+                for x in its:
+                    if "call" in x:
+                        v = json.dumps(x.get("call"), sort_keys=True)
+                    elif "plan" in x:
+                        v = json.dumps(x.get("plan"), sort_keys=True) if x.get("plan") is not None else ""
+                    else:
+                        v = x.get("content") or ""
+                    preds.append(v)
+                r["preds"] = preds
         if "label" in r and "ok" in r and "preds" in r:
             raw_by_label[r["label"]] = r
         if "label" not in r or "acc" not in r:

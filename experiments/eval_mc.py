@@ -109,7 +109,7 @@ def main():
 
     engram = None
     if args.engram:
-        from engram_muse import MuseEngram, engram_forward
+        from engram_muse import MuseEngram, engram_forward, engram_looped_forward
         cfg = json.load(open(os.path.join(args.engram, "engram_config.json")))
         engram = MuseEngram(cfg["hidden"], heads=cfg["heads"], rows=cfg["rows"], dim=cfg["dim"],
                             orders=tuple(cfg["orders"]), sites=tuple(cfg["sites"]), rank=cfg["rank"], pad_id=cfg["pad_id"],
@@ -132,7 +132,10 @@ def main():
     preds, oks = [], []
     for i, (it, p) in enumerate(zip(items, prompts)):
         ids = mx.array([tok.encode(p, add_special_tokens=False)], dtype=mx.int32)
-        if engram is not None:
+        if engram is not None and (gate is not None or args.passes > 1):
+            logits = engram_looped_forward(model, ids, engram, band=tuple(args.band) if args.band else (16, 32),
+                                           passes=args.passes, gate=gate)
+        elif engram is not None:
             logits = engram_forward(model, ids, engram)
         else:
             logits = looped_forward(model, ids, band=tuple(args.band) if args.band else None, passes=args.passes, gate=gate)
@@ -153,6 +156,7 @@ def main():
         "model": args.model, "dataset": args.dataset, "n": len(items), "seed": args.seed,
         "band": args.band, "passes": args.passes, "gate": args.gate,
         "correct": correct, "acc": correct / len(items), "elapsed_s": round(dt, 1),
+        "engram": args.engram,
         "preds": preds, "ok": oks, "subjects": [it["subject"] for it in items],
         "answers": [it["answer"] for it in items],
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),

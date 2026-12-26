@@ -29,3 +29,20 @@
 - Arm A4 (v0) remains fully reported (full-80 State Planner: 78/80, ratio 0.821 → HOLD).
   A4b is a follow-up iteration, not a replacement; it will be evaluated on the same planner
   pilot16 and MMLU-100 first, full-80 only if it beats v0.
+
+## Addendum 2026-12-25 — Implementation clarifications (no threshold changes)
+
+- **P1 3-sampling-seed protocol implemented:** `generate_looped` and the P1 eval scripts now accept
+  `--temp / --top-p / --top-k / --seed`. Proposed operationalisation for the pre-registered
+  "3 sampling seeds, avg@3" on generative tasks: model `generation_config.json` defaults
+  **temp 1.0, top_p 0.95, top_k 64**, seeds 0/1/2, using a seeded numpy RNG; all seeds reported.
+  Greedy runs remain labelled "greedy, 1 seed" and provisional. No threshold, endpoint or
+  decision rule changed.
+- **P1 suite reporting:** all three pre-registered suites (State Planner 80, BFCL-120,
+  HumanEvalFix-164) are reported per suite. No across-suite pooling rule was pre-specified;
+  pooled figures (e.g. planner+BFCL n=200) are informational only and will not be used to
+  declare P1 met. The conservative reading of "any primary task regresses > 2 pp" is retained.
+- **Arm A6 (loop × Engram 2×2):** implemented `engram_looped_forward` to combine the existing
+  bridge v0 gate (T=3, band 16–31) with Engram v2b at sites 0/11 (outside the loop band), plus
+  `eval_engram_loop_interaction.py` for the S2 2×2 NLL difference-in-differences. Existing arm
+  definition, no new threshold.

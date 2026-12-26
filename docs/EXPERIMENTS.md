@@ -242,17 +242,22 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
     80 items × 3 seeds, then BFCL-120 and HumanEvalFix-164.
 - **Full-80 results (2026-12-25; all 80 frozen items, greedy, effort=low, 1 seed; `evals/A{1,3,4}_planner_full80.json`):**
   - A1 vD: **79/80 (98.75%)**, think mean **177.7** / median 168.0, forced 1, 1212.8 s (wrong: sp_008 illegal op).
-  - A3 gate T=2: **77/80 (96.25%, −2.5 pp)**, think mean **147.4** / median 135.5, **ratio 0.830**, 0 forced,
-    1422.0 s. 52 items shorter, 28 longer. Accuracy outside the −2 pp non-inferiority margin.
-  - A4 gate T=3: **78/80 (97.5%, −1.25 pp)**, think mean **145.9** / median 145.0, **ratio 0.821**
-    (median ratio 0.863), 0 forced, 1779.0 s. 54 shorter, 1 equal, 25 longer. Accuracy inside the
-    −2 pp margin, but ratio misses the pre-registered **≤ 0.70** threshold.
+  - A3 gate T=2: **77/80 (96.25%, −2.5 pp; paired bootstrap 95% CI [−7.50, +2.50] pp)**, think
+    mean **147.4** / median 135.5, **ratio 0.830 (CI [0.754, 0.910])**, 0 forced, 1422.0 s.
+    52 items shorter, 28 longer.
+  - A4 gate T=3: **78/80 (97.5%, −1.25 pp; paired bootstrap 95% CI [−6.25, +2.50] pp)**, think
+    mean **145.9** / median 145.0, **ratio 0.821 (CI [0.749, 0.900]; median ratio 0.863)**, 0
+    forced, 1779.0 s. 54 shorter, 1 equal, 25 longer.
+  - Non-inferiority rule (pre-registered): paired accuracy 95% CI lower bound > −2.0 pp. A4's CI
+    lower bound is **−6.25 pp** → **fails non-inferiority** (the −1.25 pp point estimate alone is
+    inside the margin, but the rule is on the CI). A3 fails as well. Ratio CIs lie entirely above
+    the **≤ 0.70** threshold for both arms.
   - Paired: A3 vs A1 both 76, A1-only 3, A3-only 1. A4 vs A1 both 77, A1-only 2, A4-only 1 (A4
-    solves sp_008; misses sp_035 & sp_050).
-  - Read: the 16-item pilot was optimistic. Full suite shows a real but smaller effect (~18% fewer
-    think tokens for A4 at accuracy −1.25 pp) and does NOT meet the primary P1 threshold →
-    **HOLD / PARTIAL**, not promoted. Next: 3-seed replication, boundary mixers / better bridge
-    training (current v0 = InputGate only), BFCL-120 and HumanEvalFix-164.
+    solves sp_008; misses sp_035 & sp_050). Bootstrap: 10,000 paired item resamples, seed 0.
+  - Read: the 16-item pilot was optimistic. Full suite shows a smaller effect (~18% fewer think
+    tokens for A4) and misses both P1 conditions (ratio ≤ 0.70; non-inferiority CI lower > −2 pp)
+    → **HOLD / PARTIAL**, not promoted. Next: fresh-seed replication (3 sampling seeds per
+    pre-registration, not yet implemented), bridge tuning, full BFCL-120 and HumanEvalFix-164.
 - **BFCL-lite pilot (first 20 of 120, greedy, effort=low, think cap 256, answer reserve 96, 1 seed; `evals/A{1,4}_bfcl_pilot20.json`):**
   - A1 vD: **20/20 (100%)**, think mean **72.8** / median 72.0, gen mean 111.9, 0 forced, 170.5 s
     (all 20 as JSON `{"name","arguments"}` in the user content channel).
@@ -264,6 +269,18 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
     both arms were re-run. Raw first-pass log kept at `logs/bfcl_pilot_runner.log`.
   - Read: pilot only (20 items, greedy, 1 seed) but a strong P1 efficiency signal on tool
     calling: same 100% accuracy with ~72% fewer reasoning-channel tokens.
+- **BFCL-lite full-120 results (2026-12-25; all 120 frozen items, greedy, effort=low, think cap 256, answer reserve 96, 1 seed; `evals/A{1,4}_bfcl_full120.json`):**
+  - A1 vD: **120/120 (100%)**, think mean **73.7** / median 71.0, gen mean 114.7, 0 forced, 987.1 s.
+  - A4 gate T=3: **120/120 (100%)**, think mean **23.5** / median 22.0, **ratio 0.318** (paired
+    bootstrap 95% CI **[0.299, 0.341]**; median ratio 0.310), gen mean 68.9, 0 forced, 921.7 s.
+    119/120 items shorter, 1 longer (`bfcl_084`, 71→80). 76/120 answered in user-content JSON,
+    **44/120 via Muse native tool-call channels** (`to=<tool><|message|>{args}`); all verified.
+  - Paired: both 120/120 (0 flips; accuracy diff **0.00 pp**, CI [0.00, 0.00]) → **passes both
+    pre-registered P1 conditions on this suite** (ratio ≤ 0.70 and non-inferiority CI lower > −2.0 pp).
+  - Caveats: greedy 1 seed (3 sampling seeds per pre-registration not yet run; sampling support
+    temp 1.0 / top_p 0.95 / top_k 64 added 2026-12-25); informational pooled planner+BFCL
+    (n=200) ratio 0.628, accuracy 99.5% vs 99.0% — no across-suite pooling rule was pre-specified,
+    so not used for a P1 verdict. State Planner full-80 still HOLD (finite n=80, 1–2 item flips).
 - **HumanEvalFix pilot (first 8 of 164 Python rows, greedy, effort=low, think cap 320,
   answer reserve 256, 1 seed; `evals/A{1,4}_hefix_pilot8.json`):**
   - A1 vD: **8/8 (100%)**, think mean **72.1** / median 66.5, gen mean 229.6, 0 forced, 137.2 s.

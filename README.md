@@ -64,11 +64,12 @@ layout plus `models/`, raw stdout logs and build screenshots.
   HumanEvalPack Python (164 rows, hash `8c10bb7e…`) frozen; BFCL-lite-120 built; HumanEvalFix
   harness self-tested (canonical 164/164, buggy 0/164).
 - **P1 State Planner full-80 (greedy, 1 seed) — HOLD:** A1 vD **79/80 (98.75%)**, think mean
-  177.7; A3 gate T=2 **77/80 (96.25%, −2.5 pp)** mean 147.4 (ratio 0.830); A4 gate T=3
-  **78/80 (97.5%, −1.25 pp)** mean 145.9 (**ratio 0.821** — misses the ≤0.70 target). The
-  pilot-16 result was optimistic; full suite shows ~18% fewer think tokens for A4 at accuracy
-  within the −2 pp margin, so P1 is not met. **HOLD / PARTIAL**; 3-seed replication, bridge
-  tuning, BFCL-lite-120 and HumanEvalFix-164 still pending.
+  177.7; A3 gate T=2 **77/80 (96.25%, −2.5 pp; CI [−7.50, +2.50] pp)** mean 147.4 (ratio 0.830,
+  CI [0.754, 0.910]); A4 gate T=3 **78/80 (97.5%, −1.25 pp; CI [−6.25, +2.50] pp)** mean 145.9
+  (**ratio 0.821, CI [0.749, 0.900]** — misses the ≤0.70 target and the accuracy CI lower bound
+  fails non-inferiority > −2.0 pp). The pilot-16 result was optimistic; full suite shows ~18%
+  fewer think tokens for A4, so P1 is not met. **HOLD / PARTIAL**; 3-seed replication, bridge
+  tuning, full BFCL-lite-120 and HumanEvalFix-164 still pending.
 - **Bridge v1 (InputGate + boundary mixers, A4b) — REJECTED:** same held-out NLL (−36.5%/−36.6%)
   and MMLU 85/100, but on the planner it writes the JSON plan in the reasoning channel and
   ends without a user-channel answer (0/16). v0 stays the HOLD incumbent; BFCL-lite-120 pilot
@@ -78,6 +79,14 @@ layout plus `models/`, raw stdout logs and build screenshots.
   gen mean 64.2 vs 111.9. 8/20 A4 answers used Muse's native tool-call channel
   (`to=<tool><|message|>{args}`), all verified; harness extended to parse it (first pass
   mis-scored A4 12/20). Full 120 items + 3 seeds pending.
+- **BFCL-lite full-120 — passes both P1 conditions on the full suite (greedy, 1 seed):**
+  A1 vD **120/120**, think mean **73.7**; A4 gate T=3 **120/120**, think mean **23.5** —
+  **ratio 0.318 (95% CI 0.299–0.341)**, gen mean 68.9 vs 114.7, 0 forced; 44/120 answers in
+  Muse's native tool-call channel (all verified). Accuracy diff 0.00 pp (CI [0.00, 0.00]).
+  119/120 items shorter. Lab log has the nullable nuance: State Planner full-80 still HOLD
+  (ratio 0.821, non-inferiority CI lower −6.25 pp); 3 sampling seeds and HumanEvalFix full-164
+  pending. Informational pooled planner+BFCL (n=200): ratio 0.628, acc 99.5% vs 99.0% (no
+  pre-specified pooling rule).
 - **HumanEvalFix pilot8 — encouraging (pilot, 1 seed):** A1 vD **8/8**, think mean **72.1**;
   A4 gate T=3 **8/8**, think mean **40.2** — **ratio 0.558 (−44%)**, gen mean 197.8 vs 229.6.
   Extraction bug fixed (was dropping import lines; canonical extraction self-test 164/164) and

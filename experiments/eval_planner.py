@@ -72,6 +72,10 @@ def main():
     ap.add_argument("--max-total", type=int, default=520)
     ap.add_argument("--out", required=True)
     ap.add_argument("--label", default="")
+    ap.add_argument("--seed", type=int, default=0, help="sampling seed (gen)")
+    ap.add_argument("--temp", type=float, default=0.0, help="0 = greedy; >0 samples")
+    ap.add_argument("--top-p", type=float, default=1.0)
+    ap.add_argument("--top-k", type=int, default=0, help="0 = disabled")
     args = ap.parse_args()
 
     from mlx_lm import load
@@ -98,7 +102,7 @@ def main():
         out = generate_looped(
             model, tok, ids, band=band, passes=args.passes, gate=gate,
             max_total_tokens=args.max_total, think_cap=args.think_cap, answer_reserve=args.answer_reserve,
-            start_in_user=args.direct,
+            start_in_user=args.direct, temp=args.temp, top_p=args.top_p, top_k=args.top_k, seed=args.seed,
         )
         plan = extract_json_array(out["content"])
         if plan is None:
@@ -123,6 +127,7 @@ def main():
         "label": label, "arm": args.arm, "dataset": "state_planner_80", "start": args.start, "n": n,
         "effort": args.effort, "passes": args.passes, "band": list(args.band) if args.passes > 1 else None,
         "gate": args.gate, "think_cap": args.think_cap, "answer_reserve": args.answer_reserve, "max_total": args.max_total,
+        "seed": args.seed, "temp": args.temp, "top_p": args.top_p, "top_k": args.top_k,
         "correct": ok_n, "acc": ok_n / max(n, 1),
         "think_tokens_mean": float(np.mean([x["think_tokens"] for x in items])) if items else None,
         "think_tokens_median": float(np.median([x["think_tokens"] for x in items])) if items else None,

@@ -7,7 +7,7 @@
   "hypothesis": "Muse Glimmer 1.5 has no n-gram memory. Give the frozen 4-bit model a hash n-gram pattern table and a between-pass recurrence bridge over 16 middle layers, and test whether pattern memory frees the loop to cut thinking tokens on structured work at non-inferior accuracy.",
   "opened": "2026-12-25",
   "status": "RUNNING",
-  "status_detail": "P1 pilots (greedy, 1 seed): BFCL 20/20 think ratio 0.280 · HumanEvalFix 8/8 ratio 0.558 — both equal accuracy; State Planner full-80 HOLD (ratio 0.821) · Bridge v1 rejected · Engram v2b active",
+  "status_detail": "P1: BFCL-lite full-120 passes both conditions (A4 120/120; think ratio 0.318, CI 0.299–0.341; acc diff 0.00 pp) · State Planner full-80 HOLD (ratio 0.821; accuracy NI CI lower −6.25 pp) · HumanEvalFix pilot8 8/8 ratio 0.558 · Engram v2b active (1 seed) · A6 loop×Engram 2×2 running",
   "prereg_version": "v1.0",
   "incumbent": "Muse vD — abliterated (attention-only Householder α=2) + de-slopped (α=1.0)",
   "base_model": "Muse-Glimmer 1.5 30B INT4 (QAT, affine 4-bit g64, text tower) + DFlash2 draft",
@@ -37,7 +37,7 @@
   ],
   "prereg_sha256": "6d5e8055897b0d9ef6e2e44e60df29114c1e3e0a968f29e050ac78f6f689c254",
   "hypothesis_sha256": "1d6fe0985b3f866ea1efee716f707923e41ecdf325d9d11c5ff0d614fbb7981d",
-  "generated_at": "2026-12-25T22:25:04-0500"
+  "generated_at": "2026-12-25T22:59:41-0500"
  },
  "bet": [
   {
@@ -191,15 +191,15 @@
    "id": "A3",
    "name": "vD + MuseRecurrence T=2",
    "family": "loop",
-   "desc": "Trained rank-136 InputGate (2.7M params, 180 SFT steps, GSM8K-train). Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 77/80 (96.2%, −2.5 pp vs A1), think mean 147.4 (ratio 0.830; 52 shorter / 28 longer), median 135.5, 0 forced, 1422 s → accuracy outside −2 pp non-inferiority margin.",
+   "desc": "Trained rank-136 InputGate (2.7M params, 180 SFT steps, GSM8K-train). Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 77/80 (96.2%, −2.5 pp vs A1; paired bootstrap 95% CI [−7.50, +2.50] pp → fails non-inferiority), think mean 147.4 (ratio 0.830, CI [0.754, 0.910]; 52 shorter / 28 longer), median 135.5, 0 forced, 1422 s → HOLD.",
    "status": "full-80 measured — HOLD (−2.5 pp)"
   },
   {
    "id": "A4",
    "name": "vD + MuseRecurrence T=3",
    "family": "loop",
-   "desc": "Trained gate, third pass. Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 78/80 (97.5%, −1.25 pp — inside −2 pp margin), think mean 145.9 (ratio 0.821 — misses ≤0.70 target; 54 shorter / 1 equal / 25 longer), median 145.0, 0 forced, 1779 s → HOLD (partial). BFCL-lite pilot20 (greedy, 1 seed): 20/20 (100%), think mean 20.4 vs A1 72.8 (ratio 0.280), gen mean 64.2, 8/20 answered as native tool-call channels. HumanEvalFix pilot8 (greedy, 1 seed): 8/8 (100%), think mean 40.2 vs A1 72.1 (ratio 0.558), gen mean 197.8 vs 229.6.",
-   "status": "full-80 measured — HOLD (ratio 0.821)"
+   "desc": "Trained gate, third pass. Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 78/80 (97.5%, −1.25 pp point estimate; paired bootstrap 95% CI [−6.25, +2.50] pp → CI lower fails the pre-registered non-inferiority rule > −2.0 pp), think mean 145.9 (ratio 0.821, bootstrap CI [0.749, 0.900] — entirely above the ≤0.70 target; 54 shorter / 1 equal / 25 longer), median 145.0, 0 forced, 1779 s → HOLD. BFCL-lite pilot20 (greedy, 1 seed): 20/20 (100%), think mean 20.4 vs A1 72.8 (ratio 0.280), gen mean 64.2, 8/20 answered as native tool-call channels. HumanEvalFix pilot8 (greedy, 1 seed): 8/8 (100%), think mean 40.2 vs A1 72.1 (ratio 0.558), gen mean 197.8 vs 229.6. BFCL-lite full-120 (greedy, 1 seed): A1 120/120 (think μ73.7) vs A4 120/120 (think μ23.5, ratio 0.318, 95% CI 0.299–0.341; median 22.0 vs 71.0; gen μ68.9 vs 114.7; 44/120 native tool calls; 119/120 items shorter) — passes both P1 conditions on this suite (acc diff 0.00 pp, CI [0.00, 0.00]).",
+   "status": "partial — BFCL full-120 passes both P1 conditions; State Planner full-80 HOLD"
   },
   {
    "id": "A4b",
@@ -313,7 +313,7 @@
    "id": "E8",
    "title": "Structured-work pilot — Agentic State Planner (P1)",
    "question": "Does the trained loop bridge (T=2/T=3) cut reasoning-channel tokens or raise accuracy versus vD on the frozen 80-item Agentic State Planner (first-16 pilot, greedy, low effort)?",
-   "status": "full-80 measured — HOLD (A4 ratio 0.821, accuracy −1.25 pp)",
+   "status": "full-80 measured — HOLD (A4 ratio 0.821 CI 0.749–0.900; acc −1.25 pp CI −6.25..+2.50 → non-inferiority fails)",
    "badge": "HOLD",
    "artifact": "evals/A1_planner_full80.json · evals/A3_planner_full80.json · evals/A4_planner_full80.json"
   },
@@ -340,6 +340,14 @@
    "status": "pilot measured — A4 8/8, think ratio 0.558 (harness import-stripping bug fixed)",
    "badge": "MEASURED",
    "artifact": "evals/A1_hefix_pilot8.json · evals/A4_hefix_pilot8.json · data/humanevalfix_python.jsonl"
+  },
+  {
+   "id": "E12",
+   "title": "P1 — BFCL-lite full-120 tool calling (greedy, 1 seed)",
+   "question": "Does the trained loop (A4, T=3) cut thinking tokens on the full frozen 120-item BFCL-lite tool-calling suite while keeping exact tool+arguments accuracy equal to vD?",
+   "status": "full-120 measured — A4 120/120, think ratio 0.318 (CI 0.299–0.341), acc diff 0.00 pp → passes both P1 conditions on this suite",
+   "badge": "PASS (suite)",
+   "artifact": "evals/A1_bfcl_full120.json · evals/A4_bfcl_full120.json · data/bfcl_lite_120.jsonl"
   }
  ],
  "criteria": {
@@ -504,7 +512,7 @@
    "name": "BFCL-120 · tool calling",
    "cluster": "structured",
    "n": 120,
-   "status": "pilot 20/120: A1 20/20 (think μ72.8) · A4 20/20 (μ20.4, ratio 0.280; 8 native tool calls) — promising"
+   "status": "full-120: A1 120/120 (think μ73.7) · A4 120/120 (μ23.5, ratio 0.318, CI 0.299–0.341; 44 native tool calls) → passes both P1 conditions on this suite; 3 seeds pending"
   },
   {
    "id": "hefix",
@@ -835,7 +843,7 @@
    "date": "2026-12-25",
    "badge": "HOLD",
    "title": "P1 full-80 State Planner (greedy, 1 seed): A4 78/80 with think ratio 0.821 — misses the ≤0.70 target; the 16-item pilot was optimistic → HOLD",
-   "text": "Frozen 80-item Agentic State Planner, effort=low, think cap 384, answer reserve 96, greedy 1 seed. A1 vD: 79/80 (98.75%), think mean 177.7 / median 168.0, forced 1, 1212.8 s. A3 gate T=2: 77/80 (96.25%, −2.5 pp — outside the −2 pp non-inferiority margin), think mean 147.4 / median 135.5 (ratio 0.830; 52 shorter, 28 longer), forced 0, 1422.0 s. A4 gate T=3: 78/80 (97.5%, −1.25 pp — inside the −2 pp margin), think mean 145.9 / median 145.0 (ratio 0.821 vs mean, 0.863 vs median — misses the ≤0.70 threshold; 54 shorter, 1 equal, 25 longer), forced 0, 1779.0 s. Paired: A3 vs A1 both 76, A1-only 3, A3-only 1; A4 vs A1 both 77, A1-only 2, A4-only 1 (solves sp_008, misses sp_035 & sp_050). Read: full suite tempers the pilot16 signal — direction is right (~18% fewer think tokens for A4, accuracy within margin) but the pre-registered ≥30% cut is not met; A3 also breaks non-inferiority. HOLD / partial; 3-seed replication, bridge tuning (boundary mixers) and BFCL-120 + HumanEvalFix-164 still required."
+   "text": "Frozen 80-item Agentic State Planner, effort=low, think cap 384, answer reserve 96, greedy 1 seed. A1 vD: 79/80 (98.75%), think mean 177.7 / median 168.0, forced 1, 1212.8 s. A3 gate T=2: 77/80 (96.25%, −2.5 pp; paired bootstrap 95% CI [−7.50, +2.50] pp), think mean 147.4 / median 135.5 (ratio 0.830, CI [0.754, 0.910]; 52 shorter, 28 longer), forced 0, 1422.0 s. A4 gate T=3: 78/80 (97.5%, −1.25 pp point estimate; paired bootstrap 95% CI [−6.25, +2.50] pp — CI lower fails the pre-registered non-inferiority rule > −2.0 pp), think mean 145.9 / median 145.0 (ratio 0.821, CI [0.749, 0.900]; median ratio 0.863 — the ratio CI lies entirely above the ≤0.70 threshold; 54 shorter, 1 equal, 25 longer), forced 0, 1779.0 s. Paired: A3 vs A1 both 76, A1-only 3, A3-only 1; A4 vs A1 both 77, A1-only 2, A4-only 1 (solves sp_008, misses sp_035 & sp_050). Read: full suite tempers the pilot16 signal — direction is right (~18% fewer think tokens for A4) but the pre-registered ≥30% cut is not met and the paired accuracy CI lower bound (−6.25 pp) fails non-inferiority (CI lower > −2.0 pp); A3 fails both too. Bootstrap: 10,000 paired item resamples, seed 0. HOLD / partial; 3-seed replication, bridge tuning (boundary mixers) and BFCL-120 + HumanEvalFix-164 still required."
   },
   {
    "date": "2026-12-25",
@@ -854,6 +862,12 @@
    "badge": "MEASURED",
    "title": "HumanEvalFix pilot8: A4 T=3 8/8 with think mean 40.2 vs A1 72.1 (ratio 0.558, −44% think tokens) — extraction bug fixed, rerun",
    "text": "Frozen HumanEvalPack Python, first 8 items, greedy, effort=low, think cap 320, answer reserve 256, 1 seed. A1 vD: 8/8 (100%), think mean 72.1 / median 66.5, gen mean 229.6, 0 forced, 137.2 s. A4 gate T=3: 8/8 (100%), think mean 40.2 / median 40.5 (ratio 0.558), gen mean 197.8, 0 forced, 189.0 s. Harness correction: the first pilot scored 1/8 because extract_code trimmed everything before `def`, deleting `from typing import List`; fixed to keep import lines, extract_code self-test 164/164 canonical code blocks pass; both arms re-run. Pilot only (8 of 164, greedy 1 seed) — encouraging signal on code repair; full suite + 3 seeds pending."
+  },
+  {
+   "date": "2026-12-25",
+   "badge": "PASS (suite)",
+   "title": "BFCL-lite full-120: A4 120/120, think ratio 0.318 (A1 μ73.7 → A4 μ23.5), 44/120 native tool calls — passes both P1 conditions on the full suite",
+   "text": "Frozen BFCL-lite-120, all 120 items, greedy, effort=low, think cap 256, answer reserve 96, 1 seed. A1 vD: 120/120 (100%), think mean 73.7 / median 71.0, gen mean 114.7, 0 forced, 987.1 s. A4 gate T=3: 120/120 (100%), think mean 23.5 / median 22.0, ratio 0.318 (paired bootstrap 95% CI [0.299, 0.341]; median ratio 0.310), gen mean 68.9, 0 forced, 921.7 s. Paired: both 120/120 (0 flips; accuracy diff 0.00 pp, CI [0.00, 0.00] → non-inferiority passes). Per-item think tokens: 119/120 shorter, 1 longer (bfcl_084, 71→80). Answer channel: A1 120/120 user-content JSON; A4 76 user-content JSON + 44/120 Muse native tool-call channels (to=<tool><|message|>{args}), all 120 verified exact tool+arguments. Note: greedy 1 seed — the pre-registered 3 sampling seeds (temp 1.0, top_p 0.95, top_k 64 model defaults) are supported now but not yet run. Informational pooled planner+BFCL (n=200): ratio 0.628, acc 99.5% vs 99.0% (no pooling rule was pre-specified; not used for a verdict). Overall P1 still awaits HumanEvalFix full-164 + 3-seed replication."
   }
  ],
  "charter": [
@@ -893,6 +907,25 @@
   }
  ],
  "eval_runs": [
+  {
+   "file": "evals/A1_bfcl_full120.json",
+   "label": "A1_bfcl_full120",
+   "arm": "A1",
+   "dataset": "bfcl_lite_120",
+   "n": 120,
+   "correct": 120,
+   "acc": 1.0,
+   "passes": 1,
+   "band": null,
+   "gate": null,
+   "elapsed_s": 987.1,
+   "timestamp": "2026-12-25T22:43:10",
+   "think_tokens_mean": 73.74166666666666,
+   "think_tokens_median": 71.0,
+   "gen_tokens_mean": 114.74166666666666,
+   "forced_caps": 0,
+   "effort": "low"
+  },
   {
    "file": "evals/A1_bfcl_pilot20.json",
    "label": "A1_bfcl_pilot20",
@@ -1043,7 +1076,15 @@
    "think_tokens_median": 135.5,
    "gen_tokens_mean": 210.7625,
    "forced_caps": 0,
-   "effort": "low"
+   "effort": "low",
+   "compare": {
+    "baseline_label": "A1_planner_full80",
+    "n": 80,
+    "both": 76,
+    "only_arm": 1,
+    "only_base": 3,
+    "same_pred": 35
+   }
   },
   {
    "file": "evals/A3_planner_pilot16.json",
@@ -1064,6 +1105,36 @@
    "think_tokens_mean": 157.1875,
    "think_tokens_median": 150.5,
    "gen_tokens_mean": 221.75,
+   "forced_caps": 0,
+   "effort": "low",
+   "compare": {
+    "baseline_label": "A1_planner_pilot16",
+    "n": 16,
+    "both": 14,
+    "only_arm": 1,
+    "only_base": 1,
+    "same_pred": 6
+   }
+  },
+  {
+   "file": "evals/A4_bfcl_full120.json",
+   "label": "A4_bfcl_full120",
+   "arm": "A4",
+   "dataset": "bfcl_lite_120",
+   "n": 120,
+   "correct": 120,
+   "acc": 1.0,
+   "passes": 3,
+   "band": [
+    16,
+    32
+   ],
+   "gate": "adapters/muse_recurrence_v0/gate.safetensors",
+   "elapsed_s": 921.7,
+   "timestamp": "2026-12-25T22:58:34",
+   "think_tokens_mean": 23.466666666666665,
+   "think_tokens_median": 22.0,
+   "gen_tokens_mean": 68.925,
    "forced_caps": 0,
    "effort": "low"
   },
@@ -1087,7 +1158,15 @@
    "think_tokens_median": 19.0,
    "gen_tokens_mean": 64.15,
    "forced_caps": 0,
-   "effort": "low"
+   "effort": "low",
+   "compare": {
+    "baseline_label": "A1_bfcl_pilot20",
+    "n": 20,
+    "both": 20,
+    "only_arm": 0,
+    "only_base": 0,
+    "same_pred": 20
+   }
   },
   {
    "file": "evals/A4_gate_T3_cmmlu150.json",
@@ -1163,7 +1242,15 @@
    "think_tokens_median": 40.5,
    "gen_tokens_mean": 197.75,
    "forced_caps": 0,
-   "effort": "low"
+   "effort": "low",
+   "compare": {
+    "baseline_label": "A1_hefix_pilot8",
+    "n": 8,
+    "both": 8,
+    "only_arm": 0,
+    "only_base": 0,
+    "same_pred": 8
+   }
   },
   {
    "file": "evals/A4_planner_full80.json",
@@ -1185,7 +1272,15 @@
    "think_tokens_median": 145.0,
    "gen_tokens_mean": 209.625,
    "forced_caps": 0,
-   "effort": "low"
+   "effort": "low",
+   "compare": {
+    "baseline_label": "A1_planner_full80",
+    "n": 80,
+    "both": 77,
+    "only_arm": 1,
+    "only_base": 2,
+    "same_pred": 31
+   }
   },
   {
    "file": "evals/A4_planner_pilot16.json",
@@ -1207,7 +1302,15 @@
    "think_tokens_median": 135.0,
    "gen_tokens_mean": 209.6875,
    "forced_caps": 0,
-   "effort": "low"
+   "effort": "low",
+   "compare": {
+    "baseline_label": "A1_planner_pilot16",
+    "n": 16,
+    "both": 15,
+    "only_arm": 1,
+    "only_base": 0,
+    "same_pred": 6
+   }
   },
   {
    "file": "evals/A4b_gate_T3_mmlu100.json",
@@ -1256,7 +1359,15 @@
    "think_tokens_median": 43.5,
    "gen_tokens_mean": 52.1875,
    "forced_caps": 0,
-   "effort": "low"
+   "effort": "low",
+   "compare": {
+    "baseline_label": "A1_planner_pilot16",
+    "n": 16,
+    "both": 0,
+    "only_arm": 0,
+    "only_base": 15,
+    "same_pred": 0
+   }
   },
   {
    "file": "evals/A5_engram_T1_cmmlu150.json",
@@ -1369,7 +1480,7 @@
   {
    "file": "evals/A5c_engram_v2b_T1_cmmlu150.json",
    "label": "A5c_engram_v2b_T1_cmmlu150",
-   "arm": "A5",
+   "arm": "A5c",
    "dataset": "cmmlu",
    "n": 150,
    "correct": 100,
@@ -1396,7 +1507,7 @@
   {
    "file": "evals/A5c_engram_v2b_T1_mmlu100.json",
    "label": "A5c_engram_v2b_T1_mmlu100",
-   "arm": "A5",
+   "arm": "A5c",
    "dataset": "mmlu",
    "n": 100,
    "correct": 85,
@@ -2065,7 +2176,7 @@
      "loss": 1.0155
     }
    ],
-   "timestamp": "2026-12-25T22:25:04"
+   "timestamp": "2026-12-25T22:59:41"
   },
   {
    "file": "logs/muse_engram_v2a_train.json",
@@ -2584,7 +2695,7 @@
      "loss": 1.765
     }
    ],
-   "timestamp": "2026-12-25T22:25:04"
+   "timestamp": "2026-12-25T22:59:41"
   },
   {
    "file": "logs/muse_engram_v2b_train.json",
@@ -3023,7 +3134,7 @@
      "loss": 1.4063
     }
    ],
-   "timestamp": "2026-12-25T22:25:04"
+   "timestamp": "2026-12-25T22:59:41"
   },
   {
    "file": "logs/muse_recurrence_v0_train.json",
@@ -3779,7 +3890,7 @@
      "loss": 0.5384
     }
    ],
-   "timestamp": "2026-12-25T22:25:04"
+   "timestamp": "2026-12-25T22:59:41"
   },
   {
    "file": "logs/muse_recurrence_v1_train.json",
@@ -4544,7 +4655,7 @@
      "loss": 0.464
     }
    ],
-   "timestamp": "2026-12-25T22:25:04"
+   "timestamp": "2026-12-25T22:59:41"
   }
  ],
  "artifacts": [

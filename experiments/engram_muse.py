@@ -98,3 +98,54 @@ def engram_forward(model, ids, engram, return_hidden=False):
     if return_hidden:
         return logits, out
     return logits
+
+
+def engram_looped_forward(model, ids, engram, band=(16, 32), passes=1, gate=None):
+    """Engram + frozen-weight loop combined (arm A6).
+
+    Engram read sites are applied wherever they fall: pre-band sites once on the entry,
+    sites inside the band on every pass (before that layer), post-band sites once on exit.
+    The loop gate/mixers act exactly as in `muse_n_tools.looped_forward` (no KV cache; full-seq path).
+    """
+    from muse_n_tools import logits_from_hidden
+    m = model.model
+    n = len(m.layers)
+    a, b = (band if (band is not None and passes > 1) else (0, 0))
+    h = m.embed_tokens(ids)
+    h = mx.fast.rms_norm(h, None, m.embed_eps)
+    cache = [None] * n
+    masks = m._masks(h, cache)
+    e = engram.lookup(ids) if engram is not None else None
+    sites = set(engram.sites) if engram is not None else set()
+
+    if a == 0 and b == 0:
+        for i in range(n):
+            if i in sites:
+                h = engram.apply(i, h, e)
+            h = m.layers[i](h, masks[i], cache[i])
+    else:
+        for i in range(0, a):
+            if i in sites:
+                h = engram.apply(i, h, e)
+            h = m.layers[i](h, masks[i], cache[i])
+        h_in = h
+        state = None
+        for p in range(passes):
+            prev_ref = state
+            x = h_in if (p == 0 or gate is None) else gate(h_in, state)
+            hs = x
+            for i in range(a, b):
+                if i in sites:
+                    hs = engram.apply(i, hs, e)
+                if p > 0 and gate is not None and hasattr(gate, "apply_mix"):
+                    hs = gate.apply_mix(i, hs, prev_ref)
+                hs = m.layers[i](hs, masks[i], cache[i])
+            state = hs
+        h = state
+        for i in range(b, n):
+            if i in sites:
+                h = engram.apply(i, h, e)
+            h = m.layers[i](h, masks[i], cache[i])
+
+    out = m.norm(h)
+    return logits_from_hidden(model, out)

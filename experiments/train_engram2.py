@@ -112,6 +112,8 @@ def main():
     ap.add_argument("--general-eval-chunks", type=int, default=8)
     ap.add_argument("--save-every", type=int, default=30)
     ap.add_argument("--tag", default="muse_engram_v2a")
+    ap.add_argument("--seed", type=int, default=None,
+                    help="optional replication seed (data shuffle + init + hash coefficients); omit for the original v2b recipe")
     args = ap.parse_args()
 
     from mlx_lm import load
@@ -124,7 +126,7 @@ def main():
 
     rows = [json.loads(l) for l in open(DATA_GSM8K) if l.strip()]
     exs = [e for r in rows if (e := encode_example(tok, r)) is not None]
-    random.Random(0).shuffle(exs)
+    random.Random(0 if args.seed is None else args.seed).shuffle(exs)
     train_ex = exs[: args.train_size]
     eval_ex = exs[-200:]
 
@@ -132,8 +134,10 @@ def main():
     gen_eval = load_general_chunks(tok, WIKI_TEST, args.chunk_len, args.general_eval_chunks, skip_tokens=5000)
     print(f"[data] gsm8k train {len(train_ex)} · eval pool {len(eval_ex)} · general chunks {len(gen_chunks)} · general eval chunks {len(gen_eval)}", flush=True)
 
+    if args.seed is not None:
+        mx.random.seed(args.seed + 101)
     engram = MuseEngram(hidden, heads=args.heads, rows=args.rows, dim=args.dim, sites=tuple(args.sites),
-                        rank=args.rank, gate_cap=args.gate_cap)
+                        rank=args.rank, gate_cap=args.gate_cap, seed=7 if args.seed is None else args.seed)
     mx.eval(engram.parameters())
     n_params = sum(v.size for _, v in tree_flatten(engram.parameters()))
     print(f"[engram] params {n_params/1e6:.2f}M · heads {args.heads} · rows {args.rows} · dim {args.dim} · sites {args.sites} · rank {args.rank} · cap {args.gate_cap} · lr {args.lr}", flush=True)
@@ -187,6 +191,7 @@ def main():
                    "orders": engram.orders, "coefs": engram.coefs, "salts": engram.salts, "sites": list(args.sites),
                    "rank": args.rank, "gate_cap": args.gate_cap, "steps": step, "lr": args.lr,
                    "general_frac": args.general_frac, "pad_id": engram.pad_id,
+                   "seed": args.seed,
                    "source_model": str(MODEL_VD), "data": "data/gsm8k_train.jsonl + data/wikitext2_train.txt",
                    "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S")}
             json.dump(cfg, open(out_dir / "engram_config.json", "w"), indent=1)
