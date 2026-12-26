@@ -37,7 +37,7 @@
   ],
   "prereg_sha256": "6d5e8055897b0d9ef6e2e44e60df29114c1e3e0a968f29e050ac78f6f689c254",
   "hypothesis_sha256": "1d6fe0985b3f866ea1efee716f707923e41ecdf325d9d11c5ff0d614fbb7981d",
-  "generated_at": "2026-12-25T20:21:37-0500"
+  "generated_at": "2026-12-25T21:05:03-0500"
  },
  "bet": [
   {
@@ -1816,7 +1816,7 @@
      "loss": 1.0155
     }
    ],
-   "timestamp": "2026-12-25T20:21:37"
+   "timestamp": "2026-12-25T21:05:03"
   },
   {
    "file": "logs/muse_engram_v2a_train.json",
@@ -2335,7 +2335,7 @@
      "loss": 1.765
     }
    ],
-   "timestamp": "2026-12-25T20:21:37"
+   "timestamp": "2026-12-25T21:05:03"
   },
   {
    "file": "logs/muse_engram_v2b_train.json",
@@ -2774,7 +2774,7 @@
      "loss": 1.4063
     }
    ],
-   "timestamp": "2026-12-25T20:21:37"
+   "timestamp": "2026-12-25T21:05:03"
   },
   {
    "file": "logs/muse_recurrence_v0_train.json",
@@ -3530,7 +3530,7 @@
      "loss": 0.5384
     }
    ],
-   "timestamp": "2026-12-25T20:21:37"
+   "timestamp": "2026-12-25T21:05:03"
   }
  ],
  "artifacts": [

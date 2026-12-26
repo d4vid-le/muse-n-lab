@@ -35,7 +35,8 @@
     const gen = (m.generated_at || "").replace("T", " ").slice(0, 19);
     $("#generated-at").textContent = "compiled " + gen;
     $("#footer-generated").textContent = "compiled " + gen;
-    $("#hero-updated").textContent = "updated " + (gen || m.opened);
+    const hu = $("#hero-updated");
+    if (hu) hu.textContent = "updated " + (gen || m.opened);
     $("#hero-stats").innerHTML = m.hero_stats.map((s) => `
       <div class="hstat"><div class="hl">${esc(s.label)}</div><div class="hv">${esc(s.value)}</div><div class="hs">${esc(s.sub)}</div></div>`).join("");
     $("#system-desc").textContent = m.hypothesis;

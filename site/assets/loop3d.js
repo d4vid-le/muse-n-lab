@@ -26,9 +26,9 @@
   const params = new URLSearchParams(location.search);
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const state = {
-    T: [1, 2, 3].includes(Number(params.get("l3d"))) ? Number(params.get("l3d")) : 1,
+    T: [1, 2, 3].includes(Number(params.get("l3d"))) ? Number(params.get("l3d")) : 3,
     playing: params.get("play") === "0" ? false : !reduceMotion,
-    progress: params.get("p") != null ? Number(params.get("p")) || 0 : 0,
+    progress: params.get("p") != null ? Number(params.get("p")) || 0 : 2.6,
     route: null,
     trail: [],
     dirty: true,
@@ -413,11 +413,13 @@
 
   const initialT = state.T;
   const initialP = state.progress;
-  const hasP = params.get("p") != null;
   state.route = buildRoute(initialT);
   setPlaying(state.playing);
   setT(initialT);
-  if (hasP) { state.progress = initialP; state.dirty = true; draw(); }
+  state.progress = initialP;
+  state.trail = [];
+  state.dirty = true;
+  draw();
   resize();
   requestAnimationFrame(frame);
 
