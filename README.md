@@ -69,6 +69,15 @@ layout plus `models/`, raw stdout logs and build screenshots.
   pilot-16 result was optimistic; full suite shows ~18% fewer think tokens for A4 at accuracy
   within the −2 pp margin, so P1 is not met. **HOLD / PARTIAL**; 3-seed replication, bridge
   tuning, BFCL-lite-120 and HumanEvalFix-164 still pending.
+- **Bridge v1 (InputGate + boundary mixers, A4b) — REJECTED:** same held-out NLL (−36.5%/−36.6%)
+  and MMLU 85/100, but on the planner it writes the JSON plan in the reasoning channel and
+  ends without a user-channel answer (0/16). v0 stays the HOLD incumbent; BFCL-lite-120 pilot
+  running next.
+- **BFCL-lite pilot20 — strong P1 signal (pilot, 1 seed):** A1 vD **20/20**, think mean **72.8**;
+  A4 gate T=3 **20/20**, think mean **20.4** — **ratio 0.280 (−72% reasoning-channel tokens)**,
+  gen mean 64.2 vs 111.9. 8/20 A4 answers used Muse's native tool-call channel
+  (`to=<tool><|message|>{args}`), all verified; harness extended to parse it (first pass
+  mis-scored A4 12/20). Full 120 items + 3 seeds pending; HumanEvalFix pilot (8 items) running.
 - **Splash vision fixed:** Splash 1.9.2 serves images with the vD MLX target + Meta packed
   INT4 assistant draft. Composite test card passed (blue square, red circle, inverted green
   triangle, `ALPHA-7`, caption; HTTP 200, 3.08 s). Wrapper `~/.local/bin/splash` backed up

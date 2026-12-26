@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import mlx.core as mx
 
-from muse_n_tools import LAB, MODEL_VD, LoopGate, format_prompt, generate_looped
+from muse_n_tools import LAB, MODEL_VD, load_bridge, format_prompt, generate_looped
 from make_bfcl_lite import verify
 
 DATA = LAB / "data" / "bfcl_lite_120.jsonl"
@@ -50,6 +50,27 @@ def extract_json_object(text):
     return None
 
 
+def extract_native_tool_call(raw):
+    """Muse native tool-call channel: '<|start|>assistant to=<tool><|message|>{json args}'."""
+    if not raw:
+        return None
+    for m in re.finditer(r"<\|start\|>assistant\s+to=([^\s<]+)\s*<\|message\|>", raw):
+        recipient = m.group(1)
+        if recipient in ("self", "user", "commentary"):
+            continue
+        body = raw[m.end():]
+        end = re.search(r"<\|eom\|>|<\|eot\|>|<\|start\|>", body)
+        if end:
+            body = body[:end.start()]
+        try:
+            args = json.loads(body.strip())
+        except Exception:
+            continue
+        if isinstance(args, dict):
+            return {"name": recipient, "arguments": args}
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", default="A1")
@@ -76,9 +97,7 @@ def main():
     model, tok = load(str(MODEL_VD))
     gate = None
     if args.gate:
-        gate = LoopGate(model.model.layers[0].input_layernorm.weight.shape[0], rank=args.gate_rank)
-        gate.update(tree_unflatten(list(mx.load(args.gate).items())))
-        mx.eval(gate.parameters())
+        gate = load_bridge(args.gate, hidden=model.model.layers[0].input_layernorm.weight.shape[0])
     band = tuple(args.band) if args.passes > 1 else None
     label = args.label or f"{args.arm}_bfcl_n{len(rows)}"
 
@@ -93,14 +112,19 @@ def main():
                               max_total_tokens=args.max_total, think_cap=args.think_cap,
                               answer_reserve=args.answer_reserve, start_in_user=args.direct)
         call = extract_json_object(out["content"])
+        src = "content"
         if call is None:
-            ok, why = False, "no JSON object"
+            call = extract_native_tool_call(out["raw"])
+            src = "native-tool-channel" if call is not None else "none"
+        if call is None:
+            ok, why = False, "no JSON object / native tool call"
         else:
             ok, why = verify(it, call)
-        rec = {"id": it["id"], "ok": bool(ok), "reason": why, "call": call,
+        rec = {"id": it["id"], "ok": bool(ok), "reason": why, "call": call, "call_source": src,
                "think_tokens": out["think_tokens"], "answer_tokens": out["answer_tokens"],
                "n_gen_tokens": out["n_gen_tokens"], "forced_cap": out["forced_cap"],
-               "finish": out["finish"], "seconds": out["seconds"], "content": out["content"][:500]}
+               "finish": out["finish"], "seconds": out["seconds"], "content": out["content"][:500],
+               "raw_tail": out["raw"][-600:]}
         items.append(rec)
         acc = sum(x["ok"] for x in items) / len(items)
         print(f"[{label}] {i+1}/{len(rows)} {it['id']} ok={ok} ({why}) think={out['think_tokens']} ans={out['answer_tokens']} {out['seconds']:.1f}s acc={acc:.1%}", flush=True)

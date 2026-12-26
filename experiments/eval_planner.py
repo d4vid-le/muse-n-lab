@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import mlx.core as mx
 
-from muse_n_tools import LAB, MODEL_VD, LoopGate, format_prompt, generate_looped
+from muse_n_tools import LAB, MODEL_VD, load_bridge, format_prompt, generate_looped
 from make_state_planner import verify
 
 DATA = LAB / "data" / "state_planner_80.jsonl"
@@ -80,10 +80,8 @@ def main():
     model, tok = load(str(MODEL_VD))
     gate = None
     if args.gate:
-        gate = LoopGate(model.model.layers[0].input_layernorm.weight.shape[0], rank=args.gate_rank)
-        gate.update(tree_unflatten(list(mx.load(args.gate).items())))
-        mx.eval(gate.parameters())
-        print(f"[gate] {args.gate} ({sum(v.size for _, v in tree_flatten(gate.parameters()))} params)", flush=True)
+        gate = load_bridge(args.gate, hidden=model.model.layers[0].input_layernorm.weight.shape[0])
+        print(f"[bridge] {args.gate} ({sum(v.size for _, v in tree_flatten(gate.parameters()))} params)", flush=True)
 
     rows = [json.loads(l) for l in open(DATA) if l.strip()]
     rows = rows[args.start: args.start + args.n]

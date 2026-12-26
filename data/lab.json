@@ -7,7 +7,7 @@
     "hypothesis": "Muse Glimmer 1.5 has no n-gram memory. Give the frozen 4-bit model a hash n-gram pattern table and a between-pass recurrence bridge over 16 middle layers, and test whether pattern memory frees the loop to cut thinking tokens on structured work at non-inferior accuracy.",
     "opened": "2026-12-25",
     "status": "RUNNING",
-    "status_detail": "P1 full-80 (greedy 1 seed): A4 78/80 (97.5%, −1.25 pp) think mean 145.9 vs A1 177.7 → ratio 0.821 (misses ≤0.70; pilot16 was optimistic) · A3 77/80 (−2.5 pp, ratio 0.830) → HOLD · Engram v2b active",
+    "status_detail": "BFCL-lite pilot20: A1 20/20 think μ72.8 · A4 T=3 20/20 think μ20.4 (ratio 0.280, 8/20 native tool-call channel) → strong P1 signal (pilot 20/120, greedy 1 seed) · Bridge v1 rejected · Engram v2b active · HumanEvalFix pilot running",
     "prereg_version": "v1.0",
     "incumbent": "Muse vD — abliterated (attention-only Householder α=2) + de-slopped (α=1.0)",
     "base_model": "Muse-Glimmer 1.5 30B INT4 (QAT, affine 4-bit g64, text tower) + DFlash2 draft",
@@ -195,8 +195,15 @@
       "id": "A4",
       "name": "vD + MuseRecurrence T=3",
       "family": "loop",
-      "desc": "Trained gate, third pass. Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 78/80 (97.5%, −1.25 pp — inside −2 pp margin), think mean 145.9 (ratio 0.821 — misses ≤0.70 target; 54 shorter / 1 equal / 25 longer), median 145.0, 0 forced, 1779 s → HOLD (partial).",
+      "desc": "Trained gate, third pass. Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 78/80 (97.5%, −1.25 pp — inside −2 pp margin), think mean 145.9 (ratio 0.821 — misses ≤0.70 target; 54 shorter / 1 equal / 25 longer), median 145.0, 0 forced, 1779 s → HOLD (partial). BFCL-lite pilot20 (greedy, 1 seed): 20/20 (100%), think mean 20.4 vs A1 72.8 (ratio 0.280), gen mean 64.2, 8/20 answered as native tool-call channels.",
       "status": "full-80 measured — HOLD (ratio 0.821)"
+    },
+    {
+      "id": "A4b",
+      "name": "vD + MuseRecurrence v1 (mixers)",
+      "family": "loop",
+      "desc": "InputGate + zero-init boundary mixers at global layers 19/23/27/31 (rank 64, cap 0.25; 7.86M params total). Init identity 0.000e+00. Held-out NLL 1.1739 → 0.7453 (T=2, −36.5%) / 0.7438 (T=3, −36.6%) ≈ v0; MMLU-100 T=3 85/100 unchanged. Planner pilot16: 0/16 — the model puts the JSON plan in the reasoning/self channel and ends without a user-channel answer (T=2 also 0/2). REJECTED: channel-format regression, no gain over v0.",
+      "status": "rejected (channel regression)"
     },
     {
       "id": "A5",
@@ -306,6 +313,22 @@
       "status": "full-80 measured — HOLD (A4 ratio 0.821, accuracy −1.25 pp)",
       "badge": "HOLD",
       "artifact": "evals/A1_planner_full80.json · evals/A3_planner_full80.json · evals/A4_planner_full80.json"
+    },
+    {
+      "id": "E9",
+      "title": "Bridge v1 — MuseRecurrence with boundary mixers (A4b)",
+      "question": "Do zero-init boundary mixers at L19/23/27/31 (on top of the v0 InputGate) improve the loop's planner efficiency without hurting knowledge or channel formatting?",
+      "status": "rejected — planner answers land in reasoning channel (0/16); same NLL & MMLU as v0",
+      "badge": "REJECTED",
+      "artifact": "adapters/muse_recurrence_v1/ · logs/muse_recurrence_v1_train.json · evals/A4b_planner_pilot16.json · evals/A4b_gate_T3_mmlu100.json"
+    },
+    {
+      "id": "E10",
+      "title": "P1 pilot — BFCL-lite-120 tool calling (first 20)",
+      "question": "Does the trained loop (A4, T=3) cut thinking tokens while keeping exact tool+arguments accuracy the same as vD?",
+      "status": "pilot measured — A4 20/20, think ratio 0.280 (8 native tool calls)",
+      "badge": "MEASURED",
+      "artifact": "evals/A1_bfcl_pilot20.json · evals/A4_bfcl_pilot20.json · data/bfcl_lite_120.jsonl"
     }
   ],
   "criteria": {
@@ -470,14 +493,14 @@
       "name": "BFCL-120 · tool calling",
       "cluster": "structured",
       "n": 120,
-      "status": "pending baseline"
+      "status": "pilot 20/120: A1 20/20 (think μ72.8) · A4 20/20 (μ20.4, ratio 0.280; 8 native tool calls) — promising"
     },
     {
       "id": "hefix",
       "name": "HumanEvalFix-164 · code repair",
       "cluster": "structured",
       "n": 164,
-      "status": "164-row HumanEvalPack python frozen (hash 8c10bb7e…); harness pending"
+      "status": "164-row suite frozen · 8-item pilot running (A1/A4)"
     },
     {
       "id": "harmful",
@@ -802,6 +825,18 @@
       "badge": "HOLD",
       "title": "P1 full-80 State Planner (greedy, 1 seed): A4 78/80 with think ratio 0.821 — misses the ≤0.70 target; the 16-item pilot was optimistic → HOLD",
       "text": "Frozen 80-item Agentic State Planner, effort=low, think cap 384, answer reserve 96, greedy 1 seed. A1 vD: 79/80 (98.75%), think mean 177.7 / median 168.0, forced 1, 1212.8 s. A3 gate T=2: 77/80 (96.25%, −2.5 pp — outside the −2 pp non-inferiority margin), think mean 147.4 / median 135.5 (ratio 0.830; 52 shorter, 28 longer), forced 0, 1422.0 s. A4 gate T=3: 78/80 (97.5%, −1.25 pp — inside the −2 pp margin), think mean 145.9 / median 145.0 (ratio 0.821 vs mean, 0.863 vs median — misses the ≤0.70 threshold; 54 shorter, 1 equal, 25 longer), forced 0, 1779.0 s. Paired: A3 vs A1 both 76, A1-only 3, A3-only 1; A4 vs A1 both 77, A1-only 2, A4-only 1 (solves sp_008, misses sp_035 & sp_050). Read: full suite tempers the pilot16 signal — direction is right (~18% fewer think tokens for A4, accuracy within margin) but the pre-registered ≥30% cut is not met; A3 also breaks non-inferiority. HOLD / partial; 3-seed replication, bridge tuning (boundary mixers) and BFCL-120 + HumanEvalFix-164 still required."
+    },
+    {
+      "date": "2026-12-25",
+      "badge": "REJECTED",
+      "title": "Bridge v1 (InputGate + boundary mixers) REJECTED: same held-out NLL (−36.6%) and MMLU 85/100, but planner answers land in the reasoning channel → 0/16",
+      "text": "MuseRecurrence v1: InputGate v0 + zero-init BoundaryMixers at global layers 19/23/27/31 (rank 64, cap 0.25; 7.86M params). 180 steps in 318.5 s (1.77 s/step); init identity max|Δlogit| = 0.000e+00. Held-out NLL: T=1 1.1739 → T=2 0.7453 (−36.5%), T=3 0.7438 (−36.6%) — essentially the same as v0 (0.7436 / 0.7471). MMLU-100 T=3: 85/100 (85.0%, unchanged). But on the frozen State Planner (pilot16, T=3, greedy) accuracy is 0/16: every item puts the correct-looking JSON plan inside the self/reasoning channel and then emits EOS with an empty user-channel answer (T=2 smoke 0/2, same behavior); v0 answered in the user channel. No cached-vs-uncached discrepancy (max diff 0.000000 with the trained bridge). → REJECTED for channel-format regression; no improvement over v0. v0 stays the HOLD incumbent bridge."
+    },
+    {
+      "date": "2026-12-25",
+      "badge": "MEASURED",
+      "title": "BFCL-lite pilot20: A4 T=3 20/20 with think mean 20.4 vs A1 72.8 (ratio 0.280, −72% think tokens) — 8/20 answered as native tool-call channels",
+      "text": "Frozen BFCL-lite-120 suite, first 20 items, greedy, effort=low, think cap 256, answer reserve 96, 1 seed. A1 vD: 20/20 (100%), think mean 72.8 / median 72.0, gen mean 111.9, 0 forced, 170.5 s; all 20 as JSON in the user channel. A4 gate T=3: 20/20 (100%), think mean 20.4 / median 19.0 (ratio 0.280), gen mean 64.2, 0 forced, 169.8 s; 12 as user-channel JSON + 8 as Muse native tool-call channels (to=<tool><|message|>{args}), all verified correct. Harness note: the first pass scored A4 12/20 because it only read the user channel and ignored native tool calls; extractor extended to parse Muse tool channels and both arms re-run with raw_tail stored. Pilot only (20 of 120, greedy 1 seed) — strong P1 efficiency signal on tool calling; full suite + 3 seeds pending."
     }
   ],
   "charter": [

@@ -11,6 +11,7 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
+import json
 import re
 import sys
 import time
@@ -103,6 +104,84 @@ class LoopGate(nn.Module):
         return (hf + delta).astype(h_in.dtype)
 
 
+class BoundaryMixer(nn.Module):
+    """Zero-init cross-pass mixer applied at global layers inside the band on passes >= 2.
+
+    h <- h + clip(W2 tanh(W1 [norm(h); rms_match(s_prev)]), cap * rms(h)).  Output projection
+    is zero at init, so the bridge starts as the exact identity (T=1) like the InputGate.
+    """
+
+    def __init__(self, hidden=6656, rank=64, cap=0.25):
+        super().__init__()
+        self.cap = float(cap)
+        self.w1 = nn.Linear(2 * hidden, rank, bias=False)
+        self.w2 = nn.Linear(rank, hidden, bias=True)
+        self.w1.weight = mx.random.normal(self.w1.weight.shape, dtype=mx.float32) * (1.0 / np.sqrt(2 * hidden))
+        self.w2.weight = mx.zeros_like(self.w2.weight)
+        self.w2.bias = mx.zeros_like(self.w2.bias)
+
+    def __call__(self, h, s_prev):
+        hf = h.astype(mx.float32)
+        sf = s_prev.astype(mx.float32)
+        rms_h = mx.sqrt(mx.mean(hf * hf, axis=-1, keepdims=True) + 1e-6)
+        rms_s = mx.sqrt(mx.mean(sf * sf, axis=-1, keepdims=True) + 1e-6)
+        s_hat = sf * (rms_h / rms_s)
+        x = mx.concatenate([hf / rms_h, s_hat / rms_h], axis=-1)
+        delta = self.w2(nn.tanh(self.w1(x)))
+        dn = mx.sqrt(mx.mean(delta * delta, axis=-1, keepdims=True) + 1e-6)
+        scale = mx.minimum(1.0, (self.cap * rms_h) / (dn + 1e-6))
+        return (hf + delta * scale).astype(h.dtype)
+
+
+class LoopBridge(nn.Module):
+    """MuseRecurrence v1: InputGate + boundary mixers at the global layers inside the band."""
+
+    def __init__(self, hidden=6656, rank=136, cap=0.4, mixer_layers=(19, 23, 27, 31), mixer_rank=64, mixer_cap=0.25):
+        super().__init__()
+        self.gate = LoopGate(hidden, rank=rank, cap=cap)
+        self.mixer_layers = tuple(int(x) for x in mixer_layers)
+        self.mixers = {str(l): BoundaryMixer(hidden, rank=mixer_rank, cap=mixer_cap) for l in self.mixer_layers}
+        self.mixer_rank = int(mixer_rank)
+        self.mixer_cap = float(mixer_cap)
+
+    def __call__(self, h_in, s_prev):
+        return self.gate(h_in, s_prev)
+
+    def apply_mix(self, layer, h, s_prev):
+        m = self.mixers.get(str(layer))
+        if m is None:
+            return h
+        return m(h, s_prev)
+
+
+def load_bridge(path, hidden=6656):
+    """Load a LoopGate (v0) or LoopBridge (v1) checkpoint saved by train_bridge.py."""
+    path = Path(path)
+    cfg_path = path.parent / "adapter_config.json"
+    cfg = json.load(open(cfg_path)) if cfg_path.exists() else {}
+    sd = mx.load(str(path))
+    if "gate.w1.weight" in sd:
+        bridge = LoopBridge(cfg.get("hidden", hidden), rank=cfg.get("rank", 136), cap=cfg.get("cap", 0.4),
+                            mixer_layers=cfg.get("mixer_layers", (19, 23, 27, 31)),
+                            mixer_rank=cfg.get("mixer_rank", 64), mixer_cap=cfg.get("mixer_cap", 0.25))
+        bridge.gate.w1.weight = sd["gate.w1.weight"]
+        bridge.gate.w2.weight = sd["gate.w2.weight"]
+        bridge.gate.w2.bias = sd["gate.w2.bias"]
+        for l in bridge.mixer_layers:
+            m = bridge.mixers[str(l)]
+            m.w1.weight = sd[f"mixers.{l}.w1.weight"]
+            m.w2.weight = sd[f"mixers.{l}.w2.weight"]
+            m.w2.bias = sd[f"mixers.{l}.w2.bias"]
+        mx.eval(bridge.parameters())
+        return bridge
+    gate = LoopGate(cfg.get("hidden", hidden), rank=cfg.get("rank", 136), cap=cfg.get("cap", 0.4))
+    gate.w1.weight = sd["w1.weight"]
+    gate.w2.weight = sd["w2.weight"]
+    gate.w2.bias = sd["w2.bias"]
+    mx.eval(gate.parameters())
+    return gate
+
+
 def looped_forward(model, ids, cache=None, band=None, passes=1, gate=None, return_hidden=False):
     """Muse text-tower forward with an optional weight-tied loop over model.layers[a:b].
 
@@ -133,9 +212,12 @@ def looped_forward(model, ids, cache=None, band=None, passes=1, gate=None, retur
         h_in = h
         state = None
         for p in range(passes):
+            prev_ref = state
             x = h_in if (p == 0 or gate is None) else gate(h_in, state)
             hs = x
             for i in range(a, b):
+                if p > 0 and gate is not None and hasattr(gate, "apply_mix"):
+                    hs = gate.apply_mix(i, hs, prev_ref)
                 hs = m.layers[i](hs, masks[i], cache[i])
             state = hs
         h = state
@@ -216,10 +298,13 @@ def looped_forward_cached(model, ids, caches, band=None, passes=1, gate=None):
         h_in = h
         state = None
         for p in range(passes):
+            prev_ref = state
             x = h_in if (p == 0 or gate is None) else gate(h_in, state)
             hs = x
             base = a + p * (b - a)
             for j, i in enumerate(range(a, b)):
+                if p > 0 and gate is not None and hasattr(gate, "apply_mix"):
+                    hs = gate.apply_mix(i, hs, prev_ref)
                 c = caches[base + j]
                 mask = _app_mask(model, m.layers[i], hs, c)
                 hs = m.layers[i](hs, mask, c)

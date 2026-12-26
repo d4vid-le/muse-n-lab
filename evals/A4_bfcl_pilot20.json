@@ -1,0 +1,455 @@
+{
+ "label": "A4_bfcl_pilot20",
+ "arm": "A4",
+ "dataset": "bfcl_lite_120",
+ "start": 0,
+ "n": 20,
+ "effort": "low",
+ "direct": false,
+ "passes": 3,
+ "band": [
+  16,
+  32
+ ],
+ "gate": "adapters/muse_recurrence_v0/gate.safetensors",
+ "think_cap": 256,
+ "answer_reserve": 96,
+ "max_total": 360,
+ "correct": 20,
+ "acc": 1.0,
+ "think_tokens_mean": 20.45,
+ "think_tokens_median": 19.0,
+ "gen_tokens_mean": 64.15,
+ "forced_caps": 0,
+ "elapsed_s": 169.8,
+ "items": [
+  {
+   "id": "bfcl_000",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "create_calendar_event",
+    "arguments": {
+     "title": "Budget review",
+     "date": "2027-12-28",
+     "time": "09:45"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 28,
+   "answer_tokens": 37,
+   "n_gen_tokens": 74,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.45,
+   "content": "{\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"Budget review\", \"date\": \"2027-12-28\", \"time\": \"09:45\"}}",
+   "raw_tail": " to=self<|message|>We need to call create_calendar_event with title \"Budget review\", date \"2027-12-28\", time \"09:45\".<|eom|><|start|>assistant to=user<|message|>{\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"Budget review\", \"date\": \"2027-12-28\", \"time\": \"09:45\"}}"
+  },
+  {
+   "id": "bfcl_001",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "cancel_booking",
+    "arguments": {
+     "booking_id": "BK-2709",
+     "reason": "changed plans"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 12,
+   "answer_tokens": 0,
+   "n_gen_tokens": 62,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 8.07,
+   "content": "",
+   "raw_tail": " to=self<|message|>We need to cancel BK-2709 reason changed plans.<|eom|><|start|>assistant to=commentary<|message|>I'll cancel booking BK-2709 with the reason \"changed plans\".<|eom|><|start|>assistant to=cancel_booking<|message|>{\"booking_id\": \"BK-2709\", \"reason\": \"changed plans\"}"
+  },
+  {
+   "id": "bfcl_002",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "search_products",
+    "arguments": {
+     "query": "mechanical keyboard",
+     "max_price": 25
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 19,
+   "answer_tokens": 0,
+   "n_gen_tokens": 64,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 8.33,
+   "content": "",
+   "raw_tail": " to=self<|message|>We need to call search_products with query \"mechanical keyboard\" and max_price 25.<|eom|><|start|>assistant to=commentary<|message|>I'll search the catalog for mechanical keyboards under $25.<|eom|><|start|>assistant to=search_products<|message|>{\"query\": \"mechanical keyboard\", \"max_price\": 25}"
+  },
+  {
+   "id": "bfcl_003",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Oslo",
+     "unit": "fahrenheit"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 13,
+   "answer_tokens": 24,
+   "n_gen_tokens": 46,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.53,
+   "content": "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Oslo\", \"unit\": \"fahrenheit\"}}",
+   "raw_tail": " to=self<|message|>We need to call get_weather with city Oslo, unit fahrenheit.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Oslo\", \"unit\": \"fahrenheit\"}}"
+  },
+  {
+   "id": "bfcl_004",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "checking-001",
+     "to_account": "ACC-1003",
+     "amount": 50
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 24,
+   "answer_tokens": 0,
+   "n_gen_tokens": 83,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 10.56,
+   "content": "",
+   "raw_tail": " to=self<|message|>We need to call transfer_funds with from_account checking-001, to_account ACC-1003, amount 50<|eom|><|start|>assistant to=commentary<|message|>I'll transfer $50 from checking-001 to ACC-1003.<|eom|><|start|>assistant to=transfer_funds<|message|>{\"from_account\": \"checking-001\", \"to_account\": \"ACC-1003\", \"amount\": 50}"
+  },
+  {
+   "id": "bfcl_005",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Denver",
+     "unit": "fahrenheit"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 13,
+   "answer_tokens": 24,
+   "n_gen_tokens": 46,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.57,
+   "content": "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Denver\", \"unit\": \"fahrenheit\"}}",
+   "raw_tail": " to=self<|message|>We need to call get_weather with city Denver, unit fahrenheit.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Denver\", \"unit\": \"fahrenheit\"}}"
+  },
+  {
+   "id": "bfcl_006",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "send_email",
+    "arguments": {
+     "to": "bob@lab.org",
+     "subject": "Weekly sync notes"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 16,
+   "answer_tokens": 0,
+   "n_gen_tokens": 69,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.1,
+   "content": "",
+   "raw_tail": " to=self<|message|>We need to call send_email with to bob@lab.org subject Weekly sync notes<|eom|><|start|>assistant to=commentary<|message|>I'll send the email to bob@lab.org with the subject \"Weekly sync notes\".<|eom|><|start|>assistant to=send_email<|message|>{\"to\": \"bob@lab.org\", \"subject\": \"Weekly sync notes\"}"
+  },
+  {
+   "id": "bfcl_007",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "cancel_booking",
+    "arguments": {
+     "booking_id": "BK-2625",
+     "reason": "duplicate reservation"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 18,
+   "answer_tokens": 27,
+   "n_gen_tokens": 54,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.35,
+   "content": "{\"name\": \"cancel_booking\", \"arguments\": {\"booking_id\": \"BK-2625\", \"reason\": \"duplicate reservation\"}}",
+   "raw_tail": " to=self<|message|>We need to call cancel_booking with booking_id BK-2625 and reason duplicate reservation.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"cancel_booking\", \"arguments\": {\"booking_id\": \"BK-2625\", \"reason\": \"duplicate reservation\"}}"
+  },
+  {
+   "id": "bfcl_008",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 500,
+     "from_currency": "EUR",
+     "to_currency": "USD"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 19,
+   "answer_tokens": 30,
+   "n_gen_tokens": 58,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.94,
+   "content": "{\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"from_currency\": \"EUR\", \"to_currency\": \"USD\"}}",
+   "raw_tail": " to=self<|message|>We need to call convert_currency with amount 500, from_currency EUR, to_currency USD.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"from_currency\": \"EUR\", \"to_currency\": \"USD\"}}"
+  },
+  {
+   "id": "bfcl_009",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 10,
+     "from_currency": "CAD",
+     "to_currency": "CHF"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 19,
+   "answer_tokens": 30,
+   "n_gen_tokens": 58,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 8.02,
+   "content": "{\"name\": \"convert_currency\", \"arguments\": {\"amount\": 10, \"from_currency\": \"CAD\", \"to_currency\": \"CHF\"}}",
+   "raw_tail": " to=self<|message|>We need to call convert_currency with amount 10, from_currency CAD, to_currency CHF.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"convert_currency\", \"arguments\": {\"amount\": 10, \"from_currency\": \"CAD\", \"to_currency\": \"CHF\"}}"
+  },
+  {
+   "id": "bfcl_010",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "search_products",
+    "arguments": {
+     "query": "laptop stand",
+     "max_price": 250
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 19,
+   "answer_tokens": 25,
+   "n_gen_tokens": 53,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 6.99,
+   "content": "{\"name\": \"search_products\", \"arguments\": {\"query\": \"laptop stand\", \"max_price\": 250}}",
+   "raw_tail": " to=self<|message|>We need to call search_products with query \"laptop stand\" and max_price 250.<|eom|><|start|>assistant to=user<|message|>{\"name\": \"search_products\", \"arguments\": {\"query\": \"laptop stand\", \"max_price\": 250}}"
+  },
+  {
+   "id": "bfcl_011",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "water the plants",
+     "datetime": "2027-11-25 19:15"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 28,
+   "answer_tokens": 34,
+   "n_gen_tokens": 71,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.28,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-11-25 19:15\"}}",
+   "raw_tail": " to=self<|message|>We need to call schedule_reminder with text \"water the plants\" and datetime \"2027-11-25 19:15\".<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"water the plants\", \"datetime\": \"2027-11-25 19:15\"}}"
+  },
+  {
+   "id": "bfcl_012",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "convert_currency",
+    "arguments": {
+     "amount": 50,
+     "from_currency": "JPY",
+     "to_currency": "USD"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 19,
+   "answer_tokens": 0,
+   "n_gen_tokens": 66,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.29,
+   "content": "",
+   "raw_tail": " to=self<|message|>We need to call convert_currency with amount 50, from_currency JPY, to_currency USD.<|eom|><|start|>assistant to=commentary<|message|>I'll convert 50 JPY to USD.<|eom|><|start|>assistant to=convert_currency<|message|>{\"amount\": 50, \"from_currency\": \"JPY\", \"to_currency\": \"USD\"}"
+  },
+  {
+   "id": "bfcl_013",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "buy groceries",
+     "datetime": "2027-09-23 15:00"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 27,
+   "answer_tokens": 33,
+   "n_gen_tokens": 69,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.34,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-09-23 15:00\"}}",
+   "raw_tail": " to=self<|message|>We need to call schedule_reminder with text \"buy groceries\" and datetime \"2027-09-23 15:00\".<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-09-23 15:00\"}}"
+  },
+  {
+   "id": "bfcl_014",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "ACC-1007",
+     "to_account": "savings-002",
+     "amount": 120
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 24,
+   "answer_tokens": 0,
+   "n_gen_tokens": 84,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 10.31,
+   "content": "",
+   "raw_tail": " to=self<|message|>We need to call transfer_funds with from_account ACC-1007, to_account savings-002, amount 120<|eom|><|start|>assistant to=commentary<|message|>I'll transfer $120 from ACC-1007 to savings-002.<|eom|><|start|>assistant to=transfer_funds<|message|>{\"from_account\": \"ACC-1007\", \"to_account\": \"savings-002\", \"amount\": 120}"
+  },
+  {
+   "id": "bfcl_015",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Seoul",
+     "unit": "celsius"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 13,
+   "answer_tokens": 0,
+   "n_gen_tokens": 55,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.16,
+   "content": "",
+   "raw_tail": " to=self<|message|>We need to call get_weather with city Seoul, unit celsius.<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Seoul in Celsius.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Seoul\", \"unit\": \"celsius\"}"
+  },
+  {
+   "id": "bfcl_016",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "transfer_funds",
+    "arguments": {
+     "from_account": "broker-009",
+     "to_account": "ACC-1004",
+     "amount": 1000
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 25,
+   "answer_tokens": 37,
+   "n_gen_tokens": 71,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.2,
+   "content": "{\"name\": \"transfer_funds\", \"arguments\": {\"from_account\": \"broker-009\", \"to_account\": \"ACC-1004\", \"amount\": 1000}}",
+   "raw_tail": " to=self<|message|>We need to call transfer_funds with from_account broker-009, to_account ACC-1004, amount 1000<|eom|><|start|>assistant to=user<|message|>{\"name\": \"transfer_funds\", \"arguments\": {\"from_account\": \"broker-009\", \"to_account\": \"ACC-1004\", \"amount\": 1000}}"
+  },
+  {
+   "id": "bfcl_017",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "buy groceries",
+     "datetime": "2027-03-14 16:00"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 27,
+   "answer_tokens": 33,
+   "n_gen_tokens": 69,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.08,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-03-14 16:00\"}}",
+   "raw_tail": " to=self<|message|>We need to call schedule_reminder with text \"buy groceries\" and datetime \"2027-03-14 16:00\".<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"buy groceries\", \"datetime\": \"2027-03-14 16:00\"}}"
+  },
+  {
+   "id": "bfcl_018",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "schedule_reminder",
+    "arguments": {
+     "text": "submit the expense report",
+     "datetime": "2027-06-06 11:30"
+    }
+   },
+   "call_source": "content",
+   "think_tokens": 33,
+   "answer_tokens": 35,
+   "n_gen_tokens": 77,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 9.73,
+   "content": "{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"submit the expense report\", \"datetime\": \"2027-06-06 11:30\"}}",
+   "raw_tail": " to=self<|message|>We need to schedule reminder. Text: \"submit the expense report\" datetime: \"2027-06-06 11:30\"\n\nTool: schedule_reminder<|eom|><|start|>assistant to=user<|message|>{\"name\": \"schedule_reminder\", \"arguments\": {\"text\": \"submit the expense report\", \"datetime\": \"2027-06-06 11:30\"}}"
+  },
+  {
+   "id": "bfcl_019",
+   "ok": true,
+   "reason": "ok",
+   "call": {
+    "name": "get_weather",
+    "arguments": {
+     "city": "Tokyo",
+     "unit": "fahrenheit"
+    }
+   },
+   "call_source": "native-tool-channel",
+   "think_tokens": 13,
+   "answer_tokens": 0,
+   "n_gen_tokens": 54,
+   "forced_cap": false,
+   "finish": "eos",
+   "seconds": 7.31,
+   "content": "",
+   "raw_tail": " to=self<|message|>We need to call get_weather with city Tokyo, unit fahrenheit.<|eom|><|start|>assistant to=commentary<|message|>I'll check the current weather in Tokyo in Fahrenheit.<|eom|><|start|>assistant to=get_weather<|message|>{\"city\": \"Tokyo\", \"unit\": \"fahrenheit\"}"
+  }
+ ],
+ "timestamp": "2026-12-25T22:13:33"
+}

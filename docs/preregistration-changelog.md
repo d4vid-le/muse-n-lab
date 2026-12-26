@@ -16,3 +16,16 @@
 - CMMLU-150 uses 0-shot direct-answer prompts (same as the PLE study convention).
 - Splash upgraded 1.9.1 → 1.9.2 (brew) to enable affine-quantized MLX vision towers; no
   criteria change.
+
+## Addendum 2026-12-25 — Bridge v1 (MuseRecurrence with boundary mixers) as arm A4b
+
+- No threshold, endpoint, benchmark or decision-rule change.
+- New architecture variant **MuseRecurrence v1** (arm **A4b**): InputGate v0 (2.72M params) plus
+  zero-initialised boundary mixers at the four global-attention layers inside the band
+  (L19, L23, L27, L31; rank 64, cap 0.25, +5.14M params → 7.86M total). Pass 2+ applies each mixer
+  before the layer using [current hidden, previous pass exit]; init identity is exact
+  (max |Δlogit T1 − T2| = 0.000e+00). Same band L16–31, T=2 training, same 512 GSM8K-train rows,
+  lr 1e-3, 180 steps as v0 for comparability.
+- Arm A4 (v0) remains fully reported (full-80 State Planner: 78/80, ratio 0.821 → HOLD).
+  A4b is a follow-up iteration, not a replacement; it will be evaluated on the same planner
+  pilot16 and MMLU-100 first, full-80 only if it beats v0.

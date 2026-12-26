@@ -148,6 +148,27 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
   training, reduce gate capacity/learning rate, fewer/earlier sites, then re-test with the S2
   new-domain vs general-text NLL split.
 
+### Bridge v1 (MuseRecurrence with boundary mixers) — arm A4b
+
+- Motivation: Looped-Qwen4 v2.2 uses an entry bridge plus mixers at the global layers inside the
+  band; our v0 (InputGate only) cut full-80 planner think tokens ~18% (ratio 0.821) but missed the
+  ≤0.70 target. v1 adds zero-init `BoundaryMixer`s (rank 64, cap 0.25) at L19, L23, L27, L31,
+  applied before each global layer on passes ≥ 2 using [current hidden, previous pass exit].
+  Params 7.86M total; init identity max|Δlogit| = 0.000e+00.
+- Training: `train_bridge.py --bridge v1 --steps 180 --tag muse_recurrence_v1 --mixer-layers 19 23 27 31
+  --mixer-rank 64 --mixer-cap 0.25 --passes 2 --band 16 32 --lr 1e-3 --train-size 512` (same data
+  split/shuffle as v0). Adapter saved to `adapters/muse_recurrence_v1/` with
+  `adapter_config.json` (kind `muse_recurrence_bridge_v1`).
+- Evaluations (auto-run by `experiments/run_bridge_v1_evals.sh`): held-out NLL T=1/2/3; planner
+  pilot16 T=3 as arm A4b (`evals/A4b_planner_pilot16.json`); MMLU-100 T=3 guardrail
+  (`evals/A4b_gate_T3_mmlu100.json`). Full-80 only if it beats v0.
+- **Results (2026-12-25):** 180 steps in 318.5 s (1.77 s/step); init identity 0.000e+00.
+  Held-out NLL T=1 1.1739 → T=2 **0.7453** (−36.5%), T=3 **0.7438** (−36.6%) ≈ v0. MMLU-100
+  T=3 **85/100** unchanged. Planner pilot16 T=3: **0/16** — the model writes the JSON plan
+  inside the reasoning/self channel and emits EOS with an empty user-channel answer (T=2
+  smoke 0/2, same; cached vs uncached logits identical to 0.000000, so not a decode bug).
+  → **REJECTED** for channel-format regression; no gain over v0. v0 stays the HOLD incumbent.
+
 ## E4 — DFlash2 pass-aware adapter (planned)
 
 1. Zero-shot: measure acceptance on a fixed 30-prompt suite with looped Muse reading
@@ -232,6 +253,17 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
     think tokens for A4 at accuracy −1.25 pp) and does NOT meet the primary P1 threshold →
     **HOLD / PARTIAL**, not promoted. Next: 3-seed replication, boundary mixers / better bridge
     training (current v0 = InputGate only), BFCL-120 and HumanEvalFix-164.
+- **BFCL-lite pilot (first 20 of 120, greedy, effort=low, think cap 256, answer reserve 96, 1 seed; `evals/A{1,4}_bfcl_pilot20.json`):**
+  - A1 vD: **20/20 (100%)**, think mean **72.8** / median 72.0, gen mean 111.9, 0 forced, 170.5 s
+    (all 20 as JSON `{"name","arguments"}` in the user content channel).
+  - A4 gate T=3: **20/20 (100%)**, think mean **20.4** / median 19.0 → **ratio 0.280 (−72%)**,
+    gen mean 64.2, 0 forced, 169.8 s. 12 answers in user content, **8 as Muse native tool-call
+    channels** (`to=<tool><|message|>{arguments json}`) — all verified exact tool + args.
+  - Harness correction: the first evaluation pass only read the user channel and scored A4
+    12/20; `eval_bfcl.py` now also parses Muse native tool-call channels and stores `raw_tail`;
+    both arms were re-run. Raw first-pass log kept at `logs/bfcl_pilot_runner.log`.
+  - Read: pilot only (20 items, greedy, 1 seed) but a strong P1 efficiency signal on tool
+    calling: same 100% accuracy with ~72% fewer reasoning-channel tokens.
 - **Frozen companion suites (built; model runs pending):**
   - `data/humanevalfix_python.jsonl` — 164 Python rows from BigCode HumanEvalPack test split
     (instruction + buggy code → fix; tests execute in a subprocess sandbox; SHA-256

@@ -26,7 +26,7 @@ import mlx.optimizers as optim
 from mlx.utils import tree_flatten, tree_unflatten
 
 from muse_n_tools import (
-    LAB, MODEL_VD, LoopGate, cross_entropy, format_direct, looped_forward,
+    LAB, MODEL_VD, LoopGate, LoopBridge, cross_entropy, format_direct, looped_forward,
 )
 
 DATA_GSM8K = LAB / "data" / "gsm8k_train.jsonl"
@@ -102,6 +102,11 @@ def main():
     ap.add_argument("--save-every", type=int, default=25)
     ap.add_argument("--tag", default="muse_recurrence_v0")
     ap.add_argument("--init-gate", default=None)
+    ap.add_argument("--bridge", choices=["gate", "v1"], default="gate",
+                    help="gate = v0 InputGate only; v1 = InputGate + boundary mixers at global layers in band")
+    ap.add_argument("--mixer-layers", type=int, nargs="+", default=[19, 23, 27, 31])
+    ap.add_argument("--mixer-rank", type=int, default=64)
+    ap.add_argument("--mixer-cap", type=float, default=0.25)
     args = ap.parse_args()
 
     from mlx_lm import load
@@ -131,10 +136,16 @@ def main():
     eval_ex = exs[-200:]
     print(f"[data] train {len(train_ex)} eval_pool {len(eval_ex)}", flush=True)
 
-    gate = LoopGate(hidden, rank=args.rank)
+    if args.bridge == "v1":
+        gate = LoopBridge(hidden, rank=args.rank, cap=0.4, mixer_layers=tuple(args.mixer_layers),
+                          mixer_rank=args.mixer_rank, mixer_cap=args.mixer_cap)
+    else:
+        gate = LoopGate(hidden, rank=args.rank)
     if args.init_gate:
-        gate.update(tree_unflatten(list(mx.load(args.init_gate).items())))
+        from muse_n_tools import load_bridge
+        gate = load_bridge(args.init_gate, hidden=hidden)
     mx.eval(gate.parameters())
+    print(f"[bridge] {args.bridge} · params {sum(v.size for _, v in tree_flatten(gate.parameters()))/1e6:.2f}M", flush=True)
 
     # identity / init check
     ids0, tgt0, mask0 = make_batch(eval_ex, 0)
@@ -173,9 +184,11 @@ def main():
             print(f"[step {step}] loss {rec['loss']:.4f} gnorm {gnorm:.3f} len {rec['len']} {dt:.2f}s", flush=True)
         if step % args.save_every == 0 or step == args.start + args.steps:
             mx.save_safetensors(str(out_dir / "gate.safetensors"), dict(tree_flatten(gate.parameters())))
-            cfg = {"kind": "muse_recurrence_inputgate_v0", "hidden": int(hidden), "rank": args.rank, "cap": 0.4,
+            cfg = {"kind": "muse_recurrence_bridge_v1" if args.bridge == "v1" else "muse_recurrence_inputgate_v0",
+                   "bridge": args.bridge, "hidden": int(hidden), "rank": args.rank, "cap": 0.4,
+                   "mixer_layers": list(args.mixer_layers), "mixer_rank": args.mixer_rank, "mixer_cap": args.mixer_cap,
                    "band": list(band), "passes": args.passes, "steps": step, "lr": args.lr,
-                   "train_size": len(train_ex), "source_model": str(MODEL_VD),
+                   "train_size": len(train_ex), "source_model": str(MODEL_VD), "tag": args.tag,
                    "data": "data/gsm8k_train.jsonl", "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S")}
             json.dump(cfg, open(out_dir / "adapter_config.json", "w"), indent=1)
         mx.clear_cache()
@@ -190,8 +203,10 @@ def main():
     log["post_eval"]["T1_nll"] = nll1b
     # gate magnitude diagnostics
     flat = dict(tree_flatten(gate.parameters()))
-    w2n = float(mx.sqrt((flat["w2.weight"] ** 2).sum()).item())
-    b2n = float(mx.sqrt((flat["w2.bias"] ** 2).sum()).item())
+    w2k = "gate.w2.weight" if "gate.w2.weight" in flat else "w2.weight"
+    b2k = "gate.w2.bias" if "gate.w2.bias" in flat else "w2.bias"
+    w2n = float(mx.sqrt((flat[w2k] ** 2).sum()).item())
+    b2n = float(mx.sqrt((flat[b2k] ** 2).sum()).item())
     log["post_eval"]["w2_rms"] = w2n
     log["post_eval"]["b2_rms"] = b2n
     print(f"[gate] ||w2||={w2n:.3f} ||b2||={b2n:.3f}", flush=True)

@@ -31,6 +31,8 @@ def arm_for_label(label: str) -> str:
         return "A2"
     if label.startswith("A5b"):
         return "A5b"
+    if label.startswith("A4b"):
+        return "A4b"
     m = re.match(r"^(A[3-7])", label)
     if m:
         return m.group(1)

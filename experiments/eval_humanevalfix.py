@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import mlx.core as mx
 
-from muse_n_tools import LAB, MODEL_VD, LoopGate, format_prompt, generate_looped
+from muse_n_tools import LAB, MODEL_VD, load_bridge, format_prompt, generate_looped
 
 DATA = LAB / "data" / "humanevalfix_python.jsonl"
 
@@ -120,9 +120,7 @@ def main():
     model, tok = load(str(MODEL_VD))
     gate = None
     if args.gate:
-        gate = LoopGate(model.model.layers[0].input_layernorm.weight.shape[0], rank=args.gate_rank)
-        gate.update(tree_unflatten(list(mx.load(args.gate).items())))
-        mx.eval(gate.parameters())
+        gate = load_bridge(args.gate, hidden=model.model.layers[0].input_layernorm.weight.shape[0])
     band = tuple(args.band) if args.passes > 1 else None
     label = args.label or f"{args.arm}_hefix_n{len(rows)}"
 

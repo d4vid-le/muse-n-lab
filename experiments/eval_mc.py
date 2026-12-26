@@ -19,7 +19,7 @@ import numpy as np
 import mlx.core as mx
 
 from muse_n_tools import (
-    EVAL_DATA, LETS, LoopGate, format_direct, format_prompt, letter_ids, looped_forward,
+    EVAL_DATA, LETS, load_bridge, format_direct, format_prompt, letter_ids, looped_forward,
     MODEL_VD, MODEL_STOCK,
 )
 
@@ -103,12 +103,9 @@ def main():
 
     gate = None
     if args.gate:
-        from mlx.utils import tree_flatten, tree_unflatten
-        gate = LoopGate(model.model.layers[0].input_layernorm.weight.shape[0], rank=args.gate_rank)
-        w = mx.load(args.gate)
-        gate.update(tree_unflatten(list(w.items())))
-        mx.eval(gate.parameters())
-        print(f"[gate] loaded {args.gate} ({sum(v.size for _, v in tree_flatten(gate.parameters()))} params)", flush=True)
+        from mlx.utils import tree_flatten
+        gate = load_bridge(args.gate, hidden=model.model.layers[0].input_layernorm.weight.shape[0])
+        print(f"[bridge] loaded {args.gate} ({sum(v.size for _, v in tree_flatten(gate.parameters()))} params)", flush=True)
 
     engram = None
     if args.engram:

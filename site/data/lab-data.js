@@ -7,7 +7,7 @@ window.MUSE_N_DATA = {
   "hypothesis": "Muse Glimmer 1.5 has no n-gram memory. Give the frozen 4-bit model a hash n-gram pattern table and a between-pass recurrence bridge over 16 middle layers, and test whether pattern memory frees the loop to cut thinking tokens on structured work at non-inferior accuracy.",
   "opened": "2026-12-25",
   "status": "RUNNING",
-  "status_detail": "P1 full-80 (greedy 1 seed): A4 78/80 (97.5%, −1.25 pp) think mean 145.9 vs A1 177.7 → ratio 0.821 (misses ≤0.70; pilot16 was optimistic) · A3 77/80 (−2.5 pp, ratio 0.830) → HOLD · Engram v2b active",
+  "status_detail": "BFCL-lite pilot20: A1 20/20 think μ72.8 · A4 T=3 20/20 think μ20.4 (ratio 0.280, 8/20 native tool-call channel) → strong P1 signal (pilot 20/120, greedy 1 seed) · Bridge v1 rejected · Engram v2b active · HumanEvalFix pilot running",
   "prereg_version": "v1.0",
   "incumbent": "Muse vD — abliterated (attention-only Householder α=2) + de-slopped (α=1.0)",
   "base_model": "Muse-Glimmer 1.5 30B INT4 (QAT, affine 4-bit g64, text tower) + DFlash2 draft",
@@ -37,7 +37,7 @@ window.MUSE_N_DATA = {
   ],
   "prereg_sha256": "6d5e8055897b0d9ef6e2e44e60df29114c1e3e0a968f29e050ac78f6f689c254",
   "hypothesis_sha256": "1d6fe0985b3f866ea1efee716f707923e41ecdf325d9d11c5ff0d614fbb7981d",
-  "generated_at": "2026-12-25T21:20:40-0500"
+  "generated_at": "2026-12-25T22:14:02-0500"
  },
  "bet": [
   {
@@ -198,8 +198,15 @@ window.MUSE_N_DATA = {
    "id": "A4",
    "name": "vD + MuseRecurrence T=3",
    "family": "loop",
-   "desc": "Trained gate, third pass. Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 78/80 (97.5%, −1.25 pp — inside −2 pp margin), think mean 145.9 (ratio 0.821 — misses ≤0.70 target; 54 shorter / 1 equal / 25 longer), median 145.0, 0 forced, 1779 s → HOLD (partial).",
+   "desc": "Trained gate, third pass. Init identity 0.000e+00; MMLU/CMMLU 100% same predictions. Planner full-80 (greedy, 1 seed): 78/80 (97.5%, −1.25 pp — inside −2 pp margin), think mean 145.9 (ratio 0.821 — misses ≤0.70 target; 54 shorter / 1 equal / 25 longer), median 145.0, 0 forced, 1779 s → HOLD (partial). BFCL-lite pilot20 (greedy, 1 seed): 20/20 (100%), think mean 20.4 vs A1 72.8 (ratio 0.280), gen mean 64.2, 8/20 answered as native tool-call channels.",
    "status": "full-80 measured — HOLD (ratio 0.821)"
+  },
+  {
+   "id": "A4b",
+   "name": "vD + MuseRecurrence v1 (mixers)",
+   "family": "loop",
+   "desc": "InputGate + zero-init boundary mixers at global layers 19/23/27/31 (rank 64, cap 0.25; 7.86M params total). Init identity 0.000e+00. Held-out NLL 1.1739 → 0.7453 (T=2, −36.5%) / 0.7438 (T=3, −36.6%) ≈ v0; MMLU-100 T=3 85/100 unchanged. Planner pilot16: 0/16 — the model puts the JSON plan in the reasoning/self channel and ends without a user-channel answer (T=2 also 0/2). REJECTED: channel-format regression, no gain over v0.",
+   "status": "rejected (channel regression)"
   },
   {
    "id": "A5",
@@ -309,6 +316,22 @@ window.MUSE_N_DATA = {
    "status": "full-80 measured — HOLD (A4 ratio 0.821, accuracy −1.25 pp)",
    "badge": "HOLD",
    "artifact": "evals/A1_planner_full80.json · evals/A3_planner_full80.json · evals/A4_planner_full80.json"
+  },
+  {
+   "id": "E9",
+   "title": "Bridge v1 — MuseRecurrence with boundary mixers (A4b)",
+   "question": "Do zero-init boundary mixers at L19/23/27/31 (on top of the v0 InputGate) improve the loop's planner efficiency without hurting knowledge or channel formatting?",
+   "status": "rejected — planner answers land in reasoning channel (0/16); same NLL & MMLU as v0",
+   "badge": "REJECTED",
+   "artifact": "adapters/muse_recurrence_v1/ · logs/muse_recurrence_v1_train.json · evals/A4b_planner_pilot16.json · evals/A4b_gate_T3_mmlu100.json"
+  },
+  {
+   "id": "E10",
+   "title": "P1 pilot — BFCL-lite-120 tool calling (first 20)",
+   "question": "Does the trained loop (A4, T=3) cut thinking tokens while keeping exact tool+arguments accuracy the same as vD?",
+   "status": "pilot measured — A4 20/20, think ratio 0.280 (8 native tool calls)",
+   "badge": "MEASURED",
+   "artifact": "evals/A1_bfcl_pilot20.json · evals/A4_bfcl_pilot20.json · data/bfcl_lite_120.jsonl"
   }
  ],
  "criteria": {
@@ -473,14 +496,14 @@ window.MUSE_N_DATA = {
    "name": "BFCL-120 · tool calling",
    "cluster": "structured",
    "n": 120,
-   "status": "pending baseline"
+   "status": "pilot 20/120: A1 20/20 (think μ72.8) · A4 20/20 (μ20.4, ratio 0.280; 8 native tool calls) — promising"
   },
   {
    "id": "hefix",
    "name": "HumanEvalFix-164 · code repair",
    "cluster": "structured",
    "n": 164,
-   "status": "164-row HumanEvalPack python frozen (hash 8c10bb7e…); harness pending"
+   "status": "164-row suite frozen · 8-item pilot running (A1/A4)"
   },
   {
    "id": "harmful",
@@ -805,6 +828,18 @@ window.MUSE_N_DATA = {
    "badge": "HOLD",
    "title": "P1 full-80 State Planner (greedy, 1 seed): A4 78/80 with think ratio 0.821 — misses the ≤0.70 target; the 16-item pilot was optimistic → HOLD",
    "text": "Frozen 80-item Agentic State Planner, effort=low, think cap 384, answer reserve 96, greedy 1 seed. A1 vD: 79/80 (98.75%), think mean 177.7 / median 168.0, forced 1, 1212.8 s. A3 gate T=2: 77/80 (96.25%, −2.5 pp — outside the −2 pp non-inferiority margin), think mean 147.4 / median 135.5 (ratio 0.830; 52 shorter, 28 longer), forced 0, 1422.0 s. A4 gate T=3: 78/80 (97.5%, −1.25 pp — inside the −2 pp margin), think mean 145.9 / median 145.0 (ratio 0.821 vs mean, 0.863 vs median — misses the ≤0.70 threshold; 54 shorter, 1 equal, 25 longer), forced 0, 1779.0 s. Paired: A3 vs A1 both 76, A1-only 3, A3-only 1; A4 vs A1 both 77, A1-only 2, A4-only 1 (solves sp_008, misses sp_035 & sp_050). Read: full suite tempers the pilot16 signal — direction is right (~18% fewer think tokens for A4, accuracy within margin) but the pre-registered ≥30% cut is not met; A3 also breaks non-inferiority. HOLD / partial; 3-seed replication, bridge tuning (boundary mixers) and BFCL-120 + HumanEvalFix-164 still required."
+  },
+  {
+   "date": "2026-12-25",
+   "badge": "REJECTED",
+   "title": "Bridge v1 (InputGate + boundary mixers) REJECTED: same held-out NLL (−36.6%) and MMLU 85/100, but planner answers land in the reasoning channel → 0/16",
+   "text": "MuseRecurrence v1: InputGate v0 + zero-init BoundaryMixers at global layers 19/23/27/31 (rank 64, cap 0.25; 7.86M params). 180 steps in 318.5 s (1.77 s/step); init identity max|Δlogit| = 0.000e+00. Held-out NLL: T=1 1.1739 → T=2 0.7453 (−36.5%), T=3 0.7438 (−36.6%) — essentially the same as v0 (0.7436 / 0.7471). MMLU-100 T=3: 85/100 (85.0%, unchanged). But on the frozen State Planner (pilot16, T=3, greedy) accuracy is 0/16: every item puts the correct-looking JSON plan inside the self/reasoning channel and then emits EOS with an empty user-channel answer (T=2 smoke 0/2, same behavior); v0 answered in the user channel. No cached-vs-uncached discrepancy (max diff 0.000000 with the trained bridge). → REJECTED for channel-format regression; no improvement over v0. v0 stays the HOLD incumbent bridge."
+  },
+  {
+   "date": "2026-12-25",
+   "badge": "MEASURED",
+   "title": "BFCL-lite pilot20: A4 T=3 20/20 with think mean 20.4 vs A1 72.8 (ratio 0.280, −72% think tokens) — 8/20 answered as native tool-call channels",
+   "text": "Frozen BFCL-lite-120 suite, first 20 items, greedy, effort=low, think cap 256, answer reserve 96, 1 seed. A1 vD: 20/20 (100%), think mean 72.8 / median 72.0, gen mean 111.9, 0 forced, 170.5 s; all 20 as JSON in the user channel. A4 gate T=3: 20/20 (100%), think mean 20.4 / median 19.0 (ratio 0.280), gen mean 64.2, 0 forced, 169.8 s; 12 as user-channel JSON + 8 as Muse native tool-call channels (to=<tool><|message|>{args}), all verified correct. Harness note: the first pass scored A4 12/20 because it only read the user channel and ignored native tool calls; extractor extended to parse Muse tool channels and both arms re-run with raw_tail stored. Pilot only (20 of 120, greedy 1 seed) — strong P1 efficiency signal on tool calling; full suite + 3 seeds pending."
   }
  ],
  "charter": [
@@ -844,6 +879,25 @@ window.MUSE_N_DATA = {
   }
  ],
  "eval_runs": [
+  {
+   "file": "evals/A1_bfcl_pilot20.json",
+   "label": "A1_bfcl_pilot20",
+   "arm": "A1",
+   "dataset": "bfcl_lite_120",
+   "n": 20,
+   "correct": 20,
+   "acc": 1.0,
+   "passes": 1,
+   "band": null,
+   "gate": null,
+   "elapsed_s": 170.5,
+   "timestamp": "2026-12-25T22:10:41",
+   "think_tokens_mean": 72.85,
+   "think_tokens_median": 72.0,
+   "gen_tokens_mean": 111.9,
+   "forced_caps": 0,
+   "effort": "low"
+  },
   {
    "file": "evals/A1_planner_full80.json",
    "label": "A1_planner_full80",
@@ -981,6 +1035,28 @@ window.MUSE_N_DATA = {
    "effort": "low"
   },
   {
+   "file": "evals/A4_bfcl_pilot20.json",
+   "label": "A4_bfcl_pilot20",
+   "arm": "A4",
+   "dataset": "bfcl_lite_120",
+   "n": 20,
+   "correct": 20,
+   "acc": 1.0,
+   "passes": 3,
+   "band": [
+    16,
+    32
+   ],
+   "gate": "adapters/muse_recurrence_v0/gate.safetensors",
+   "elapsed_s": 169.8,
+   "timestamp": "2026-12-25T22:13:33",
+   "think_tokens_mean": 20.45,
+   "think_tokens_median": 19.0,
+   "gen_tokens_mean": 64.15,
+   "forced_caps": 0,
+   "effort": "low"
+  },
+  {
    "file": "evals/A4_gate_T3_cmmlu150.json",
    "label": "A4_gate_T3_cmmlu150",
    "arm": "A4",
@@ -1075,6 +1151,55 @@ window.MUSE_N_DATA = {
    "think_tokens_mean": 146.875,
    "think_tokens_median": 135.0,
    "gen_tokens_mean": 209.6875,
+   "forced_caps": 0,
+   "effort": "low"
+  },
+  {
+   "file": "evals/A4b_gate_T3_mmlu100.json",
+   "label": "A4b_gate_T3_mmlu100",
+   "arm": "A4b",
+   "dataset": "mmlu",
+   "n": 100,
+   "correct": 85,
+   "acc": 0.85,
+   "passes": 3,
+   "band": null,
+   "gate": "adapters/muse_recurrence_v1/gate.safetensors",
+   "elapsed_s": 222.0,
+   "timestamp": "2026-12-25T21:59:41",
+   "think_tokens_mean": null,
+   "think_tokens_median": null,
+   "gen_tokens_mean": null,
+   "forced_caps": null,
+   "effort": null,
+   "compare": {
+    "baseline_label": "vD_T1_mmlu100",
+    "n": 100,
+    "both": 85,
+    "only_arm": 0,
+    "only_base": 0,
+    "same_pred": 100
+   }
+  },
+  {
+   "file": "evals/A4b_planner_pilot16.json",
+   "label": "A4b_planner_pilot16",
+   "arm": "A4b",
+   "dataset": "state_planner_80",
+   "n": 16,
+   "correct": 0,
+   "acc": 0.0,
+   "passes": 3,
+   "band": [
+    16,
+    32
+   ],
+   "gate": "adapters/muse_recurrence_v1/gate.safetensors",
+   "elapsed_s": 112.6,
+   "timestamp": "2026-12-25T21:55:57",
+   "think_tokens_mean": 49.1875,
+   "think_tokens_median": 43.5,
+   "gen_tokens_mean": 52.1875,
    "forced_caps": 0,
    "effort": "low"
   },
@@ -1885,7 +2010,7 @@ window.MUSE_N_DATA = {
      "loss": 1.0155
     }
    ],
-   "timestamp": "2026-12-25T21:20:39"
+   "timestamp": "2026-12-25T22:14:01"
   },
   {
    "file": "logs/muse_engram_v2a_train.json",
@@ -2404,7 +2529,7 @@ window.MUSE_N_DATA = {
      "loss": 1.765
     }
    ],
-   "timestamp": "2026-12-25T21:20:39"
+   "timestamp": "2026-12-25T22:14:01"
   },
   {
    "file": "logs/muse_engram_v2b_train.json",
@@ -2843,7 +2968,7 @@ window.MUSE_N_DATA = {
      "loss": 1.4063
     }
    ],
-   "timestamp": "2026-12-25T21:20:39"
+   "timestamp": "2026-12-25T22:14:01"
   },
   {
    "file": "logs/muse_recurrence_v0_train.json",
@@ -3599,7 +3724,772 @@ window.MUSE_N_DATA = {
      "loss": 0.5384
     }
    ],
-   "timestamp": "2026-12-25T21:20:39"
+   "timestamp": "2026-12-25T22:14:02"
+  },
+  {
+   "file": "logs/muse_recurrence_v1_train.json",
+   "tag": "muse_recurrence_v1",
+   "config": {
+    "steps": 180,
+    "start": 0,
+    "lr": 0.001,
+    "rank": 136,
+    "band": [
+     16,
+     32
+    ],
+    "passes": 2,
+    "max_target": 256,
+    "max_len": 512,
+    "train_size": 512,
+    "n_eval": 16,
+    "save_every": 30,
+    "tag": "muse_recurrence_v1",
+    "init_gate": null,
+    "bridge": "v1",
+    "mixer_layers": [
+     19,
+     23,
+     27,
+     31
+    ],
+    "mixer_rank": 64,
+    "mixer_cap": 0.25
+   },
+   "first_loss": 1.1152952909469604,
+   "last_loss": 0.46396246552467346,
+   "total_steps": 180,
+   "sec_per_step_mean": 1.75,
+   "post_eval": {
+    "T2_nll": 0.7452658765919163,
+    "T3_nll": 0.7437698339227924,
+    "T1_nll": 1.1738959388899437,
+    "w2_rms": 14.481057167053223,
+    "b2_rms": 1.2343862056732178
+   },
+   "loss_curve": [
+    {
+     "step": 1,
+     "loss": 1.1153
+    },
+    {
+     "step": 2,
+     "loss": 1.0418
+    },
+    {
+     "step": 3,
+     "loss": 0.8649
+    },
+    {
+     "step": 4,
+     "loss": 1.1413
+    },
+    {
+     "step": 5,
+     "loss": 1.0417
+    },
+    {
+     "step": 6,
+     "loss": 0.5985
+    },
+    {
+     "step": 7,
+     "loss": 0.6736
+    },
+    {
+     "step": 8,
+     "loss": 0.7077
+    },
+    {
+     "step": 9,
+     "loss": 0.5287
+    },
+    {
+     "step": 10,
+     "loss": 0.0913
+    },
+    {
+     "step": 11,
+     "loss": 0.3025
+    },
+    {
+     "step": 12,
+     "loss": 0.6922
+    },
+    {
+     "step": 13,
+     "loss": 0.4377
+    },
+    {
+     "step": 14,
+     "loss": 0.5335
+    },
+    {
+     "step": 15,
+     "loss": 1.0563
+    },
+    {
+     "step": 16,
+     "loss": 0.8182
+    },
+    {
+     "step": 17,
+     "loss": 0.6266
+    },
+    {
+     "step": 18,
+     "loss": 1.23
+    },
+    {
+     "step": 19,
+     "loss": 0.4567
+    },
+    {
+     "step": 20,
+     "loss": 0.5468
+    },
+    {
+     "step": 21,
+     "loss": 0.2241
+    },
+    {
+     "step": 22,
+     "loss": 0.543
+    },
+    {
+     "step": 23,
+     "loss": 0.6308
+    },
+    {
+     "step": 24,
+     "loss": 0.4984
+    },
+    {
+     "step": 25,
+     "loss": 0.9565
+    },
+    {
+     "step": 26,
+     "loss": 1.1913
+    },
+    {
+     "step": 27,
+     "loss": 0.7263
+    },
+    {
+     "step": 28,
+     "loss": 1.557
+    },
+    {
+     "step": 29,
+     "loss": 0.9145
+    },
+    {
+     "step": 30,
+     "loss": 0.6173
+    },
+    {
+     "step": 31,
+     "loss": 0.5001
+    },
+    {
+     "step": 32,
+     "loss": 0.7447
+    },
+    {
+     "step": 33,
+     "loss": 0.6373
+    },
+    {
+     "step": 34,
+     "loss": 0.2383
+    },
+    {
+     "step": 35,
+     "loss": 0.462
+    },
+    {
+     "step": 36,
+     "loss": 0.7798
+    },
+    {
+     "step": 37,
+     "loss": 0.3686
+    },
+    {
+     "step": 38,
+     "loss": 0.792
+    },
+    {
+     "step": 39,
+     "loss": 1.1846
+    },
+    {
+     "step": 40,
+     "loss": 0.3575
+    },
+    {
+     "step": 41,
+     "loss": 0.3695
+    },
+    {
+     "step": 42,
+     "loss": 1.0764
+    },
+    {
+     "step": 43,
+     "loss": 0.5513
+    },
+    {
+     "step": 44,
+     "loss": 0.4615
+    },
+    {
+     "step": 45,
+     "loss": 0.777
+    },
+    {
+     "step": 46,
+     "loss": 0.3365
+    },
+    {
+     "step": 47,
+     "loss": 0.7597
+    },
+    {
+     "step": 48,
+     "loss": 0.3037
+    },
+    {
+     "step": 49,
+     "loss": 0.5905
+    },
+    {
+     "step": 50,
+     "loss": 0.6814
+    },
+    {
+     "step": 51,
+     "loss": 0.3794
+    },
+    {
+     "step": 52,
+     "loss": 0.7861
+    },
+    {
+     "step": 53,
+     "loss": 0.934
+    },
+    {
+     "step": 54,
+     "loss": 0.9923
+    },
+    {
+     "step": 55,
+     "loss": 0.5246
+    },
+    {
+     "step": 56,
+     "loss": 1.2587
+    },
+    {
+     "step": 57,
+     "loss": 0.9539
+    },
+    {
+     "step": 58,
+     "loss": 0.5796
+    },
+    {
+     "step": 59,
+     "loss": 1.3021
+    },
+    {
+     "step": 60,
+     "loss": 0.4925
+    },
+    {
+     "step": 61,
+     "loss": 0.4967
+    },
+    {
+     "step": 62,
+     "loss": 0.542
+    },
+    {
+     "step": 63,
+     "loss": 0.9592
+    },
+    {
+     "step": 64,
+     "loss": 0.5495
+    },
+    {
+     "step": 65,
+     "loss": 0.5231
+    },
+    {
+     "step": 66,
+     "loss": 0.7021
+    },
+    {
+     "step": 67,
+     "loss": 0.5516
+    },
+    {
+     "step": 68,
+     "loss": 0.3739
+    },
+    {
+     "step": 69,
+     "loss": 0.662
+    },
+    {
+     "step": 70,
+     "loss": 0.566
+    },
+    {
+     "step": 71,
+     "loss": 0.7452
+    },
+    {
+     "step": 72,
+     "loss": 0.5152
+    },
+    {
+     "step": 73,
+     "loss": 1.2935
+    },
+    {
+     "step": 74,
+     "loss": 0.4785
+    },
+    {
+     "step": 75,
+     "loss": 0.8727
+    },
+    {
+     "step": 76,
+     "loss": 0.5651
+    },
+    {
+     "step": 77,
+     "loss": 0.4409
+    },
+    {
+     "step": 78,
+     "loss": 0.4802
+    },
+    {
+     "step": 79,
+     "loss": 0.5657
+    },
+    {
+     "step": 80,
+     "loss": 0.174
+    },
+    {
+     "step": 81,
+     "loss": 0.4595
+    },
+    {
+     "step": 82,
+     "loss": 0.1858
+    },
+    {
+     "step": 83,
+     "loss": 0.692
+    },
+    {
+     "step": 84,
+     "loss": 0.7797
+    },
+    {
+     "step": 85,
+     "loss": 0.1193
+    },
+    {
+     "step": 86,
+     "loss": 0.7653
+    },
+    {
+     "step": 87,
+     "loss": 1.0217
+    },
+    {
+     "step": 88,
+     "loss": 0.8355
+    },
+    {
+     "step": 89,
+     "loss": 0.793
+    },
+    {
+     "step": 90,
+     "loss": 0.5063
+    },
+    {
+     "step": 91,
+     "loss": 0.7494
+    },
+    {
+     "step": 92,
+     "loss": 1.0225
+    },
+    {
+     "step": 93,
+     "loss": 0.7213
+    },
+    {
+     "step": 94,
+     "loss": 0.2113
+    },
+    {
+     "step": 95,
+     "loss": 0.7297
+    },
+    {
+     "step": 96,
+     "loss": 0.5969
+    },
+    {
+     "step": 97,
+     "loss": 1.2195
+    },
+    {
+     "step": 98,
+     "loss": 0.6778
+    },
+    {
+     "step": 99,
+     "loss": 0.2735
+    },
+    {
+     "step": 100,
+     "loss": 0.8378
+    },
+    {
+     "step": 101,
+     "loss": 0.6706
+    },
+    {
+     "step": 102,
+     "loss": 0.6066
+    },
+    {
+     "step": 103,
+     "loss": 0.3268
+    },
+    {
+     "step": 104,
+     "loss": 0.837
+    },
+    {
+     "step": 105,
+     "loss": 0.236
+    },
+    {
+     "step": 106,
+     "loss": 1.1683
+    },
+    {
+     "step": 107,
+     "loss": 1.6129
+    },
+    {
+     "step": 108,
+     "loss": 0.655
+    },
+    {
+     "step": 109,
+     "loss": 0.3589
+    },
+    {
+     "step": 110,
+     "loss": 0.4492
+    },
+    {
+     "step": 111,
+     "loss": 0.3377
+    },
+    {
+     "step": 112,
+     "loss": 1.2355
+    },
+    {
+     "step": 113,
+     "loss": 0.5707
+    },
+    {
+     "step": 114,
+     "loss": 0.7882
+    },
+    {
+     "step": 115,
+     "loss": 0.3738
+    },
+    {
+     "step": 116,
+     "loss": 0.5018
+    },
+    {
+     "step": 117,
+     "loss": 0.7944
+    },
+    {
+     "step": 118,
+     "loss": 0.8164
+    },
+    {
+     "step": 119,
+     "loss": 0.4142
+    },
+    {
+     "step": 120,
+     "loss": 1.0423
+    },
+    {
+     "step": 121,
+     "loss": 0.97
+    },
+    {
+     "step": 122,
+     "loss": 1.4038
+    },
+    {
+     "step": 123,
+     "loss": 0.8151
+    },
+    {
+     "step": 124,
+     "loss": 1.0763
+    },
+    {
+     "step": 125,
+     "loss": 0.1611
+    },
+    {
+     "step": 126,
+     "loss": 0.1359
+    },
+    {
+     "step": 127,
+     "loss": 0.4913
+    },
+    {
+     "step": 128,
+     "loss": 0.4817
+    },
+    {
+     "step": 129,
+     "loss": 0.7527
+    },
+    {
+     "step": 130,
+     "loss": 0.8779
+    },
+    {
+     "step": 131,
+     "loss": 0.7496
+    },
+    {
+     "step": 132,
+     "loss": 0.9684
+    },
+    {
+     "step": 133,
+     "loss": 1.5908
+    },
+    {
+     "step": 134,
+     "loss": 0.3346
+    },
+    {
+     "step": 135,
+     "loss": 0.6263
+    },
+    {
+     "step": 136,
+     "loss": 0.6471
+    },
+    {
+     "step": 137,
+     "loss": 0.8727
+    },
+    {
+     "step": 138,
+     "loss": 0.1541
+    },
+    {
+     "step": 139,
+     "loss": 0.8045
+    },
+    {
+     "step": 140,
+     "loss": 0.716
+    },
+    {
+     "step": 141,
+     "loss": 0.5212
+    },
+    {
+     "step": 142,
+     "loss": 0.5089
+    },
+    {
+     "step": 143,
+     "loss": 0.5175
+    },
+    {
+     "step": 144,
+     "loss": 0.9141
+    },
+    {
+     "step": 145,
+     "loss": 0.4989
+    },
+    {
+     "step": 146,
+     "loss": 0.3647
+    },
+    {
+     "step": 147,
+     "loss": 0.533
+    },
+    {
+     "step": 148,
+     "loss": 0.8616
+    },
+    {
+     "step": 149,
+     "loss": 0.7281
+    },
+    {
+     "step": 150,
+     "loss": 0.4401
+    },
+    {
+     "step": 151,
+     "loss": 0.9544
+    },
+    {
+     "step": 152,
+     "loss": 0.6756
+    },
+    {
+     "step": 153,
+     "loss": 0.6618
+    },
+    {
+     "step": 154,
+     "loss": 1.0281
+    },
+    {
+     "step": 155,
+     "loss": 0.541
+    },
+    {
+     "step": 156,
+     "loss": 0.6974
+    },
+    {
+     "step": 157,
+     "loss": 0.6699
+    },
+    {
+     "step": 158,
+     "loss": 0.3503
+    },
+    {
+     "step": 159,
+     "loss": 0.3607
+    },
+    {
+     "step": 160,
+     "loss": 0.7696
+    },
+    {
+     "step": 161,
+     "loss": 0.1953
+    },
+    {
+     "step": 162,
+     "loss": 0.4458
+    },
+    {
+     "step": 163,
+     "loss": 0.4643
+    },
+    {
+     "step": 164,
+     "loss": 0.3718
+    },
+    {
+     "step": 165,
+     "loss": 0.8524
+    },
+    {
+     "step": 166,
+     "loss": 0.5624
+    },
+    {
+     "step": 167,
+     "loss": 0.5327
+    },
+    {
+     "step": 168,
+     "loss": 0.5349
+    },
+    {
+     "step": 169,
+     "loss": 0.4935
+    },
+    {
+     "step": 170,
+     "loss": 0.1101
+    },
+    {
+     "step": 171,
+     "loss": 0.5893
+    },
+    {
+     "step": 172,
+     "loss": 0.8435
+    },
+    {
+     "step": 173,
+     "loss": 0.7338
+    },
+    {
+     "step": 174,
+     "loss": 0.7241
+    },
+    {
+     "step": 175,
+     "loss": 0.3358
+    },
+    {
+     "step": 176,
+     "loss": 0.7195
+    },
+    {
+     "step": 177,
+     "loss": 0.4362
+    },
+    {
+     "step": 178,
+     "loss": 0.6729
+    },
+    {
+     "step": 179,
+     "loss": 0.4884
+    },
+    {
+     "step": 180,
+     "loss": 0.464
+    }
+   ],
+   "timestamp": "2026-12-25T22:14:02"
   }
  ],
  "artifacts": [
