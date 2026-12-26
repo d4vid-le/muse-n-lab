@@ -182,6 +182,19 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
   not promoted. Huge improvement over v1 (MMLU −13.0, CMMLU −27.3). Next: single site,
   rank 16, cap 0.05, more general mix.
 
+### Engram v2b — lightest recipe, passes S2 + G1 (ACTIVE, 1 seed)
+
+- Recipe: sites [0, 11], rank 16, gate cap 0.05, lr 3e-4, 65% WikiText-2 general text,
+  100 steps on the GSM8K-train + general mix; 34.0M params; init identity 0.000e+00;
+  1.59 s/step.
+- Held-out GSM8K-trace NLL: 1.1739 → **1.0779 (−8.18%)**. Held-out WikiText-2 test NLL
+  (2,040 tokens): 2.5168 → **2.4680 (−1.94%)**.
+- MMLU-100: **85/100 (85.0%)** — 0 gained, 0 lost, 99/100 same predictions, 181.8 s.
+  CMMLU-150: **100/150 (66.7%)** — +0.7 pp (+2/−1, 146/150 same predictions), 82.1 s.
+- Decision: G1 passes on both (Δ 0.0 / +0.7 pp); S2 thresholds pass (domain NLL ≥ 2% better,
+  general NLL regression ≤ +0.5%) → **ACTIVE** under the pre-registered rule, on one
+  training seed. Replication and the loop × table 2×2 (A6) are next.
+
 ## E6 — Structured-work pilot: Agentic State Planner (P1)
 
 - **Frozen suite:** `data/state_planner_80.jsonl` (80 items, seed 20261225; SHA-256
@@ -206,9 +219,15 @@ MMLU-100 and CMMLU-150 with the trained gate at T=2 (arm A3) and T=3 (arm A4) us
   - Read: encouraging pilot for P1 (A4 meets the 0.70 ratio target at non-inferior/better accuracy)
     but NOT a promotion: n=16 of 80, greedy 1 seed, the accuracy delta is one item. Next: full
     80 items × 3 seeds, then BFCL-120 and HumanEvalFix-164.
-- **Also frozen (not yet run):** `data/humanevalfix_python.jsonl` — 164 Python rows from
-  BigCode HumanEvalPack test split (instruction + buggy code → fix; tests execute in a
-  sandbox; SHA-256 `8c10bb7e…`). BFCL-120 still to build.
+- **Frozen companion suites (built; model runs pending):**
+  - `data/humanevalfix_python.jsonl` — 164 Python rows from BigCode HumanEvalPack test split
+    (instruction + buggy code → fix; tests execute in a subprocess sandbox; SHA-256
+    `8c10bb7e…`). Harness `experiments/eval_humanevalfix.py`; self-test (no model):
+    canonical solutions **164/164 pass**, buggy solutions **0/164 pass** — verifier verified.
+  - `data/bfcl_lite_120.jsonl` — synthetic BFCL-lite tool-calling suite (120 items, seed
+    20261226; 10 tools, 4–7 candidates per request, exact `{"name","arguments"}` JSON; SHA-256
+    `d73d89db…`). Generator + verifier `experiments/make_bfcl_lite.py`; harness
+    `experiments/eval_bfcl.py`.
 
 ## E7 — Relay-LoRA and 2×2 interaction (planned)
 

@@ -50,6 +50,11 @@ layout plus `models/`, raw stdout logs and build screenshots.
   general WikiText NLL **−3.6%** (2.5168→2.4261); MMLU-100 **83/100** (85→83, −2.0 pp) and
   CMMLU-150 **101/150** (66→67.3%, +1.3 pp). Guardrail G1 (Δ ≥ −1.5 pp each) passes CMMLU
   but MMLU misses by 0.5 pp → **HOLD**, not promoted. Adapter (137 MB fp32) stays local.
+- **Muse-Engram v2b (lightest recipe) — ACTIVE on 1 seed:** sites 0/11, rank 16, gate cap
+  0.05, lr 3e-4, 65% WikiText-2 general mix, 100 steps. Held-out domain NLL **−8.2%**
+  (1.1739→1.0779), general NLL **−1.9%** (2.5168→2.4680); MMLU-100 **85/100** (unchanged,
+  0 gained / 0 lost), CMMLU-150 **100/150** (66.7%, +0.7 pp). Passes S2 thresholds and
+  guardrail G1 → ACTIVE per decision rule (1 seed; replication pending). Adapter stays local.
 - **P1 structured-work pilot in progress:** frozen Agentic State Planner (80 items, hash
   `2dcddef3…`) built; cached looped-generation harness verified bit-exact; first-16 pilot
   **pilot result (first 16 of 80, greedy, 1 seed):** A1 vD 15/16, think mean 218.1; A3

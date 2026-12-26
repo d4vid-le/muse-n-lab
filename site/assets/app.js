@@ -14,7 +14,7 @@
   };
   const cls = (s) => {
     const t = String(s || "").toLowerCase();
-    if (/measured|win|pass|promoted/.test(t)) return "measured";
+    if (/measured|win|pass|promoted|active/.test(t)) return "measured";
     if (/running/.test(t)) return "running";
     if (/queued|optional|hold|partial/.test(t)) return "queued";
     if (/rejected|fail/.test(t)) return "rejected";
@@ -235,7 +235,9 @@
   }
   function renderRatioChart() {
     const host = $("#chart-ratio");
-    const pr = (D.eval_runs || []).filter((r) => r.dataset === "state_planner_80" && r.think_tokens_mean != null);
+    const allPr = (D.eval_runs || []).filter((r) => r.dataset === "state_planner_80" && r.think_tokens_mean != null);
+    const fullPr = allPr.filter((r) => r.n === 80);
+    const pr = fullPr.length ? fullPr : allPr;
     if (pr.length) {
       const base = pr.find((r) => r.arm === "A1");
       const rows = pr.slice().sort((a, b) => String(a.arm).localeCompare(String(b.arm)));
@@ -252,7 +254,8 @@
           <div class="subtle mono">${ratio != null ? "ratio " + ratio.toFixed(2) + (hit ? " ✓ ≤ 0.70" : "") + (accDelta != null ? " · acc " + (accDelta >= 0 ? "+" : "") + accDelta.toFixed(1) + " pp" : "") : "baseline"}</div>
         </div>`;
       });
-      html += `</div><p class="subtle" style="margin:10px 0 0">State Planner pilot (frozen first-${esc(rows[0] && rows[0].n)} items · effort ${esc(rows[0] && rows[0].effort || "low")} · greedy · 1 seed). Target: ratio ≤ 0.70 with accuracy non-inferior within −2 pp. Provisional — pilot subset only.</p>`;
+      const nItems = rows[0] && rows[0].n;
+      html += `</div><p class="subtle" style="margin:10px 0 0">State Planner ${nItems === 80 ? "full 80-item suite" : "pilot (first " + esc(nItems) + " of 80 items)"} · effort ${esc(rows[0] && rows[0].effort || "low")} · greedy · 1 seed. Target: ratio ≤ 0.70 with accuracy non-inferior within −2 pp. ${nItems === 80 ? "Provisional — 3-seed replication and BFCL / HumanEvalFix still pending." : "Pilot subset only."}</p>`;
       host.innerHTML = html;
       return;
     }

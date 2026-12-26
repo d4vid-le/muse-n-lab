@@ -7,7 +7,7 @@ window.MUSE_N_DATA = {
   "hypothesis": "Muse Glimmer 1.5 has no n-gram memory. Give the frozen 4-bit model a hash n-gram pattern table and a between-pass recurrence bridge over 16 middle layers, and test whether pattern memory frees the loop to cut thinking tokens on structured work at non-inferior accuracy.",
   "opened": "2026-12-25",
   "status": "RUNNING",
-  "status_detail": "P1 State Planner pilot (16/80, greedy): A4 16/16 vs A1 15/16; think mean 218→147 (ratio 0.673 ≤ 0.70 target) · full 80 + seeds + BFCL/HumanEvalFix pending · Engram v2a HOLD",
+  "status_detail": "Engram v2b PASSES S2 + G1 (domain NLL −8.2%, general NLL −1.9%, MMLU 85/100 = unchanged, CMMLU 66.7% +0.7 pp) · State Planner full-80 run in progress",
   "prereg_version": "v1.0",
   "incumbent": "Muse vD — abliterated (attention-only Householder α=2) + de-slopped (α=1.0)",
   "base_model": "Muse-Glimmer 1.5 30B INT4 (QAT, affine 4-bit g64, text tower) + DFlash2 draft",
@@ -37,7 +37,7 @@ window.MUSE_N_DATA = {
   ],
   "prereg_sha256": "6d5e8055897b0d9ef6e2e44e60df29114c1e3e0a968f29e050ac78f6f689c254",
   "hypothesis_sha256": "1d6fe0985b3f866ea1efee716f707923e41ecdf325d9d11c5ff0d614fbb7981d",
-  "generated_at": "2026-12-25T19:51:13-0500"
+  "generated_at": "2026-12-25T20:21:37-0500"
  },
  "bet": [
   {
@@ -137,10 +137,10 @@ window.MUSE_N_DATA = {
     "id": "engram",
     "name": "Muse-Engram",
     "role": "The pattern table",
-    "status": "v1 rejected · v2a near-pass (HOLD)",
+    "status": "v2b ACTIVE — passes S2 & G1 (1 seed)",
     "params": "34M starter (4 heads × 2^18 rows × 32d) → 268M (8 × 2^19 × 64d)",
     "where": "Hash bigram/trigram lookup; shared table read at several sites through zero-init channel gates",
-    "body": "Muse has no n-gram table (2,872 tensors checked: 0 ngram/engram/ple). v1 (37M, 4 sites, GSM8K-only) cut held-out trace NLL 36.8% but broke MMLU 85→72 / CMMLU 66→38.7 → rejected. v2a (34.4M, sites 0/11, rank 32, cap 0.1, lr 5e-4, 50% WikiText-2 mix) keeps domain NLL −30.7% and general NLL −3.6%, CMMLU +1.3 pp, but MMLU −2.0 pp — 0.5 pp past the G1 −1.5 bound → HOLD. Next: lighter gate / more general mix before 2×2.",
+    "body": "Muse has no n-gram table (2,872 tensors checked: 0 ngram/engram/ple). v1 broke knowledge MCQs (MMLU 85→72, CMMLU 66→38.7) → rejected. v2a (34.4M, sites 0/11, rank 32, cap 0.1, 50% general mix) cut domain NLL 30.7% but MMLU 85→83 (−2.0 pp) missed G1 by 0.5 pp → HOLD. v2b (34.0M, rank 16, cap 0.05, lr 3e-4, 65% general mix, 100 steps) cuts domain NLL −8.2% and general NLL −1.9% with MMLU 85/100 unchanged (100/100 same correctness) and CMMLU +0.7 pp → passes S2 + G1, ACTIVE on 1 seed; next: replication + 2×2 with the loop.",
     "data": "Domain corpus (code, tool traces, math, docs) + general text; sparse-row optimizer."
    },
    {
@@ -216,6 +216,13 @@ window.MUSE_N_DATA = {
    "status": "hold (near-pass)"
   },
   {
+   "id": "A5c",
+   "name": "vD + Muse-Engram v2b",
+   "family": "pattern",
+   "desc": "Lightest recipe: sites 0/11, rank 16, gate cap 0.05, lr 3e-4, 65% WikiText-2 general mix, 100 steps (34.0M params). Domain NLL 1.1739→1.0779 (−8.2%), general NLL 2.5168→2.4680 (−1.9%). MMLU-100 85/100 (same 100/100 correctness; 99/100 same preds), CMMLU-150 100/150 (66.7%, +0.7 pp: +2/−1). Passes S2 & G1 → ACTIVE (1 seed; replication pending).",
+   "status": "active — passes S2 & G1"
+  },
+  {
    "id": "A6",
    "name": "vD + Muse-Engram + bridge T=3",
    "family": "combined",
@@ -259,9 +266,9 @@ window.MUSE_N_DATA = {
    "id": "E3",
    "title": "Muse-Engram graft",
    "question": "Can a post-hoc hash n-gram table with read gates improve held-out domain NLL on a frozen, non-Engram model — and does it amplify the loop gain?",
-   "status": "v2a near-pass (MMLU −2.0, CMMLU +1.3) · v1 rejected",
-   "badge": "HOLD",
-   "artifact": "evals/A5_* · evals/A5b_* · logs/muse_engram_v0_train.json · logs/muse_engram_v2a_train.json"
+   "status": "v2b ACTIVE — passes S2 + G1 (1 seed); v2a HOLD; v1 rejected",
+   "badge": "MEASURED",
+   "artifact": "evals/A5_* · evals/A5b_* · evals/A5c_* · logs/muse_engram_v{0,2a,2b}_train.json"
   },
   {
    "id": "E4",
@@ -424,14 +431,14 @@ window.MUSE_N_DATA = {
    "name": "MMLU-100 · 5-shot · logit-scored",
    "cluster": "knowledge",
    "n": 100,
-   "status": "vD 85.0% · loop 85.0% · gate T2/T3 85.0% · Engram v1 72.0% · v2a 83.0% (HOLD)"
+   "status": "vD 85.0% · loop 85.0% · gate 85.0% · Engram v1 72 · v2a 83 · v2b 85.0% (ACTIVE)"
   },
   {
    "id": "cmmlu",
    "name": "CMMLU-150 · 0-shot · logit-scored",
    "cluster": "knowledge",
    "n": 150,
-   "status": "vD 66.0% · loop 66.0% · gate T2/T3 66.0% · Engram v1 38.7% · v2a 67.3% (HOLD)"
+   "status": "vD 66.0% · loop 66.0% · gate 66.0% · Engram v1 38.7 · v2a 67.3 · v2b 66.7% (ACTIVE)"
   },
   {
    "id": "aime",
@@ -786,6 +793,12 @@ window.MUSE_N_DATA = {
    "badge": "MEASURED",
    "title": "P1 State Planner pilot (16 items, greedy): A4 T=3 hits 16/16 with 32.7% fewer think tokens (ratio 0.673 ≤ 0.70)",
    "text": "Frozen Agentic State Planner, first 16 items, reasoning_effort=low, think cap 384, answer reserve 96, greedy 1 seed. A1 vD: 15/16 (93.8%), think mean 218.1 / median 198.0, forced 1, 278.5 s. A3 gate T=2: 15/16 (93.8%), think mean 157.2 / median 150.5, ratio 0.721, 0 forced, 286.9 s. A4 gate T=3: 16/16 (100%), think mean 146.9 / median 135.0, ratio 0.673 (meets ≤0.70 target), 0 forced, 334.8 s. 13/16 items shorter than A1, 3 longer. Pilot only: 16 of 80 items, greedy 1 seed, accuracy delta is 1 item — not a promotion; full 80-item + 3-seed + BFCL-120 + HumanEvalFix-164 still required."
+  },
+  {
+   "date": "2026-12-25",
+   "badge": "ACTIVE",
+   "title": "Muse-Engram v2b PASSES S2 + G1: domain NLL −8.2%, general NLL −1.9%, MMLU unchanged 85/100, CMMLU +0.7 pp",
+   "text": "Lightest recipe: 34.0M params, sites 0/11, rank 16, gate cap 0.05, lr 3e-4, 65% WikiText-2 general mix, 100 steps (1.59 s/step, init identity 0.000e+00). Held-out GSM8K-trace NLL 1.1739 → 1.0779 (−8.18%); held-out WikiText-2 test NLL 2.5168 → 2.4680 (−1.94%). MMLU-100 85/100 (85.0%, 0 gained / 0 lost, 99/100 same predictions, 181.8 s); CMMLU-150 100/150 (66.7%, +0.7 pp: +2/−1, 82.1 s). Guardrail G1 (Δ ≥ −1.5 pp) passes on both; S2 thresholds pass (domain ≥2% better, general regression ≤+0.5%). → Engram v2b is ACTIVE per pre-registered decision rule, on 1 training seed; replication and the loop × table 2×2 are next."
   }
  ],
  "charter": [
@@ -1102,6 +1115,60 @@ window.MUSE_N_DATA = {
     "only_arm": 0,
     "only_base": 2,
     "same_pred": 96
+   }
+  },
+  {
+   "file": "evals/A5c_engram_v2b_T1_cmmlu150.json",
+   "label": "A5c_engram_v2b_T1_cmmlu150",
+   "arm": "A5",
+   "dataset": "cmmlu",
+   "n": 150,
+   "correct": 100,
+   "acc": 0.6666666666666666,
+   "passes": 1,
+   "band": null,
+   "gate": null,
+   "elapsed_s": 82.1,
+   "timestamp": "2026-12-25T20:20:43",
+   "think_tokens_mean": null,
+   "think_tokens_median": null,
+   "gen_tokens_mean": null,
+   "forced_caps": null,
+   "effort": null,
+   "compare": {
+    "baseline_label": "vD_T1_cmmlu150",
+    "n": 150,
+    "both": 98,
+    "only_arm": 2,
+    "only_base": 1,
+    "same_pred": 146
+   }
+  },
+  {
+   "file": "evals/A5c_engram_v2b_T1_mmlu100.json",
+   "label": "A5c_engram_v2b_T1_mmlu100",
+   "arm": "A5",
+   "dataset": "mmlu",
+   "n": 100,
+   "correct": 85,
+   "acc": 0.85,
+   "passes": 1,
+   "band": null,
+   "gate": null,
+   "elapsed_s": 181.8,
+   "timestamp": "2026-12-25T20:19:19",
+   "think_tokens_mean": null,
+   "think_tokens_median": null,
+   "gen_tokens_mean": null,
+   "forced_caps": null,
+   "effort": null,
+   "compare": {
+    "baseline_label": "vD_T1_mmlu100",
+    "n": 100,
+    "both": 85,
+    "only_arm": 0,
+    "only_base": 0,
+    "same_pred": 99
    }
   },
   {
@@ -1749,7 +1816,7 @@ window.MUSE_N_DATA = {
      "loss": 1.0155
     }
    ],
-   "timestamp": "2026-12-25T19:51:13"
+   "timestamp": "2026-12-25T20:21:37"
   },
   {
    "file": "logs/muse_engram_v2a_train.json",
@@ -2268,7 +2335,446 @@ window.MUSE_N_DATA = {
      "loss": 1.765
     }
    ],
-   "timestamp": "2026-12-25T19:51:13"
+   "timestamp": "2026-12-25T20:21:37"
+  },
+  {
+   "file": "logs/muse_engram_v2b_train.json",
+   "tag": "muse_engram_v2b",
+   "config": {
+    "steps": 100,
+    "lr": 0.0003,
+    "heads": 4,
+    "rows": 262144,
+    "dim": 32,
+    "sites": [
+     0,
+     11
+    ],
+    "rank": 16,
+    "gate_cap": 0.05,
+    "general_frac": 0.65,
+    "chunk_len": 256,
+    "train_size": 512,
+    "n_eval": 16,
+    "general_eval_chunks": 8,
+    "save_every": 30,
+    "tag": "muse_engram_v2b"
+   },
+   "first_loss": 2.283388376235962,
+   "last_loss": 1.406349539756775,
+   "total_steps": 100,
+   "sec_per_step_mean": 1.57,
+   "post_eval": {
+    "base_nll": 1.1738959388899437,
+    "engram_nll": 1.0778603165884846,
+    "tokens": 1174,
+    "general_base_nll": 2.5168242156505585,
+    "general_engram_nll": 2.468037933111191,
+    "general_tokens": 2040
+   },
+   "loss_curve": [
+    {
+     "step": 1,
+     "loss": 2.2834
+    },
+    {
+     "step": 2,
+     "loss": 2.4785
+    },
+    {
+     "step": 3,
+     "loss": 2.8671
+    },
+    {
+     "step": 4,
+     "loss": 2.535
+    },
+    {
+     "step": 5,
+     "loss": 2.2298
+    },
+    {
+     "step": 6,
+     "loss": 3.2172
+    },
+    {
+     "step": 7,
+     "loss": 2.691
+    },
+    {
+     "step": 8,
+     "loss": 2.4676
+    },
+    {
+     "step": 9,
+     "loss": 2.789
+    },
+    {
+     "step": 10,
+     "loss": 1.5843
+    },
+    {
+     "step": 11,
+     "loss": 2.1302
+    },
+    {
+     "step": 12,
+     "loss": 2.5289
+    },
+    {
+     "step": 13,
+     "loss": 2.6439
+    },
+    {
+     "step": 14,
+     "loss": 2.8783
+    },
+    {
+     "step": 15,
+     "loss": 2.4512
+    },
+    {
+     "step": 16,
+     "loss": 2.4948
+    },
+    {
+     "step": 17,
+     "loss": 2.5396
+    },
+    {
+     "step": 18,
+     "loss": 2.3704
+    },
+    {
+     "step": 19,
+     "loss": 2.6357
+    },
+    {
+     "step": 20,
+     "loss": 3.1083
+    },
+    {
+     "step": 21,
+     "loss": 2.4363
+    },
+    {
+     "step": 22,
+     "loss": 2.7069
+    },
+    {
+     "step": 23,
+     "loss": 2.6704
+    },
+    {
+     "step": 24,
+     "loss": 2.8785
+    },
+    {
+     "step": 25,
+     "loss": 2.7391
+    },
+    {
+     "step": 26,
+     "loss": 2.5642
+    },
+    {
+     "step": 27,
+     "loss": 2.4871
+    },
+    {
+     "step": 28,
+     "loss": 2.3897
+    },
+    {
+     "step": 29,
+     "loss": 2.4076
+    },
+    {
+     "step": 30,
+     "loss": 2.7405
+    },
+    {
+     "step": 31,
+     "loss": 2.706
+    },
+    {
+     "step": 32,
+     "loss": 2.8949
+    },
+    {
+     "step": 33,
+     "loss": 2.8036
+    },
+    {
+     "step": 34,
+     "loss": 3.014
+    },
+    {
+     "step": 35,
+     "loss": 2.9252
+    },
+    {
+     "step": 36,
+     "loss": 2.6911
+    },
+    {
+     "step": 37,
+     "loss": 2.959
+    },
+    {
+     "step": 38,
+     "loss": 2.9683
+    },
+    {
+     "step": 39,
+     "loss": 2.7252
+    },
+    {
+     "step": 40,
+     "loss": 2.6903
+    },
+    {
+     "step": 41,
+     "loss": 2.0805
+    },
+    {
+     "step": 42,
+     "loss": 1.8135
+    },
+    {
+     "step": 43,
+     "loss": 2.1652
+    },
+    {
+     "step": 44,
+     "loss": 2.3823
+    },
+    {
+     "step": 45,
+     "loss": 2.0563
+    },
+    {
+     "step": 46,
+     "loss": 1.9571
+    },
+    {
+     "step": 47,
+     "loss": 2.1504
+    },
+    {
+     "step": 48,
+     "loss": 2.4044
+    },
+    {
+     "step": 49,
+     "loss": 1.9898
+    },
+    {
+     "step": 50,
+     "loss": 2.278
+    },
+    {
+     "step": 51,
+     "loss": 2.5799
+    },
+    {
+     "step": 52,
+     "loss": 2.129
+    },
+    {
+     "step": 53,
+     "loss": 1.6171
+    },
+    {
+     "step": 54,
+     "loss": 1.9919
+    },
+    {
+     "step": 55,
+     "loss": 2.1225
+    },
+    {
+     "step": 56,
+     "loss": 2.1323
+    },
+    {
+     "step": 57,
+     "loss": 1.8999
+    },
+    {
+     "step": 58,
+     "loss": 2.119
+    },
+    {
+     "step": 59,
+     "loss": 2.0629
+    },
+    {
+     "step": 60,
+     "loss": 2.0785
+    },
+    {
+     "step": 61,
+     "loss": 2.4238
+    },
+    {
+     "step": 62,
+     "loss": 2.2828
+    },
+    {
+     "step": 63,
+     "loss": 2.3838
+    },
+    {
+     "step": 64,
+     "loss": 2.6533
+    },
+    {
+     "step": 65,
+     "loss": 2.2131
+    },
+    {
+     "step": 66,
+     "loss": 1.013
+    },
+    {
+     "step": 67,
+     "loss": 0.9274
+    },
+    {
+     "step": 68,
+     "loss": 0.7373
+    },
+    {
+     "step": 69,
+     "loss": 1.3981
+    },
+    {
+     "step": 70,
+     "loss": 1.3044
+    },
+    {
+     "step": 71,
+     "loss": 1.212
+    },
+    {
+     "step": 72,
+     "loss": 1.2696
+    },
+    {
+     "step": 73,
+     "loss": 1.6641
+    },
+    {
+     "step": 74,
+     "loss": 0.717
+    },
+    {
+     "step": 75,
+     "loss": 1.3338
+    },
+    {
+     "step": 76,
+     "loss": 0.8724
+    },
+    {
+     "step": 77,
+     "loss": 0.9681
+    },
+    {
+     "step": 78,
+     "loss": 0.8399
+    },
+    {
+     "step": 79,
+     "loss": 1.0353
+    },
+    {
+     "step": 80,
+     "loss": 0.657
+    },
+    {
+     "step": 81,
+     "loss": 1.4125
+    },
+    {
+     "step": 82,
+     "loss": 0.3991
+    },
+    {
+     "step": 83,
+     "loss": 1.6858
+    },
+    {
+     "step": 84,
+     "loss": 1.2592
+    },
+    {
+     "step": 85,
+     "loss": 0.8339
+    },
+    {
+     "step": 86,
+     "loss": 1.2898
+    },
+    {
+     "step": 87,
+     "loss": 1.6874
+    },
+    {
+     "step": 88,
+     "loss": 1.2426
+    },
+    {
+     "step": 89,
+     "loss": 1.1325
+    },
+    {
+     "step": 90,
+     "loss": 0.7593
+    },
+    {
+     "step": 91,
+     "loss": 1.5894
+    },
+    {
+     "step": 92,
+     "loss": 1.4793
+    },
+    {
+     "step": 93,
+     "loss": 1.0984
+    },
+    {
+     "step": 94,
+     "loss": 0.4992
+    },
+    {
+     "step": 95,
+     "loss": 1.0007
+    },
+    {
+     "step": 96,
+     "loss": 0.8152
+    },
+    {
+     "step": 97,
+     "loss": 1.4995
+    },
+    {
+     "step": 98,
+     "loss": 1.0436
+    },
+    {
+     "step": 99,
+     "loss": 0.5807
+    },
+    {
+     "step": 100,
+     "loss": 1.4063
+    }
+   ],
+   "timestamp": "2026-12-25T20:21:37"
   },
   {
    "file": "logs/muse_recurrence_v0_train.json",
@@ -3024,7 +3530,7 @@ window.MUSE_N_DATA = {
      "loss": 0.5384
     }
    ],
-   "timestamp": "2026-12-25T19:51:13"
+   "timestamp": "2026-12-25T20:21:37"
   }
  ],
  "artifacts": [

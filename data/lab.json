@@ -7,7 +7,7 @@
     "hypothesis": "Muse Glimmer 1.5 has no n-gram memory. Give the frozen 4-bit model a hash n-gram pattern table and a between-pass recurrence bridge over 16 middle layers, and test whether pattern memory frees the loop to cut thinking tokens on structured work at non-inferior accuracy.",
     "opened": "2026-12-25",
     "status": "RUNNING",
-    "status_detail": "P1 State Planner pilot (16/80, greedy): A4 16/16 vs A1 15/16; think mean 218→147 (ratio 0.673 ≤ 0.70 target) · full 80 + seeds + BFCL/HumanEvalFix pending · Engram v2a HOLD",
+    "status_detail": "Engram v2b PASSES S2 + G1 (domain NLL −8.2%, general NLL −1.9%, MMLU 85/100 = unchanged, CMMLU 66.7% +0.7 pp) · State Planner full-80 run in progress",
     "prereg_version": "v1.0",
     "incumbent": "Muse vD — abliterated (attention-only Householder α=2) + de-slopped (α=1.0)",
     "base_model": "Muse-Glimmer 1.5 30B INT4 (QAT, affine 4-bit g64, text tower) + DFlash2 draft",
@@ -134,10 +134,10 @@
         "id": "engram",
         "name": "Muse-Engram",
         "role": "The pattern table",
-        "status": "v1 rejected · v2a near-pass (HOLD)",
+        "status": "v2b ACTIVE — passes S2 & G1 (1 seed)",
         "params": "34M starter (4 heads × 2^18 rows × 32d) → 268M (8 × 2^19 × 64d)",
         "where": "Hash bigram/trigram lookup; shared table read at several sites through zero-init channel gates",
-        "body": "Muse has no n-gram table (2,872 tensors checked: 0 ngram/engram/ple). v1 (37M, 4 sites, GSM8K-only) cut held-out trace NLL 36.8% but broke MMLU 85→72 / CMMLU 66→38.7 → rejected. v2a (34.4M, sites 0/11, rank 32, cap 0.1, lr 5e-4, 50% WikiText-2 mix) keeps domain NLL −30.7% and general NLL −3.6%, CMMLU +1.3 pp, but MMLU −2.0 pp — 0.5 pp past the G1 −1.5 bound → HOLD. Next: lighter gate / more general mix before 2×2.",
+        "body": "Muse has no n-gram table (2,872 tensors checked: 0 ngram/engram/ple). v1 broke knowledge MCQs (MMLU 85→72, CMMLU 66→38.7) → rejected. v2a (34.4M, sites 0/11, rank 32, cap 0.1, 50% general mix) cut domain NLL 30.7% but MMLU 85→83 (−2.0 pp) missed G1 by 0.5 pp → HOLD. v2b (34.0M, rank 16, cap 0.05, lr 3e-4, 65% general mix, 100 steps) cuts domain NLL −8.2% and general NLL −1.9% with MMLU 85/100 unchanged (100/100 same correctness) and CMMLU +0.7 pp → passes S2 + G1, ACTIVE on 1 seed; next: replication + 2×2 with the loop.",
         "data": "Domain corpus (code, tool traces, math, docs) + general text; sparse-row optimizer."
       },
       {
@@ -213,6 +213,13 @@
       "status": "hold (near-pass)"
     },
     {
+      "id": "A5c",
+      "name": "vD + Muse-Engram v2b",
+      "family": "pattern",
+      "desc": "Lightest recipe: sites 0/11, rank 16, gate cap 0.05, lr 3e-4, 65% WikiText-2 general mix, 100 steps (34.0M params). Domain NLL 1.1739→1.0779 (−8.2%), general NLL 2.5168→2.4680 (−1.9%). MMLU-100 85/100 (same 100/100 correctness; 99/100 same preds), CMMLU-150 100/150 (66.7%, +0.7 pp: +2/−1). Passes S2 & G1 → ACTIVE (1 seed; replication pending).",
+      "status": "active — passes S2 & G1"
+    },
+    {
       "id": "A6",
       "name": "vD + Muse-Engram + bridge T=3",
       "family": "combined",
@@ -256,9 +263,9 @@
       "id": "E3",
       "title": "Muse-Engram graft",
       "question": "Can a post-hoc hash n-gram table with read gates improve held-out domain NLL on a frozen, non-Engram model — and does it amplify the loop gain?",
-      "status": "v2a near-pass (MMLU −2.0, CMMLU +1.3) · v1 rejected",
-      "badge": "HOLD",
-      "artifact": "evals/A5_* · evals/A5b_* · logs/muse_engram_v0_train.json · logs/muse_engram_v2a_train.json"
+      "status": "v2b ACTIVE — passes S2 + G1 (1 seed); v2a HOLD; v1 rejected",
+      "badge": "MEASURED",
+      "artifact": "evals/A5_* · evals/A5b_* · evals/A5c_* · logs/muse_engram_v{0,2a,2b}_train.json"
     },
     {
       "id": "E4",
@@ -421,14 +428,14 @@
       "name": "MMLU-100 · 5-shot · logit-scored",
       "cluster": "knowledge",
       "n": 100,
-      "status": "vD 85.0% · loop 85.0% · gate T2/T3 85.0% · Engram v1 72.0% · v2a 83.0% (HOLD)"
+      "status": "vD 85.0% · loop 85.0% · gate 85.0% · Engram v1 72 · v2a 83 · v2b 85.0% (ACTIVE)"
     },
     {
       "id": "cmmlu",
       "name": "CMMLU-150 · 0-shot · logit-scored",
       "cluster": "knowledge",
       "n": 150,
-      "status": "vD 66.0% · loop 66.0% · gate T2/T3 66.0% · Engram v1 38.7% · v2a 67.3% (HOLD)"
+      "status": "vD 66.0% · loop 66.0% · gate 66.0% · Engram v1 38.7 · v2a 67.3 · v2b 66.7% (ACTIVE)"
     },
     {
       "id": "aime",
@@ -783,6 +790,12 @@
       "badge": "MEASURED",
       "title": "P1 State Planner pilot (16 items, greedy): A4 T=3 hits 16/16 with 32.7% fewer think tokens (ratio 0.673 ≤ 0.70)",
       "text": "Frozen Agentic State Planner, first 16 items, reasoning_effort=low, think cap 384, answer reserve 96, greedy 1 seed. A1 vD: 15/16 (93.8%), think mean 218.1 / median 198.0, forced 1, 278.5 s. A3 gate T=2: 15/16 (93.8%), think mean 157.2 / median 150.5, ratio 0.721, 0 forced, 286.9 s. A4 gate T=3: 16/16 (100%), think mean 146.9 / median 135.0, ratio 0.673 (meets ≤0.70 target), 0 forced, 334.8 s. 13/16 items shorter than A1, 3 longer. Pilot only: 16 of 80 items, greedy 1 seed, accuracy delta is 1 item — not a promotion; full 80-item + 3-seed + BFCL-120 + HumanEvalFix-164 still required."
+    },
+    {
+      "date": "2026-12-25",
+      "badge": "ACTIVE",
+      "title": "Muse-Engram v2b PASSES S2 + G1: domain NLL −8.2%, general NLL −1.9%, MMLU unchanged 85/100, CMMLU +0.7 pp",
+      "text": "Lightest recipe: 34.0M params, sites 0/11, rank 16, gate cap 0.05, lr 3e-4, 65% WikiText-2 general mix, 100 steps (1.59 s/step, init identity 0.000e+00). Held-out GSM8K-trace NLL 1.1739 → 1.0779 (−8.18%); held-out WikiText-2 test NLL 2.5168 → 2.4680 (−1.94%). MMLU-100 85/100 (85.0%, 0 gained / 0 lost, 99/100 same predictions, 181.8 s); CMMLU-150 100/150 (66.7%, +0.7 pp: +2/−1, 82.1 s). Guardrail G1 (Δ ≥ −1.5 pp) passes on both; S2 thresholds pass (domain ≥2% better, general regression ≤+0.5%). → Engram v2b is ACTIVE per pre-registered decision rule, on 1 training seed; replication and the loop × table 2×2 are next."
     }
   ],
   "charter": [

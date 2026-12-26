@@ -22,6 +22,7 @@
     <nav class="nav" aria-label="Sections">
       <a href="#bet">The Bet</a>
       <a href="#system">System</a>
+      <a href="#loop3d">Loop 3D</a>
       <a href="#arms">Arms</a>
       <a href="#criteria">Criteria</a>
       <a href="#scorecard">Scorecard</a>
@@ -111,12 +112,54 @@
       <div class="grid grid-2 mt-16" id="organ-grid"></div>
     </section>
 
+
+    <!-- LOOP 3D -->
+    <section class="block" id="loop3d">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 — The loop in 3D</div>
+          <h2>52 layers, one recurrent band, switched on</h2>
+          <p class="section-desc">The token climbs Muse's stack once. Turn the loop on and layers 16–31 are reused: the same frozen 4-bit weights run again as pass 2 — and again as pass 3 — while prelude and coda run once. Watch the token enter at the bottom, loop the band, and exit through the coda.</p>
+        </div>
+        <div class="section-num">LIVE CANVAS · 3D ISOMETRIC · NO EXTERNAL LIBS</div>
+      </div>
+      <div class="card loop3d-card">
+        <div class="loop3d-head">
+          <div class="seg" id="l3d-toggle" role="group" aria-label="Loop passes">
+            <button type="button" data-t="1" class="active">T = 1 · loop off</button>
+            <button type="button" data-t="2">T = 2 · loop on</button>
+            <button type="button" data-t="3">T = 3 · loop on</button>
+          </div>
+          <div class="loop3d-actions">
+            <button type="button" id="l3d-play" class="l3d-btn" aria-pressed="true">Pause</button>
+            <span class="pill running" id="l3d-readout">L0 · prelude</span>
+          </div>
+        </div>
+        <div class="loop3d-canvas-wrap">
+          <canvas id="loop3d-canvas" width="2080" height="1320" role="img" aria-label="3D isometric diagram of Muse's 52 transformer layers: layers 0–15 prelude in gray, 16–31 recurrent loop band in teal, 32–51 coda in gray, amber global-attention markers. Switching the loop on repeats the band as pass 2 in blue and pass 3 in amber with loop-back arcs."></canvas>
+        </div>
+        <div class="loop3d-legend">
+          <span><i class="sw pre"></i>Prelude L0–15 · once</span>
+          <span><i class="sw b1"></i>Loop band L16–31 · pass 1 (teal)</span>
+          <span><i class="sw b2"></i>Pass 2 · same weights (blue)</span>
+          <span><i class="sw b3"></i>Pass 3 · same weights (amber)</span>
+          <span><i class="sw coda"></i>Coda L32–51 · once</span>
+          <span><i class="sw glob"></i>Global attention (every 4th layer)</span>
+          <span><i class="sw dot"></i>White dot = DFlash2 hidden-state read</span>
+        </div>
+        <div class="loop3d-notes">
+          <div class="l3d-note"><b>What loops</b>Layers 16–31 — 4 motifs of [sliding ×3, global] — run T times per token using the same weights. T=1 is the plain 52-layer transformer (52 layer visits). T=2 = 68 visits (+30.8%). T=3 = 84 visits (+61.5%).</div>
+          <div class="l3d-note"><b>What the bridge does</b>Between passes the zero-initialised InputGate feeds pass 2+ the entry state plus a clipped correction: <span class="mono">h_in + clip(g · (rms_match(s_prev) − h_in), 0.4‖h_in‖)</span>. At init g = 0, so T=2 / T=3 reproduce T=1 exactly (verified max |Δlogit| = 0.000e+00). Trained v0: 2.72M params, 180 SFT steps.</div>
+        </div>
+      </div>
+    </section>
+
     <!-- ARMS -->
     <section class="block" id="arms">
       <div class="section-head">
         <div>
-          <div class="section-kicker">03 — Experiment arms</div>
-          <h2>One model, nine arms</h2>
+          <div class="section-kicker">04 — Experiment arms</div>
+          <h2>One model, ten arms</h2>
           <p class="section-desc">Every arm uses the same frozen base weights, the same draft and the same evaluation harness. A zero-gate bridge must reproduce T=1 before training counts.</p>
         </div>
       </div>
@@ -132,7 +175,7 @@
     <section class="block" id="criteria">
       <div class="section-head">
         <div>
-          <div class="section-kicker">04 — Evaluation criteria · pre-registered</div>
+          <div class="section-kicker">05 — Evaluation criteria · pre-registered</div>
           <h2>How we'll know if it actually worked</h2>
           <p class="section-desc">Locked before training. Primary endpoints, secondary readouts and guardrails; all thresholds were fixed in <span class="mono">docs/PREREGISTRATION.md</span> and hashed into this page.</p>
         </div>
@@ -161,7 +204,7 @@
     <section class="block" id="scorecard">
       <div class="section-head">
         <div>
-          <div class="section-kicker">05 — Scorecard</div>
+          <div class="section-kicker">06 — Scorecard</div>
           <h2>Current Muse vs post-experiment Muse</h2>
           <p class="section-desc">The incumbent baseline, measured (not estimated). Post-experiment arms fill in as runs land; empty cells say <em>pending</em> on purpose.</p>
         </div>
@@ -221,7 +264,7 @@
     <section class="block" id="results">
       <div class="section-head">
         <div>
-          <div class="section-kicker">06 — Lab log</div>
+          <div class="section-kicker">07 — Lab log</div>
           <h2>What happened, in order</h2>
           <p class="section-desc">Dated entries; rejected ideas and nulls stay here. Pre-lab work is labelled as such.</p>
         </div>
@@ -238,7 +281,7 @@
     <section class="block" id="provenance">
       <div class="section-head">
         <div>
-          <div class="section-kicker">07 — Provenance &amp; reproducibility</div>
+          <div class="section-kicker">08 — Provenance &amp; reproducibility</div>
           <h2>Everything traces to a file</h2>
           <p class="section-desc">Hashes of the locked documents and trained adapters, the environment, and the exact commands to reproduce a number.</p>
         </div>
@@ -279,7 +322,7 @@ python3 scripts/compile_results.py   <span class="c"># rebuild site/data/lab-dat
     <section class="block" id="charter">
       <div class="section-head">
         <div>
-          <div class="section-kicker">08 — Lab charter</div>
+          <div class="section-kicker">09 — Lab charter</div>
           <h2>Rules of the lab</h2>
         </div>
       </div>
@@ -308,5 +351,6 @@ python3 scripts/compile_results.py   <span class="c"># rebuild site/data/lab-dat
 
 <script src="data/lab-data.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/loop3d.js"></script>
 </body>
 </html>
